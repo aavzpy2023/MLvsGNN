@@ -19,11 +19,13 @@ import pandas as pd
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-from paths_config import ROOT, RESULTS_DIR, LOGS_DIR, SPLIT_KIND, RANDOM_STATE
+from paths_config import OUT_ROOT, RESULTS_DIR, LOGS_DIR, SPLIT_KIND, RANDOM_STATE
 from logger_utils import setup_logger, explain
 
-# The fold table is always read from the main results folder (step 14 exports every split kind there)
-FOLDS_CSV = os.path.join(ROOT, "results", "14_outer_folds.csv")
+# Step 14 exports every split kind to the main results folder of the run, so the scaffold variant, whose own outputs go
+# to a subfolder without a fold table, is told where that folder is through MLGNN_MAIN_OUT_DIR. Reading it from ROOT
+# instead made a run redirected with MLGNN_OUT_DIR score the published folds, not its own (fixed 2026-11-23).
+FOLDS_CSV = os.path.join(os.environ.get("MLGNN_MAIN_OUT_DIR") or OUT_ROOT, "results", "14_outer_folds.csv")
 CHECKPOINT_CSV = os.path.join(RESULTS_DIR, "17_dnn_nested_cv_checkpoint.csv")
 OOF_CSV = os.path.join(RESULTS_DIR, "17_dnn_oof_predictions.csv")
 SCORES_CSV = {m: os.path.join(RESULTS_DIR, f"17_{m}_fold_scores.csv") for m in ("dnn_baseline", "dnn_full")}

@@ -31,7 +31,8 @@ from importlib import metadata
 ROOT = os.path.dirname(os.path.abspath(__file__))
 # MLGNN_OUT_DIR redirects every output, as it does in paths_config, so that a reduced run (--quick) cannot overwrite
 # the logs of the real one. A normal run never has it set: it is passed to the sensitivity and scaffold steps alone.
-LOGS_DIR = os.path.join(os.environ.get("MLGNN_OUT_DIR") or ROOT, "logs")
+MAIN_OUT_DIR = os.environ.get("MLGNN_OUT_DIR") or ROOT
+LOGS_DIR = os.path.join(MAIN_OUT_DIR, "logs")
 os.makedirs(LOGS_DIR, exist_ok=True)
 
 PIPELINE = [
@@ -92,8 +93,11 @@ SENSITIVITY = [
 # Scaffold-split robustness: the classical ensembles of the four representations (01) and the default D-MPNN (09) are re-run on scaffold-grouped
 # outer folds, writing to scaffold/; step 13 summarizes the comparison with the random folds.
 SCAFFOLD_DIR = os.environ.get("MLGNN_SCAFFOLD_DIR") or os.path.join(ROOT, "scaffold")
+# MLGNN_MAIN_OUT_DIR: a variant step redirects its own outputs to a subfolder, but step 14's fold table, which holds
+# every split kind, is written once in the main folder of the run; SC17 reads the scaffold folds from there.
 SCAFFOLD_ENV = {"MLGNN_OUT_DIR": SCAFFOLD_DIR, "MLGNN_SPLIT": "scaffold",
-                "MLGNN_MODES": "morgan,rdkit2d,rdkit2d_fp,rdkit2d3d_fp"}
+                "MLGNN_MODES": "morgan,rdkit2d,rdkit2d_fp,rdkit2d3d_fp",
+                "MLGNN_MAIN_OUT_DIR": MAIN_OUT_DIR}
 SCAFFOLD = [
     ("SC01", "scripts/01_nested_cv_stacking.py", SCAFFOLD_ENV),
     ("SC09", "scripts/09_gnn_baseline.py", SCAFFOLD_ENV),
