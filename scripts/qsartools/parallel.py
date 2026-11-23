@@ -33,6 +33,10 @@ def run_tasks(function, tasks, n_workers, on_result=None, max_attempts=3, log=pr
     A task whose function raises an ordinary exception is not retried: the remaining processes are killed and the
     exception propagates.
 
+    A task must not create a joblib/loky pool of its own: inside a process started with "spawn", loky's workers either
+    fail to unpickle their task (BrokenProcessPool) or hang forever holding the pool open. Keep the part that needs
+    joblib in the parent and send only the part that needs process isolation through this function.
+
     Args:
         function: callable taking one task and returning its result. It must be importable by name (a module-level
             function, not a lambda or closure), because the "spawn" start method pickles it by reference.
