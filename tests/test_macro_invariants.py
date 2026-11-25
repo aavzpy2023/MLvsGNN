@@ -90,8 +90,10 @@ class TestCountsStayInsideTheirSet:
 
 class TestDerivedQuantitiesMatchTheirParts:
     def test_the_morgan_fold_cost_is_the_same_in_both_units(self, v):
-        # Step 19 exports the minutes, step 09 the seconds; the two are the same measurement
-        assert v["ClassicalMorganFoldMinutes"] == pytest.approx(v["ClassicalMorganFoldSec"] / 60, abs=0.05), \
+        # Step 19 exports the minutes, step 09 the seconds; the two are the same measurement (the mean Time_s of
+        # mode 'morgan' in the step 01 checkpoint). The tolerance covers both roundings -- half a second in the
+        # seconds plus half of 0.1 min in the minutes -- so a real mismatch between runs still fails.
+        assert v["ClassicalMorganFoldMinutes"] == pytest.approx(v["ClassicalMorganFoldSec"] / 60, abs=0.06), \
             stale("ClassicalMorganFoldMinutes", "ClassicalMorganFoldSec")
 
     def test_the_morgan_fold_lies_between_the_cheapest_and_the_dearest(self, v):

@@ -14,7 +14,7 @@ import re
 import sys
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from paths_config import ROOT, LATEX_DIR as LATEX_DIR_LOCAL, LOGS_DIR
+from paths_config import ROOT, OUT_ROOT, LATEX_DIR as LATEX_DIR_LOCAL, LOGS_DIR
 from logger_utils import setup_logger, explain
 
 # Kernel and class commands that happen to be camel case, which the heuristic below would otherwise read as
@@ -129,7 +129,8 @@ def check_document(main_tex):
 # while they sit in seventeen generated files. This writes one searchable index of all of them, with the current value,
 # whether the text already cites it and where, and the command that regenerates its family. Notes are kept in a
 # hand-written CSV and merged in, so that a suggestion survives the next regeneration.
-MACROS_MD = os.path.join(ROOT, "MACROS.md")
+# The catalogue is a generated file, so a redirected run writes its own copy and leaves the real one alone
+MACROS_MD = os.path.join(OUT_ROOT, "MACROS.md")
 MACRO_NOTES_CSV = os.path.join(ROOT, "macro_notes.csv")
 MACRO_FAMILIES_CSV = os.path.join(ROOT, "macro_families.csv")
 NEWCOMMAND = re.compile(r"\\newcommand\{\\(\w+)\}\{([^}]*)\}")

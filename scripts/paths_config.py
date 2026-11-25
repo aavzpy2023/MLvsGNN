@@ -7,6 +7,10 @@ import os
 # Project root = parent of the scripts/ folder
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# Where a run writes files that otherwise live at the root (the macro catalogue). A redirected run must not touch the
+# real ones, so this follows MLGNN_OUT_DIR; hand-written inputs stay under ROOT.
+OUT_ROOT = os.environ.get("MLGNN_OUT_DIR") or ROOT
+
 # Directories
 DATA_DIR      = os.path.join(ROOT, "data")
 RECEPTOR_DIR  = os.path.join(ROOT, "receptor")
@@ -193,7 +197,39 @@ N_JOBS = ACTIVE_CFG.get('N_JOBS', 1)
 TEST_SIZE = 0.15  # 15% holdout test set (identical to paper)
 N_ENSEMBLE_RUNS = 2 if PROFILE == 'quick' else 5  # stochastic ensemble runs (averaged)
 # Fixed architecture of the deployed screening model (base-estimator names of step 01), shared by steps 03 and 04.
+# It is written by hand because steps 03 and 04 must build the same model whether or not step 01 has been run in this
+# directory; check_deployed_architecture() below keeps it from going stale after a re-run of step 01.
 DEPLOYED_ARCHITECTURE = ('RF', 'XGB', 'SVM')
+DEPLOYED_MODE = 'morgan'
+
+
+def check_deployed_architecture(mode=None, architecture=None):
+    """Fail if DEPLOYED_ARCHITECTURE is no longer the architecture step 01 selected most often for `mode`.
+
+    Steps 03 and 04 model the deployed screening model, so they must be told which architecture that is; a re-run of
+    step 01 that changes the winner would otherwise leave them modelling the previous one. Does nothing when step 01
+    has not written its selection frequencies in this output directory.
+
+    Args:
+        mode: representation whose selection frequencies decide the winner; None uses DEPLOYED_MODE.
+        architecture: tuple of base-estimator names expected to win; None uses DEPLOYED_ARCHITECTURE.
+    """
+    import csv
+
+    mode = DEPLOYED_MODE if mode is None else mode
+    architecture = DEPLOYED_ARCHITECTURE if architecture is None else architecture
+    path = os.path.join(RESULTS_DIR, "01_architecture_selection_frequency.csv")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        rows = [r for r in csv.DictReader(fh) if r["Mode"] == mode]
+    if not rows:
+        return
+    winner = max(rows, key=lambda r: int(r["times_selected"]))["Model"]
+    expected = "+".join(architecture)
+    if winner != expected:
+        raise SystemExit(f"DEPLOYED_ARCHITECTURE is {expected}, but step 01 selected {winner} most often for "
+                         f"'{mode}'. Update it in paths_config.py and re-run steps 03 and 04.")
 PI_CV_FOLDS = 5  # folds of the out-of-fold permutation importance inside the development partition
 N_BOOTSTRAP = 2000  # Resampling iterations for non-parametric CIs
 LATEX_FILE = LATEX_AUGMENT

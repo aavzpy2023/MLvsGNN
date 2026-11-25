@@ -1,4 +1,4 @@
-=== START LOG: 00_prepare_dataset.py [2026-10-23 07:33:01] ===
+=== START LOG: 00_prepare_dataset.py [2026-11-11 23:26:26] ===
 
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -7,17 +7,21 @@
   Builds the two training sets from the raw table. Extreme potencies are those outside Q1 -
   1.5*IQR and Q3 + 1.5*IQR         (Tukey fences) of the pIC50 distribution. They are removed for
   the main analysis; a second set keeps them so the         pipeline can later measure how much
-  they change the conclusions (sensitivity analysis, steps S01/S02/10).         Then structures
-  that appear more than once (same canonical SMILES, different identifiers) are collapsed to one
-  row,         because a duplicate in both the training and the test part of a fold would leak the
-  answer.
+  they change the conclusions (sensitivity analysis, steps S01/S02/10).         Then records that
+  describe one compound are collapsed to one row, because a duplicate in both the training and
+  the test part of a fold would leak the answer. Two records can describe one compound without
+  sharing a SMILES         string, so they are compared after standardization (largest fragment,
+  neutralized, canonical tautomer) rather         than as written; the policy is in
+  qsartools.standardize. Records that describe a mixture of two different         compounds are
+  dropped first, because no single structure represents them.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-[DATA] 875 raw rows | pIC50 Tukey fences [2.060, 10.800] | 2 outside
+[MIXTURE] cid=52943038 pIC50=5.357 describes two different compounds; dropped
+[DATA] 874 raw rows | pIC50 Tukey fences [2.059, 10.801] | 2 outside
 [OUTLIER] cid=269323 pIC50=11.678 (high fence)
 [OUTLIER] cid=44424991 pIC50=1.559 (low fence)
-[DATA] main set: 859 rows -> V2-combined_bd_chmbl_unique_dedup.csv
-[DATA] sensitivity set (extremes kept): 861 rows -> V2-combined_bd_chmbl_unique_dedup_with_outliers.csv
-[DATA] 14 duplicated structures (14 rows removed) -> V2-combined_bd_chmbl_unique_duplicates.csv
+[DATA] main set: 827 rows -> V2-combined_bd_chmbl_unique_dedup.csv
+[DATA] sensitivity set (extremes kept): 829 rows -> V2-combined_bd_chmbl_unique_dedup_with_outliers.csv
+[DATA] 42 duplicated structures (45 rows removed) -> V2-combined_bd_chmbl_unique_duplicates.csv
 
 === END LOG: 00_prepare_dataset.py [EXIT CODE: 0] ===
 

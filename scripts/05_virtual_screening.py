@@ -22,7 +22,7 @@ from qsartools.applicability_domain import (contains_only_elements, fit_similari
 from qsartools.featurization import morgan_fingerprints, standardize_ligand
 from qsartools.latex import format_macros
 from qsartools.ligand_efficiency import ligand_efficiency_metrics
-from qsartools.splits import holdout_split
+from qsartools.splits import fingerprint_groups, holdout_split
 from qsartools.stats import conformal_halfwidth
 
 RDLogger.DisableLog('rdApp.*')
@@ -53,7 +53,8 @@ def calibrate_conformal(model, mask, alpha=CONFORMAL_ALPHA):
     y = df['pIC50 Value'].to_numpy(dtype=float)
     # Same positions as step 04: raw SMILES, no standardization, and the split taken on the row order of TRAIN_FILE
     X = morgan_fingerprints(df['Smiles'].tolist()).astype(float)
-    _, calibration_idx = holdout_split(len(y), test_size=TEST_SIZE, seed=RANDOM_STATE)
+    _, calibration_idx = holdout_split(len(y), test_size=TEST_SIZE, seed=RANDOM_STATE,
+                                       groups=fingerprint_groups(df['Smiles'].tolist()))
     X_calibration = X[calibration_idx][:, mask] if mask is not None else X[calibration_idx]
     residuals = y[calibration_idx] - np.asarray(model.predict(X_calibration), dtype=float).ravel()
     return {"half_width": conformal_halfwidth(residuals, alpha=alpha), "coverage": 100 * (1 - alpha),

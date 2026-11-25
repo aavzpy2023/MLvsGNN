@@ -6,7 +6,7 @@ import pandas as pd
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from paths_config import *
 from logger_utils import setup_logger, explain
-from qsartools.splits import holdout_split, outer_splits
+from qsartools.splits import fingerprint_groups, holdout_split, outer_splits
 
 FOLDS_CSV = os.path.join(RESULTS_DIR, "14_outer_folds.csv")
 
@@ -44,8 +44,9 @@ def main():
 
     parts = fold_rows(smiles, cids, "random") + fold_rows(smiles, cids, "scaffold")
 
-    # Same call as step 04, which splits arrays of this length with the same seed
-    dev_idx, test_idx = holdout_split(len(df), test_size=TEST_SIZE, seed=RANDOM_STATE)
+    # Same call as step 04: same length, same seed and the same grouping key
+    dev_idx, test_idx = holdout_split(len(df), test_size=TEST_SIZE, seed=RANDOM_STATE,
+                                      groups=fingerprint_groups(smiles))
     for role, idx in (("train", dev_idx), ("test", test_idx)):
         parts.append(pd.DataFrame({"split_kind": "holdout", "fold": 0, "repeat": 0, "role": role, "cid": cids[idx]}))
 

@@ -31,8 +31,8 @@ logger = logging.getLogger(__name__)
 # =========================================================
 # 1. DYNAMIC DISCOVERY OF THE BEST MODEL
 # =========================================================
-# Architecture of the deployed screening model (DEPLOYED_ARCHITECTURE in paths_config, shared with step 04)
-DEPLOYED_MODE = 'morgan'
+# The architecture and representation of the deployed screening model are DEPLOYED_ARCHITECTURE and DEPLOYED_MODE in
+# paths_config, shared with step 04 and checked against step 01 in main().
 # Rucker et al. (2007): y-randomization must repeat the whole model-building procedure, and its result is compared with
 # models built on random pseudodescriptors. "architecture" is the stacking on all 2048 bits; "procedure" adds the
 # out-of-fold permutation-importance bit selection of step 04 in front of it, redone inside every training set.
@@ -83,6 +83,7 @@ def main():
         predicting the average potency, negative is worse than that.
     """)
 
+    check_deployed_architecture()
     best_mode, best_architecture = DEPLOYED_MODE, '+'.join(DEPLOYED_ARCHITECTURE)
     logger.info(f"Deployed model -> representation: '{best_mode}', architecture: '{best_architecture}'")
 

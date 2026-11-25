@@ -197,6 +197,9 @@ def nested_cv_for_mode(mode, df_clean, cfg):
             'N_features_total': n_features_total, 'N_features_selected': n_selected,
             'N_predictions_clipped': record['N_predictions_clipped'],
             'Time_s': record['Time_s'],
+            # Time_s is wall-clock, and the inner search ran on this many cores: without them the cost of a fold
+            # cannot be compared with a neural fold trained on a different number (step 19 records its own)
+            'Cores': cfg['N_JOBS'],
         })
         print(f"[{mode}] Fold {record['Fold'] + 1}/{total_folds} -> Best: {record['Selected_Model']:<15} | "
               f"R2_outer: {record['R2_outer']:.4f} | MAE: {record['MAE_outer']:.4f} ({record['Time_s']:.1f}s)", flush=True)

@@ -27,7 +27,7 @@ from qsartools.feature_selection import oof_permutation_importance, permutation_
 from qsartools.featurization import morgan_fingerprints
 from qsartools.latex import newcommand as macro
 from qsartools.models import base_regressors, stacking_regressor
-from qsartools.splits import holdout_split
+from qsartools.splits import fingerprint_groups, holdout_split
 from qsartools.stats import bootstrap_distribution, bootstrap_p_value, percentile_interval
 
 RDLogger.DisableLog('rdApp.*')
@@ -272,6 +272,7 @@ def run():
     # Initialize unified logger
     log_file_path = os.path.join(LOGS_DIR, "04_augmentation_training.log")
     setup_logger(log_file_path)
+    check_deployed_architecture()
 
     logger.info("=" * 80)
     logger.info("04_augmentation_training.py — Feature Selection & Gaussian Augmentation Benchmark")
@@ -309,8 +310,10 @@ def run():
     X_all = build_X(df['Smiles'].tolist())
     y_all = df['pIC50 Value'].values
 
-    # 2. Train / Test Split (15% test held-out BEFORE selection/augmentation)
-    dev_idx, test_idx = holdout_split(len(y_all), test_size=TEST_SIZE, seed=RANDOM_STATE)
+    # 2. Train / Test Split (15% test held-out BEFORE selection/augmentation), grouping the molecules that share a
+    # fingerprint so that the hold-out cannot contain a compound the development set already answers for
+    dev_idx, test_idx = holdout_split(len(y_all), test_size=TEST_SIZE, seed=RANDOM_STATE,
+                                      groups=fingerprint_groups(df['Smiles'].tolist()))
     X_dev, X_test, y_dev, y_test = X_all[dev_idx], X_all[test_idx], y_all[dev_idx], y_all[test_idx]
     logger.info(f"Data Split: Dev={len(y_dev)} | Test held-out={len(y_test)} (isolated from tuning/augmentation)")
 

@@ -123,7 +123,10 @@ def run_task(task):
         raise ValueError(f"Unknown variant '{variant}'")
     r2, mae = float(r2_score(y[te], pred)), float(mean_absolute_error(y[te], pred))
     print(f"  {variant:<12} fold {fold:>2} R2={r2:.4f} MAE={mae:.4f} ({time.time() - t0:.0f}s)", flush=True)
-    return (dict(variant=variant, Fold=fold, R2=r2, MAE=mae, N_train=len(tr), N_test=len(te), Time_s=time.time() - t0),
+    # Cores: this fold trained inside one worker with that many threads, so Time_s is wall-clock on `threads` cores
+    # and only Time_s x Cores can be compared with a classical fold, whose inner search used far more (step 01)
+    return (dict(variant=variant, Fold=fold, R2=r2, MAE=mae, N_train=len(tr), N_test=len(te), Time_s=time.time() - t0,
+                 Cores=threads),
             pd.DataFrame(dict(variant=variant, Fold=fold, row=te, y_true=y[te], y_pred=pred)))
 
 
@@ -302,9 +305,17 @@ def main():
     scores = pd.read_csv(CHECKPOINT_19)
     checkpoint = pd.read_csv(CHECKPOINT_FILE)
     gnn_default = pd.read_csv(GNN_FOLD_SCORES_CSV).sort_values("Fold").reset_index(drop=True)
-    morgan_minutes = checkpoint[checkpoint["Mode"] == "morgan"]["Time_s"].mean() / 60
+    morgan = checkpoint[checkpoint["Mode"] == "morgan"]
+    morgan_minutes = morgan["Time_s"].mean() / 60
     # Reported in minutes so that the neural and classical costs share a unit in the text
     values = {"ClassicalMorganFoldMinutes": f"{morgan_minutes:.1f}"}
+    # Wall-clock minutes answer "how long did I wait", not "what did it cost": a classical fold spreads its inner
+    # search over N_JOBS cores while a neural fold trains on the threads of one worker, so the two wall-clock figures
+    # describe different machines. Core-minutes (wall clock x cores) is the comparable unit, and is exported whenever
+    # both sides recorded the cores they ran on. Runs from before that column exists export the wall-clock figures only.
+    morgan_core_minutes = (morgan["Time_s"] * morgan["Cores"]).mean() / 60 if "Cores" in morgan else None
+    if morgan_core_minutes is not None:
+        values["ClassicalMorganFoldCoreMinutes"] = f"{morgan_core_minutes:.0f}"
     tables, summary = [], {}
     for variant in VARIANTS:
         s = scores[scores["variant"] == variant].sort_values("Fold").reset_index(drop=True)
@@ -317,7 +328,15 @@ def main():
         values[f"{label}RTwoMean"], values[f"{label}RTwoStd"] = f"{s['R2'].mean():.3f}", f"{s['R2'].std(ddof=1):.3f}"
         values[f"{label}Mae"], values[f"{label}FoldMinutes"] = f"{s['MAE'].mean():.3f}", f"{s['Time_s'].mean() / 60:.1f}"
         cost_factor = s["Time_s"].mean() / 60 / morgan_minutes
-        values[f"{label}CostFactor"] = f"{cost_factor:.1f}" if cost_factor >= 1 else f"{cost_factor:.2f}"
+
+        def as_factor(value):
+            return f"{value:.1f}" if value >= 1 else f"{value:.2f}"
+
+        values[f"{label}CostFactor"] = as_factor(cost_factor)  # wall clock, on the cores each run happened to get
+        if morgan_core_minutes is not None and "Cores" in s:
+            core_minutes = (s["Time_s"] * s["Cores"]).mean() / 60
+            values[f"{label}FoldCoreMinutes"] = f"{core_minutes:.0f}"
+            values[f"{label}CostFactorCores"] = as_factor(core_minutes / morgan_core_minutes)
         table, macros = compare_to_classical(s, checkpoint, f"{label}Vs")
         values.update(macros)
         tables.append(table.assign(model=label))
