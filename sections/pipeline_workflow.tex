@@ -77,8 +77,8 @@
 					\textbf{\footnotesize 5. Application} \par\vspace{2pt}\hrule\vspace{7pt}
 					\textbf{Library:} \\$N = \ScreenNLibrary$ FDA-approved \par\vspace{4pt}
 					\textbf{Applicability domain:} \\\ScreenNDomain\ of \ScreenNStructural\ inside \par\vspace{4pt}
-					\textbf{Orthogonal check:} \\docking, redock RMSD \RedockRMSD\,\AA \par\vspace{4pt}
-					\textit{Hypotheses, not leads; no selectivity assay}
+					\textbf{Domain-supported and new:} \\\ScreenNCandidatesInDomainNovel\ compounds \par\vspace{4pt}
+					\textit{The reach of the model, not leads}
 				\end{minipage}
 			};
 
@@ -96,8 +96,8 @@
 		against chance correlation, a harder splitting scheme, the curation decision and computational cost (3). The
 		findings (4) are that a fingerprint ensemble is not outperformed by a graph network at this data volume, that
 		only a pretrained network reaches equivalence with it, and that the gain reported by the original study is
-		accounted for by the leaks removed in (1). The final model is applied to approved drugs as hypothesis
-		generation, with each candidate placed relative to the applicability domain (5).}
+		accounted for by the leaks removed in (1). The deployed model is finally applied to a library of approved
+		drugs to measure how far it reaches, every prediction being placed relative to its applicability domain (5).}
 	\label{fig:pipeline_flowchart}
 	\vspace{-10pt}
 \end{figure}

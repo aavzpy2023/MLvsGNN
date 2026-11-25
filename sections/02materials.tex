@@ -34,13 +34,22 @@ classical antifolate analogue at $pIC_{50} = \OutlierHighPIC$ and a practically 
 reported performance, every conclusion of this study was also re-derived in a separate execution of the complete
 benchmark that keeps the two records (Section~\ref{sec:outlier_sensitivity}).
 
-The second decision is structural deduplication, which the Organization for Economic Co-operation and Development
-(OECD) principles for QSAR validation require \citep{tropsha2010, cherkasov2014, iwuala2025} and without which the
-same molecule can train and test a model. All SMILES were canonicalized with RDKit, and the \DataNAfterOutliers\
-entries turned out to describe only \DataNMain\ distinct structures: \DataNDuplicatesRemoved\ molecules appeared twice
-under different PubChem CIDs, and the second occurrence of each was removed. The measured $pIC_{50}$ values within
-each pair differed by at most \DataDuplicateMaxSpread\ units, so the target distribution is practically unchanged. The
-removed records are listed in \texttt{data/V2-combined\_bd\_chmbl\_unique\_duplicates.csv}.
+The second decision is to collapse the records that describe one compound, which the Organization for Economic
+Co-operation and Development (OECD) principles for QSAR validation require \citep{tropsha2010, cherkasov2014,
+iwuala2025} and without which the same molecule can train and test a model. Two records can describe one compound
+without sharing a SMILES string, as a tautomer, as a charged form, or as a copy whose stereocentres are left
+unspecified, so records were compared after standardization (largest fragment, neutralized, canonical tautomer)
+rather than as supplied. Records whose two largest fragments differ describe a mixture that no single structure
+represents, and the \DataNMixtures\ found was dropped before anything else. On that key the \DataNAfterOutliers\
+entries describe \DataNMain\ distinct compounds: \DataNDuplicateGroups\ groups, \DataNDuplicatesRemoved\ rows in all,
+each collapsed to a single row. Stereochemistry is treated asymmetrically on purpose. A record that leaves a
+stereocentre unspecified is merged into one that specifies it only when the two measurements agree, and records
+describing distinct stereoisomers are never merged, so the rule removes database duplicates without erasing a
+structure--activity difference. Where a group held replicate measurements they were averaged in $pIC_{50}$ space,
+which is the geometric mean of the $IC_{50}$ values and the pharmacological convention; \DataNReplicatesAveraged\
+groups needed it, and the widest spread inside a group was \DataDuplicateMaxSpread\ units, so the target distribution
+is practically unchanged. The collapsed records are listed in
+\texttt{data/V2-combined\_bd\_chmbl\_unique\_duplicates.csv}.
 
 Two benchmarks follow from those decisions and are kept distinct throughout. The \emph{primary benchmark} comprises
 the $\OutlierNMain$ unique structures that remain once the two extreme-potency records are excluded, and carries every
@@ -57,7 +66,17 @@ measurements on the conventional and more numerically tractable scale for regres
 \label{sec:materials_replication}
 
 To quantify what the interventions reported in the original study contribute, its hold-out protocol was replicated in
-an isolated ablation. A \HoldoutPct\% hold-out partition was separated first (seed \RandomSeed), and everything below was learned from the development partition only. The baseline (A) is the stacking ensemble on all \MorganNFeaturesTotal\ Morgan bits. The feature-selection variant (B) computes the permutation importance of every bit on the development partition (5 repeats, negative mean squared error) and keeps the bits whose mean importance is positive beyond floating-point noise (greater than $10^{-9}$), because bits that the model never uses have an importance that is zero up to rounding error. The augmentation variant (C) adds, to the selected features, perturbation of the training features via additive Gaussian noise: applying the two noise levels of the published code ($\sigma = \NoiseLevelHigh$ and $\sigma = \NoiseLevelLow$, which that code introduces as a factor to be adjusted to the scale of the data and does not otherwise justify) generated two synthetic variants per original molecule, which triplicated the training space (to \ExpCAugSizeTrain\ rows) with the held-out molecules left untouched. Each variant is the average of five stacking ensembles that differ in the seed of their tree models.
+an isolated ablation. A \HoldoutPct\% hold-out partition was separated first (seed \RandomSeed), and everything
+below was learned from the development partition only. The baseline (A) is the stacking ensemble on all
+\MorganNFeaturesTotal\ Morgan bits. The feature-selection variant (B) computes the permutation importance of every
+bit on the development partition (5 repeats, negative mean squared error) and keeps those whose mean importance
+exceeds floating-point noise ($10^{-9}$); the threshold is that low because a bit the model never uses has an
+importance of zero up to rounding error. The augmentation variant (C) adds Gaussian noise to the training features
+of the selected set. The published code applies two noise levels ($\sigma = \NoiseLevelHigh$ and $\sigma =
+\NoiseLevelLow$), which it introduces as a factor to be adjusted to the scale of the data and does not otherwise
+justify; each level generates one synthetic copy per molecule, tripling the training space to \ExpCAugSizeTrain\ rows
+and leaving the held-out molecules untouched. Each variant is the average of five stacking ensembles that differ in
+the seed of their tree models.
 
 The leak that the original selection contains was also measured on this classical replication, where it needs no deep
 network. Variant B computes its permutation importance on the development partition alone. A second version of it,
@@ -80,12 +99,12 @@ carries its own variability, every stage was then repeated over \KarReproNSeeds\
 The pipeline was then taken apart one mechanism at a time. Each of the four mechanisms below is a property of the
 published code, verifiable by reading it; what the audit establishes is therefore not whether a mechanism is present,
 but how much of the reported $R^2$ it accounts for. Starting from the published protocol (R0), four modifications were
-applied in sequence, each closing one path by which information about the test molecules reaches the fitted model:
-(R1) the synthetic copies produced by Gaussian augmentation are no longer re-partitioned after augmentation, so a
-perturbed copy of a test molecule can no longer train the model; (R2) early stopping and model choice use an internal
-split of the training partition instead of the test set; (R3) the permutation importance that drives feature selection
-is computed out of fold inside the training rows instead of on the test molecules; and (R4) structures that occur more
-than once are removed from both sides of the split. Every rung was run over \KarReproNSeeds\ random seeds.
+applied in sequence, each closing one path by which information about the test molecules reaches the fitted model.
+R1 stops the re-partitioning of the augmented data, so that a perturbed copy of a test molecule can no longer train
+the model. R2 moves early stopping and model choice onto an internal split of the training partition, off the test
+set. R3 computes the permutation importance that drives feature selection out of fold, inside the training rows,
+instead of on the test molecules. R4 removes the structures that occur more than once from both sides of the split.
+Every rung was run over \KarReproNSeeds\ random seeds.
 
 Each rung alters only the mechanism it names. What follows from that alteration---how many bits the selection retains,
 and which molecules remain evaluable once duplicate structures are removed---is a consequence of it and is reported as
@@ -94,25 +113,31 @@ such, not a further change to the protocol.
 The ladder therefore yields two quantities that are not of the same kind, and they are reported differently. The
 differences between rungs R1 to R4 are paired: those rungs share the \KarLadderNCommonTest\ molecules common to all of
 them, so each difference estimates the effect of closing one path on one fixed set of test molecules, and a percentile
-bootstrap over those molecules gives its confidence interval. The difference between R0 and R1 is not paired, because
-the published protocol builds its own evaluation partition by re-splitting the augmented data and therefore shares no
-test molecules with the rungs below it; that difference estimates the gap between the performance the published
-protocol reports and the performance of the same pipeline without the re-split, and is summarized over seeds rather
-than over molecules. A reference model with no feature selection of any kind was fitted on the same clean split.
+bootstrap over those molecules gives its confidence interval. The difference between R0 and R1 is not paired. The
+published protocol builds its own evaluation partition by re-splitting the augmented data, so it shares no test
+molecule with the rungs below it, and that difference is summarized over seeds rather than over molecules. What it
+estimates is the gap between the performance the published protocol reports and the performance of the same pipeline
+without the re-split. A reference model with no feature selection of any kind was fitted on the same clean split.
 
 % ==========================================
 % 2. SECTION 2.4
 % ==========================================
 
 \subsection{Representation Spaces: Molecular Fingerprints and Conformational Descriptors}
+\label{sec:materials_rep}
 
-We generated four distinct molecular representation spaces using RDKit \citep{landrum2025} to systematically map the structure-activity relationship. The structural baseline relied on Morgan fingerprints (ECFP4). We computed these with a radius of \MorganRadius\ and folded them into a fixed-length vector of \MorganNFeaturesTotal\ bits. Extended-connectivity fingerprints offer rapid calculation and capture a vast array of distinct local substructural features \citep{rogers2010}; chirality was not encoded. Classical 2D fingerprint-based models frequently achieve predictive parity with state-of-the-art 3D structure-based models when relying exclusively on ligand information \citep{gao2020}.
+Four representation spaces were built with RDKit \citep{landrum2025}. The structural baseline is the Morgan
+fingerprint (ECFP4), computed with radius \MorganRadius\ and folded into \MorganNFeaturesTotal\ bits
+\citep{rogers2010}. It records whether a local substructure occurs rather than how often, and it does not encode
+chirality; both properties bear on the fold rule of Section~\ref{sec:materials_ncv}, because they let two different
+molecules map to one feature vector.
 
-To establish a physicochemical baseline, the pipeline extracted every two-dimensional topological and physicochemical descriptor that RDKit 2025.9.3 exposes, taken from \texttt{Descriptors.\_descList} in the order that module defines, with no manual exclusion: \RdkitTwoDNFeaturesTotal\ descriptors for this version. Curated 2D molecular representations demonstrate substantial robustness; recent studies confirm they maintain scaffold-independent advantages over 3D alternatives across various property prediction tasks \citep{tiwari2026}. A third hybrid space concatenated these \RdkitTwoDNFeaturesTotal\ descriptors with the \MorganNFeaturesTotal-bit Morgan fingerprints to evaluate potential synergistic effects.
+The physicochemical baseline is every two-dimensional topological and physicochemical descriptor that RDKit 2025.9.3
+exposes, taken from \texttt{Descriptors.\_descList} in the order that module defines, with no manual exclusion:
+\RdkitTwoDNFeaturesTotal\ descriptors for this version. A third space concatenates those descriptors with the
+\MorganNFeaturesTotal-bit fingerprint, to test whether the two blocks add to each other.
 
-A fourth representation appended ten 3D shape descriptors (asphericity, eccentricity, inertial shape factor, the two normalized principal moment ratios, the three principal moments of inertia, radius of gyration, and spherocity index) to this hybrid, for \RdkitTwoDThreeDFpNFeaturesTotal\ features in total, to assess the predictive value of spatial geometry. Hydrogens were added and a single conformer per molecule was generated with the Experimental-Torsion Knowledge Distance Geometry algorithm (ETKDGv3, fixed random seed of \RandomSeed, random initial coordinates as a fallback) \citep{riniker2015}. One conformer, rather than an ensemble, is what tabular QSAR benchmarks of this kind commonly use, and it keeps the cost of the 3D space comparable to that of the others; the ten descriptors are shape summaries of that single geometry, so what this representation tests is whether such a summary adds information, not whether a conformational ensemble would (Section~\ref{sec:discussion}). Because purely distance-based constraints often distort aromatic rings and $sp^2$ centers, ETKDGv3 integrates experimental torsion-angle preferences derived from small-molecule crystallographic data. The conformer was then locally minimized with the MMFF94 force field before descriptor extraction. Conformer embedding failed for \RdkitTwoDThreeDFpNThreeDFailed\ of the \DataNMain\ molecules, and \RdkitTwoDThreeDFpNCellsMissing\ descriptor values of the 2D+3D+FP matrix were missing or infinite before imputation.
-
-Although integrating spatial information remains critical for molecular image-based modeling \citep{matsu2023} and geometry-augmented representation learning \citep{yanan2024}, recent empirical evaluations suggest that 3D conformer descriptors yield limited incremental predictive value over curated 2D representations in standard tabular benchmarks \citep{tiwari2026}. Including the 3D space here tests that suggestion on this target rather than assuming it.
+A fourth representation appended ten 3D shape descriptors (asphericity, eccentricity, inertial shape factor, the two normalized principal moment ratios, the three principal moments of inertia, radius of gyration, and spherocity index) to this hybrid, for \RdkitTwoDThreeDFpNFeaturesTotal\ features in total, to assess the predictive value of spatial geometry. Hydrogens were added and a single conformer per molecule was generated with the Experimental-Torsion Knowledge Distance Geometry algorithm (ETKDGv3, fixed random seed of \RandomSeed, random initial coordinates as a fallback) \citep{riniker2015}. One conformer, rather than an ensemble, is what tabular QSAR benchmarks of this kind commonly use, and it keeps the cost of the 3D space comparable to that of the others; the ten descriptors are shape summaries of that single geometry, so what this representation tests is whether such a summary adds information, not whether a conformational ensemble would (Section~\ref{sec:discussion}). The conformer was then locally minimized with the MMFF94 force field before descriptor extraction. Conformer embedding failed for \RdkitTwoDThreeDFpNThreeDFailed\ of the \DataNMain\ molecules, and \RdkitTwoDThreeDFpNCellsMissing\ descriptor values of the 2D+3D+FP matrix were missing or infinite before imputation. Published evaluations report that 3D conformer descriptors add little over curated 2D representations in tabular benchmarks \citep{tiwari2026}; including this space tests that report on the present target rather than assuming it.
 
 No variance-based filtering was applied to any representation: a descriptor that is constant is simply never used by a
 tree-based learner, and the scaler leaves it at zero. Imputation by the median, standardization and feature selection
@@ -143,9 +168,21 @@ Figure~\ref{fig:nested_cv} shows one outer fold of this protocol.
 Random splitting was adopted for the main benchmark. The objective is interpolation within the applicability domain of
 known TgDHFR inhibitors rather than extrapolation to new chemotypes, and at this sample size ($N = \NCompounds$)
 scaffold-based partitioning produces imbalanced folds from which whole bioactivity ranges can disappear
-\citep{kyrali2022}. Because random splits are optimistic for series of close analogs \citep{yang2019, aga2025}, the
-Morgan-fingerprint ensemble and the D-MPNN were also run under scaffold-grouped splits. The Bemis-Murcko scaffold of
-each compound, without stereochemistry, defined a group; the \NCompounds\ compounds fall into \ScaffoldNGroups\ groups,
+\citep{kyrali2022}.
+
+A partition drawn over rows would not be disjoint in the space the models actually see. Because the fingerprint
+records occurrence rather than counts and ignores chirality (Section~\ref{sec:materials_rep}), two different
+compounds can map to one feature vector, and this data set contains such pairs: stereoisomers, and homologues
+differing only in chain length. One such pair carries measurements that agree to within a hundredth of a $pIC_{50}$
+unit, which makes it a duplicate as far as any of these models can tell, while the widest group spans close to two
+units, so averaging them would erase a real difference. The rows that share a feature vector are therefore grouped,
+and the random outer loop partitions groups rather than rows, so that no model is scored on a vector it was trained
+on. The grouping key is the deployed representation's fingerprint for every model, which keeps the outer folds
+identical across models and preserves the pairing on which every comparison below depends.
+
+Because random splits are optimistic for series of close analogs \citep{yang2019, aga2025}, the
+Morgan-fingerprint ensemble and the D-MPNN were also run under scaffold-grouped splits. The Bemis--Murcko scaffold
+\citep{bemis1996} of each compound, without stereochemistry, defined a group; the \NCompounds\ compounds fall into \ScaffoldNGroups\ groups,
 the largest with \ScaffoldLargestGroup\ members and \ScaffoldSingletonGroups\ containing a single compound. In each of
 the \OuterRepeats\ repeats, groups were visited in random order and each was assigned to the currently smallest of the
 \OuterKFolds\ folds, so that no scaffold appears on both sides of an outer split. Everything else was identical to the
@@ -161,61 +198,59 @@ that scaffold happens to occupy. The heterogeneity is therefore reported rather 
 performance under these folds is to be read as including it.
 
 The inner loop selected the architecture and, at the same time, confined every data-dependent transformation to the
-partition it was fitted on. Within each outer training pool it evaluated all \NArchitectureCombos\ single, pairwise and
-three-way combinations of six regressor families ($\binom{6}{1} + \binom{6}{2} + \binom{6}{3} = 6 + 15 + 20$;
-combinations of four or more members were not considered, so that the search stays affordable inside every fold) (Random Forest, Extra Trees, LightGBM, XGBoost, SVR with an RBF kernel
-and $C = 10$, and $k$-nearest neighbours with $k = 5$ and cosine distance; the tree ensembles used \NTrees\ trees) and kept
-the combination with the highest mean inner-fold $R^2$. All hyperparameters were fixed in advance, so the inner loop
+partition it was fitted on. Within each outer training pool it evaluated all \NArchitectureCombos\ combinations of
+one, two or three of six regressor families, and kept the one with the highest mean inner-fold $R^2$. The families are
+Random Forest, Extra Trees, LightGBM, XGBoost, Support Vector Regression (SVR) with a radial basis function kernel and
+$C = 10$, and $k$-nearest neighbours with $k = 5$ and cosine distance; the tree ensembles used \NTrees\ trees.
+Combinations of four or more members were left out so that the search stays affordable inside every fold
+($\binom{6}{1} + \binom{6}{2} + \binom{6}{3} = 6 + 15 + 20$). All hyperparameters were fixed in advance, so the inner loop
 selects among architectures only; multi-model combinations were combined by a \texttt{StackingRegressor} with a
 \texttt{RidgeCV} meta-estimator trained on 5-fold out-of-fold base predictions. Fitting a global transformation before
-partitioning would leak data-set-wide statistics into the training phase \citep{cawley2010, varma2006}, so imputation,
-standardization and supervised feature selection were implemented as steps of the model pipeline and their parameters
-estimated only on the training partition at hand, an inner training fold during selection and the outer training pool
-for the final fit, then applied to the held-out data without re-estimation \citep{brva2026}. For the continuous
+partitioning would leak data-set-wide statistics into the training phase \citep{cawley2010, varma2006}. Imputation,
+standardization and supervised feature selection were therefore implemented as steps of the model pipeline, with their
+parameters estimated only on the training partition at hand: an inner training fold during selection, the outer
+training pool for the final fit. They were then applied to the held-out data without re-estimation \citep{brva2026}. For the continuous
 descriptor spaces that pipeline chained median imputation, \texttt{StandardScaler} and \texttt{SelectFromModel} keeping
 every descriptor with a strictly positive Random Forest importance; the binary Morgan space was passed to the
 regressors unchanged. The selected combination was refit on the whole outer training pool and scored once on the
-held-out outer fold. Predictions were clipped to the range of the training responses extended by \ClipMargin\ $pIC_{50}$ units in
-either direction. The safeguard exists because a descriptor far outside the training range can pass through a
-power transform and produce a prediction of implausible magnitude, which a mean squared error reports as a collapse of
-the model; it binds only in that situation, and the bound is wide enough that an ordinary prediction never reaches it.
-Across the \TotalOuterFolds\ outer folds of the four representations, \NClippedPredictions\ predictions were clipped,
-so no result reported for the classical models depends on the safeguard.
+held-out outer fold. Predictions were clipped to the range of the training responses extended by \ClipMargin\ $pIC_{50}$ units in either
+direction, a safeguard against a descriptor far outside the training range passing through a power transform and
+returning a prediction of implausible magnitude, which a mean squared error reports as a collapse of the model. It
+bound \NClippedPredictions\ predictions across the \TotalOuterFolds\ outer folds of the four representations, so no
+classical result depends on it.
 
 Repeated cross-validation violates the independence assumption of standard parametric tests, because its training sets
 overlap across iterations. Every comparison between models was therefore made on the shared outer folds with the
-Nadeau--Bengio corrected paired $t$-test \citep{nadeau2003}, which inflates the variance of the mean difference over the
-$J = \TotalOuterFolds$ outer folds from $\hat{\sigma}^2/J$ to $(1/J + n_{test}/n_{train})\,\hat{\sigma}^2$, with
-$n_{test}/n_{train} = 1/4$ for the \OuterKFolds-fold outer loop; $p$ values within each family of comparisons were then
-adjusted by Holm's step-down procedure \citep{holm1979}. Because a non-significant difference is not evidence that two
-models perform alike, each comparison was additionally submitted to two one-sided tests \citep{schuirmann1987} against
-an equivalence margin, equivalence being declared only when the 90\% confidence interval of the difference lies
-entirely inside it. The two margins happen to coincide numerically at $\pm \EquivMarginRTwo$, but they are not the same
-quantity and were set for different reasons. For $R^2$, $\EquivMarginRTwo$ is about a quarter of the spread between the
-best and the worst representation of this benchmark, so a difference below it cannot change which representation one
-would deploy. For MAE it is $\EquivMarginMae$ $pIC_{50}$ units, roughly a tenth of the experimental spread of the
-target and well inside the variation between assays that the curation of Section~\ref{sec:materials_curation} tolerates,
-so a difference below it is smaller than the noise of the measurements being predicted. Neither margin comes from a
-standard, because the literature offers none, and neither was fixed before the data were seen: both were chosen while
-analyzing them, and a wider margin would make equivalence easier to declare. Every confidence interval needed to
-re-read these comparisons against a different margin is reported with them. Confidence intervals for the hold-out
-ablation of Section~\ref{sec:res_classical} come instead from 2000 percentile bootstrap resamples of the held-out
-molecules \citep{efron1993}; the resampled indices depend only on the seed, so the same molecules are drawn for every
-model and the differences are paired.
+Nadeau--Bengio corrected paired $t$-test \citep{nadeau2003}. The correction inflates the variance of the mean
+difference over the $J = \TotalOuterFolds$ outer folds from $\hat{\sigma}^2/J$ to $(1/J +
+n_{test}/n_{train})\,\hat{\sigma}^2$, which is $1/J + 1/4$ for the \OuterKFolds-fold outer loop. Within each family of
+comparisons, $p$ values were then adjusted by Holm's step-down procedure \citep{holm1979}. Because a non-significant difference is not evidence that two
+models perform alike, each comparison was also submitted to two one-sided tests \citep{schuirmann1987} against an
+equivalence margin, equivalence being declared only when the 90\% confidence interval of the difference lies entirely
+inside it. The two margins coincide numerically at $\pm \EquivMarginRTwo$ but are not the same quantity. For $R^2$ it
+is about a quarter of the spread between the best and the worst representation here, so a difference below it cannot
+change which representation one would deploy. For MAE it is $\EquivMarginMae$ $pIC_{50}$ units, roughly a tenth of the
+experimental spread of the target and inside the between-assay variation that the curation of
+Section~\ref{sec:materials_curation} tolerates, so a difference below it is smaller than the noise of the measurements
+being predicted. Neither margin comes from a standard, because the literature offers none, and neither was fixed
+before the data were seen: both were chosen while analyzing them, and a wider margin would make equivalence easier to
+declare. Every confidence interval needed to re-read these comparisons against a different margin is reported with
+them. Confidence intervals for the hold-out ablation of Section~\ref{sec:res_classical} come instead from 2000
+percentile bootstrap resamples of the held-out molecules \citep{efron1993}; the resampled indices depend only on the
+seed, so the same molecules are drawn for every model and the differences are paired.
 
 \subsection{Neural Baselines and Graph-Model Variants}
 \label{sec:materials_gnn}
 
-Benchmarking classical machine learning ensembles against advanced representation learning required implementing a Directed Message Passing Neural Network (D-MPNN) via the Chemprop framework (version 2.2.4) \citep{graff2026, yang2019}. To guarantee methodological parity, the D-MPNN was evaluated on the same \TotalOuterFolds\ outer partitions (\OuterRepeats$\times$\OuterKFolds\ repeated cross-validation, random seed \RandomSeed) used for the classical baselines, with each molecule predicted by a model that never saw it. Two variants were run: a default configuration, which needs no model selection, and a tuned variant whose hyperparameters were chosen by a hold-out search nested within each outer training partition, so that no held-out molecule took part in the selection. This alignment keeps the performance metrics directly comparable and removes the variance of a single split.
+The graph baseline is a Directed Message Passing Neural Network (D-MPNN) implemented with Chemprop 2.2.4 \citep{graff2026, yang2019}, evaluated on the same \TotalOuterFolds\ outer partitions as the classical baselines (\OuterRepeats$\times$\OuterKFolds\ repeated cross-validation, random seed \RandomSeed), with each molecule predicted by a model that never saw it. Two variants were run: a default configuration, which needs no model selection, and a tuned variant whose hyperparameters were chosen by a hold-out search nested inside each outer training partition, so that no held-out molecule took part in the selection.
 
 The architecture processes molecular SMILES strings by mapping them into graph representations, designating atoms as vertices and bonds as edges \citep{heid2024}. Initial feature vectors capturing atomic identity and topological connectivity were constructed using \texttt{SimpleMoleculeMolGraphFeaturizer()}. The network applied \texttt{BondMessagePassing()} (hidden size \GnnHiddenSize, depth \GnnDepth, \GnnDropoutWord) to extract embeddings directly from directed edges rather than vertices. A \texttt{MeanAggregation()} function pooled these atomic embeddings into a unified molecular vector.
 
 Within each training partition, the continuous $pIC_{50}$ targets were standardized with the training mean and standard deviation, and predictions were transformed back to the original scale. The pooled vector was batch-normalized and fed into a \texttt{RegressionFFN()} (one hidden layer of \GnnHiddenSize\ units) to yield the final predictive output. The mean squared error on the standardized targets was the training loss. Model weights were optimized via PyTorch Lightning for a fixed number of \GnnEpochs\ epochs on CPU, using Chemprop's default learning-rate schedule (2 warm-up epochs, initial rate $10^{-4}$, peak $10^{-3}$, final $10^{-4}$) and a per-fold random seed (\RandomSeed\ plus the fold index). No early stopping or checkpoint selection was applied, so the model after the last epoch was used and the held-out fold never influenced training.
 
-Unlike the classical ensembles, whose architecture was selected by an inner search, the default D-MPNN used Chemprop's default hyperparameters (hidden size \GnnHiddenSize, depth \GnnDepth, \GnnDropoutWord); matching the classical search would require \InnerEvaluationsPerOuterFold\ trainings per outer fold
-(\NArchitectureCombos\ combinations across \InnerKFolds\ inner splits repeated \InnerRepeats\ times), which at the measured cost of a single training is not feasible (Section~\ref{sec:cost_results}), so the tuned variant uses a reduced search instead.
+The default variant used Chemprop's default hyperparameters (hidden size \GnnHiddenSize, depth \GnnDepth, \GnnDropoutWord), which separates the inductive bias of the graph architecture from the effect of tuning on a small sample \citep{cawley2010, hadas2023}. The tuned variant searched a grid of \GnnTunedNConfigs\ configurations (hidden size \GnnGridHiddenSizes, message-passing depth \GnnGridDepths, dropout \GnnGridDropouts; the default configuration is one of them). Inside each outer training pool, \GnnInnerValPct\% of the compounds were held out at random, every configuration was trained on the remaining \GnnInnerTrainPct\% and the one with the lowest root-mean-square error on the held-out part was retained. That configuration was then retrained on the whole outer training pool, with the same \GnnEpochs-epoch schedule and per-fold seed, and scored once on the outer test fold, which therefore played no role in the choice.
 
-The tuned variant searched a grid of \GnnTunedNConfigs\ configurations (hidden size \GnnGridHiddenSizes, message-passing depth \GnnGridDepths, dropout \GnnGridDropouts; the default configuration is one of them). Inside each outer training pool, \GnnInnerValPct\% of the compounds were held out at random, every configuration was trained on the remaining \GnnInnerTrainPct\% and the one with the lowest root-mean-square error on the held-out part was retained. That configuration was then retrained on the whole outer training pool, with the same \GnnEpochs-epoch schedule and per-fold seed, and scored once on the outer test fold. The held-out outer fold therefore played no role in the choice. The search is deliberately smaller than the classical one (a single inner split instead of \InnerKFolds\ folds, and \GnnTunedNConfigs\ configurations instead of \NArchitectureCombos\ combinations), so it tests whether a moderate amount of tuning helps rather than the best result that exhaustive tuning could reach. The default variant separates the inductive bias of the graph architecture from the effect of tuning on a small sample \citep{cawley2010, hadas2023}, and the tuned variant checks whether that choice handicapped the network.
+That search is smaller than the classical one by design: a single inner split instead of \InnerKFolds\ folds, and \GnnTunedNConfigs\ configurations instead of \NArchitectureCombos\ combinations. Matching the classical budget would take \InnerEvaluationsPerOuterFold\ trainings per outer fold (\NArchitectureCombos\ combinations across \InnerKFolds\ inner splits repeated \InnerRepeats\ times), which the measured cost of one training puts out of reach (Section~\ref{sec:cost_results}). What the tuned variant tests is therefore whether a moderate amount of tuning closes the gap, not the best result an exhaustive search could reach.
 
 The default and the tuned variant both test one architecture on a modest budget. To separate what the graph
 architecture contributes from what the training budget and external data contribute, four further neural models were
@@ -330,9 +365,9 @@ it reads on the same similarity scale as the values it is compared with. Its ref
 \NCompounds-compound training file, which is wider than the \ExpNDev\ compounds the deployed ensemble was fitted on.
 The multiplier is an arbitrary choice: the literature
 offers no universal rule, and a comparison of applicability-domain methods concludes that the appropriate one has to be
-determined for the data set at hand \citep{heberger2023}. For that reason no compound was excluded on this flag, which
-is reported with every candidate, and the number of compounds the domain admits under every rule available for it is
-reported in the Supplementary Material (Table~\ref{S-tab:ad_sensitivity}): the rules differ by more than a factor of two in the similarity
+determined for the data set at hand \citep{heberger2023}. No compound was therefore excluded on this flag; it is
+reported with every prediction instead. The Supplementary Material (Table~\ref{S-tab:ad_sensitivity}) gives the count
+the domain admits under every rule available for it. Those rules differ by more than a factor of two in the similarity
 they demand, and they place between \ScreenADSensitivityMin\ and \ScreenADSensitivityMax\ of the \ScreenNStructural\
 screened structures inside the domain, so the conclusion drawn from this flag does not rest on the multiplier.
 
@@ -344,33 +379,30 @@ architecture; it therefore covers the potency of a new compound with probability
 exchangeable with the held-out ones, and does not widen for a compound outside the applicability domain, where it
 should be read as a lower bound on the uncertainty rather than as a measure of it.
 
-Candidates were ranked by predicted potency alone, and no composite priority score was built: any weighting of potency
+Compounds were ranked by predicted potency alone, and no composite priority score was built: any weighting of potency
 against similarity would need coefficients that the data cannot fix, which is the same objection the threshold above
-already carries. What the ranking is read against is reported instead of folded into it. Every candidate carries its
-similarity to the training set, its domain flag, its prediction interval and whether its structure belongs to the
-training data, so that a reader can separate a fitted value from an extrapolation without recomputing anything. Four
-ligand efficiency metrics were computed from the prediction and
-reported beside it, to show how much of a predicted potency is accounted for by molecular size \citep{hopkins2004,
-hopkins2014}; none of them was used as a filter, and their definitions and the assumptions they carry are given in the
-Supplementary Material. The ranked candidates were then submitted to an orthogonal structure-based check with AutoDock
-Vina against the TgDHFR crystal structure 6AOG \citep{trott2009, consortium2019}, whose protocol, validated by
-re-docking the co-crystallized ligand to a heavy-atom RMSD of $\RedockRMSD\text{ \AA}$, is described in the
-Supplementary Material together with the consensus thresholds.
+already carries. What the ranking is read against is reported instead of folded into it. Every ranked compound carries
+its similarity to the training set, its domain flag, its prediction interval and whether its structure belongs to the
+training data, so that a fitted value can be told from an extrapolation without recomputing anything. Ligand
+efficiency metrics, which express how much of a predicted potency is accounted for by molecular size
+\citep{hopkins2004, hopkins2014}, are reported beside the predictions in the Supplementary Material with their
+definitions; none was used as a filter.
 
-This stage generates computational hypotheses. None of the candidates was tested experimentally, and selectivity
-against human DHFR, which the antifolates among them are known to inhibit, was not assessed.
+What this stage measures is the reach of the deployed model, not a set of therapeutic candidates. No compound was
+tested experimentally, no structure-based calculation was performed, and selectivity against human DHFR, which the
+antifolates in the library are known to inhibit, was not assessed.
 
 \subsection{Computational Environment and Reproducibility}
 
-To support algorithmic transparency and computational reproducibility \citep{rojas2026}, all data preparation, model training, and evaluation steps were programmatically implemented in Python (version 3.11.16) and chained in a single entry point that runs every step of the study in order, from the construction of the training sets to the final consistency check of the manuscript. The computational environment relied on a standardized core software stack:
-
-\begin{itemize}
-	\item \textbf{Cheminformatics and Featurization:} RDKit (version 2025.9.3) \citep{landrum2025} executed all molecular parsing, structural standardization, and descriptor generation (2D, 3D, and ECFP4); Open Babel (version 3.1.1) \citep{babel2011} converted the receptor to PDBQT.
-	\item \textbf{Classical Machine Learning:} The nested cross-validation framework \citep{krstajic2014, calle2025} and baseline algorithms leveraged \texttt{scikit-learn} (version 1.6.0) \citep{pedregosa2011sklearn}, \texttt{xgboost} (version 3.1.2) \citep{chengeustrin2016XGBoost}, and \texttt{lightgbm} (version 4.6.0) \citep{kemeng2017LightGBM}. Data manipulation, matrix operations, and statistical tests were managed via \texttt{pandas} (version 2.3.3) \citep{mckinney2010pandas}, \texttt{numpy} (version 1.26.4) \citep{harris2020numpy}, and \texttt{scipy} (version 1.16.3).
-	\item \textbf{Deep Learning Infrastructure:} The D-MPNN graph models utilized \texttt{chemprop} (version 2.2.4) \citep{graff2026, heid2024} and \texttt{lightning} (version 2.6.5), with underlying tensor operations supported by PyTorch (\texttt{torch}, version 2.5.1) \citep{paszke2019pytorch}.
-	\item \textbf{Docking:} AutoDock Vina (Python bindings, version 1.2.7) \citep{trott2009} performed the docking and ligands were prepared with Meeko (version 0.8.0).
-	\item \textbf{Hardware Specifications:} All model training, architecture selection, and evaluation protocols ran on an Ubuntu 26.04 LTS workstation with two Intel(R) Xeon(R) E5-2695 v2 processors (24 physical cores, 48 threads, 2.4 GHz) and 247 GB of RAM, using CPU only; no GPU was involved.
-\end{itemize}
+Every step, from the construction of the training sets to the final consistency check of the manuscript, is
+implemented in Python 3.11.16 and chained in a single entry point that runs them in order \citep{rojas2026}. Molecular
+parsing, standardization and descriptor generation use RDKit 2025.9.3 \citep{landrum2025}; the classical models use
+\texttt{scikit-learn} 1.6.0 \citep{pedregosa2011sklearn}, \texttt{xgboost} 3.1.2 \citep{chengeustrin2016XGBoost} and
+\texttt{lightgbm} 4.6.0 \citep{kemeng2017LightGBM} over \texttt{pandas} 2.3.3 \citep{mckinney2010pandas},
+\texttt{numpy} 1.26.4 \citep{harris2020numpy} and \texttt{scipy} 1.16.3; the graph models use \texttt{chemprop} 2.2.4
+\citep{graff2026, heid2024} with \texttt{lightning} 2.6.5 on PyTorch 2.5.1 \citep{paszke2019pytorch}. Everything ran
+on CPU on one Ubuntu 26.04 LTS workstation (two Intel Xeon E5-2695 v2, 24 physical cores, 48 threads, 2.4 GHz, 247 GB
+of RAM); no GPU was involved, which is the machine every cost reported in Section~\ref{sec:cost_results} refers to.
 
 All random number generators were seeded (seed \RandomSeed), and the classical results are bitwise reproducible: the models that
 enter them are fitted single-threaded and parallelism is applied across independent tasks, so no result depends on how

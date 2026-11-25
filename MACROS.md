@@ -3,7 +3,7 @@
 
 # Macro catalogue
 
-1620 values exported by the pipeline, of which 445 are cited by the manuscript and 1175 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
+1620 values exported by the pipeline, of which 448 are cited by the manuscript and 1172 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
 
 Every number in the manuscript is one of these macros, never a literal, so re-running a step updates the text and rewording a sentence cannot change a value. To propose one for the text, add a row to `macro_notes.csv`; the note then appears in the Note column.
 
@@ -12,7 +12,7 @@ Every number in the manuscript is one of these macros, never a literal, so re-ru
 | [ADMET profile of the candidates](#admet-profile-of-the-candidates) | Admet* | 25 | 0 | 08 |
 | [Augmentation and selection ablation](#augmentation-and-selection-ablation) | Exp* | 100 | 30 | 04 |
 | [Settings this run used](#settings-this-run-used) | RandomSeed, NTrees, Iqr*, Noise*, Holdout*, Clip*, Morgan*, Gnn* | 19 | 19 | 00.1 |
-| [Curation of the benchmark data](#curation-of-the-benchmark-data) | Data* | 10 | 6 | 00 |
+| [Curation of the benchmark data](#curation-of-the-benchmark-data) | Data* | 10 | 9 | 00 |
 | [Docking and the consensus](#docking-and-the-consensus) | Dock* | 37 | 27 | 07 |
 | [Generalization across twelve MoleculeACE targets](#generalization-across-twelve-moleculeace-targets) | Gen* | 181 | 58 | 22 |
 | [Reproducibility of the neural benchmark](#reproducibility-of-the-neural-benchmark) | GnnRepeat* | 6 | 6 | 09.1 |
@@ -210,13 +210,13 @@ Record counts through the curation: the raw table, the duplicates, the two bench
 | --- | --- | --- | --- |
 | `\DataDuplicateMaxSpread` | 0.19 | 02materials.tex |  |
 | `\DataNAfterOutliers` | 872 | 02materials.tex |  |
-| `\DataNDuplicateGroups` | 42 | — |  |
+| `\DataNDuplicateGroups` | 42 | 02materials.tex |  |
 | `\DataNDuplicatesRemoved` | 45 | 02materials.tex |  |
 | `\DataNMain` | 827 | 02materials.tex |  |
-| `\DataNMixtures` | 1 | — |  |
+| `\DataNMixtures` | 1 | 02materials.tex |  |
 | `\DataNOutliers` | 2 | 02materials.tex |  |
 | `\DataNRaw` | 875 | 02materials.tex |  |
-| `\DataNReplicatesAveraged` | 4 | — |  |
+| `\DataNReplicatesAveraged` | 4 | 02materials.tex |  |
 | `\DataNSensitivity` | 829 | — |  |
 
 ## Docking and the consensus
@@ -1368,7 +1368,7 @@ Geometry of the re-docked crystallographic ligand that validates the docking pro
 | `\RedockChain` | B | supplementary_ML_GNN.tex |  |
 | `\RedockEnergy` | -7.63 | — |  |
 | `\RedockLigand` | CP6 | supplementary_ML_GNN.tex |  |
-| `\RedockRMSD` | 1.11 | 02materials.tex, pipeline_workflow.tex, supplementary_ML_GNN.tex |  |
+| `\RedockRMSD` | 1.11 | supplementary_ML_GNN.tex |  |
 | `\RedockThreshold` | 2.0 | supplementary_ML_GNN.tex |  |
 | `\RedockValidated` | true | — |  |
 
