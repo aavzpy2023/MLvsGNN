@@ -3,7 +3,7 @@
 
 # Macro catalogue
 
-1620 values exported by the pipeline, of which 448 are cited by the manuscript and 1172 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
+1620 values exported by the pipeline, of which 393 are cited by the manuscript and 1227 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
 
 Every number in the manuscript is one of these macros, never a literal, so re-running a step updates the text and rewording a sentence cannot change a value. To propose one for the text, add a row to `macro_notes.csv`; the note then appears in the Note column.
 
@@ -13,19 +13,19 @@ Every number in the manuscript is one of these macros, never a literal, so re-ru
 | [Augmentation and selection ablation](#augmentation-and-selection-ablation) | Exp* | 100 | 30 | 04 |
 | [Settings this run used](#settings-this-run-used) | RandomSeed, NTrees, Iqr*, Noise*, Holdout*, Clip*, Morgan*, Gnn* | 19 | 19 | 00.1 |
 | [Curation of the benchmark data](#curation-of-the-benchmark-data) | Data* | 10 | 9 | 00 |
-| [Docking and the consensus](#docking-and-the-consensus) | Dock* | 37 | 27 | 07 |
+| [Docking and the consensus](#docking-and-the-consensus) | Dock* | 37 | 0 | 07 |
 | [Generalization across twelve MoleculeACE targets](#generalization-across-twelve-moleculeace-targets) | Gen* | 181 | 58 | 22 |
 | [Reproducibility of the neural benchmark](#reproducibility-of-the-neural-benchmark) | GnnRepeat* | 6 | 6 | 09.1 |
-| [Stronger neural baselines](#stronger-neural-baselines) | Chemeleon*, Dmpnn*, MlpEcfp*, ClassicalMorganFold* | 214 | 16 | 19 |
+| [Stronger neural baselines](#stronger-neural-baselines) | Chemeleon*, Dmpnn*, MlpEcfp*, ClassicalMorganFold* | 214 | 20 | 19 |
 | [Tuned D-MPNN](#tuned-d-mpnn) | GnnTuned* | 54 | 31 | 12 |
 | [Default D-MPNN benchmark](#default-d-mpnn-benchmark) | ChemProp*, GnnVs*, GnnSearch* | 47 | 12 | 09 |
 | [Audit of the original pipeline](#audit-of-the-original-pipeline) | Kar*, Ladder*, Dnn* | 215 | 44 | 18 |
-| [Paired comparisons between representations](#paired-comparisons-between-representations) | NB*, Equiv*, Corrected* | 76 | 19 | 02 |
-| [Outlier sensitivity](#outlier-sensitivity) | Outlier* | 25 | 22 | 10 |
-| [Nested cross-validation of the four representations](#nested-cross-validation-of-the-four-representations) | Morgan*, RdkitTwoD*, Sel*, N*, Outer*, Inner* | 188 | 61 | 01 |
-| [Re-docking validation](#re-docking-validation) | Redock* | 11 | 5 | 06 |
+| [Paired comparisons between representations](#paired-comparisons-between-representations) | NB*, Equiv*, Corrected* | 76 | 13 | 02 |
+| [Outlier sensitivity](#outlier-sensitivity) | Outlier* | 25 | 20 | 10 |
+| [Nested cross-validation of the four representations](#nested-cross-validation-of-the-four-representations) | Morgan*, RdkitTwoD*, Sel*, N*, Outer*, Inner* | 188 | 46 | 01 |
+| [Re-docking validation](#re-docking-validation) | Redock* | 11 | 0 | 06 |
 | [Scaffold-grouped re-run](#scaffold-grouped-re-run) | Scaffold*, Random* | 306 | 37 | 13 |
-| [Virtual screening and applicability domain](#virtual-screening-and-applicability-domain) | Screen*, Cand*, Control* | 66 | 35 | 05 |
+| [Virtual screening and applicability domain](#virtual-screening-and-applicability-domain) | Screen*, Cand*, Control* | 66 | 31 | 05 |
 | [Measured cost per step](#measured-cost-per-step) | GnnFoldSec*, GnnTotal*, Classical*Fold*, GnnSearch* | 11 | 6 | 09 |
 | [y-randomization](#y-randomization) | YRandom* | 29 | 11 | 03 |
 
@@ -89,7 +89,7 @@ The hold-out experiments that reproduce the interventions of the original study 
 | `\ExpBNFeaturesTotal` | 2048 | 02materials.tex, 03Results.tex, supplementary_ML_GNN.tex |  |
 | `\ExpBRTwoCIHigh` | 0.794 | — |  |
 | `\ExpBRTwoCILow` | 0.566 | — |  |
-| `\ExpBRTwoMean` | 0.690 | 02materials.tex, 03Results.tex, 05Conclusions.tex |  |
+| `\ExpBRTwoMean` | 0.690 | 00abstract.tex, 02materials.tex, 03Results.tex, 05Conclusions.tex |  |
 | `\ExpBVsPaperBaselineInCI` | true | — |  |
 | `\ExpBVsPaperBaselinePBoot` | 0.3120 | — |  |
 | `\ExpBVsPaperBaselineSig` | false | — |  |
@@ -103,7 +103,7 @@ The hold-out experiments that reproduce the interventions of the original study 
 | `\ExpBleakyNFeaturesSelected` | 365 | 03Results.tex |  |
 | `\ExpBleakyRTwoCIHigh` | 0.851 | — |  |
 | `\ExpBleakyRTwoCILow` | 0.671 | — |  |
-| `\ExpBleakyRTwoMean` | 0.769 | 03Results.tex, 05Conclusions.tex |  |
+| `\ExpBleakyRTwoMean` | 0.769 | 00abstract.tex, 03Results.tex, 05Conclusions.tex |  |
 | `\ExpBleakyVsPaperBaselineInCI` | true | — |  |
 | `\ExpBleakyVsPaperBaselinePBoot` | 0.6840 | — |  |
 | `\ExpBleakyVsPaperBaselineSig` | false | — |  |
@@ -227,43 +227,43 @@ Binding energies of the candidates, and the agreement between the model's rankin
 
 | Macro | Current value | Cited in | Note |
 | --- | --- | --- | --- |
-| `\BisacodylDockScore` | -8.82 | 03Results.tex |  |
-| `\BisacodylMLpIC` | 4.84 | 03Results.tex |  |
-| `\DockActiveThresh` | -8.0 | 03Results.tex, supplementary_ML_GNN.tex |  |
+| `\BisacodylDockScore` | -8.82 | — |  |
+| `\BisacodylMLpIC` | 4.84 | — |  |
+| `\DockActiveThresh` | -8.0 | — |  |
 | `\DockBestCandidate` | TrimetrexateGlucuron | — |  |
 | `\DockBestDockScore` | -8.76 | — |  |
 | `\DockBestMLpIC` | 7.96 | — |  |
-| `\DockBoxSize` | 20.0 | supplementary_ML_GNN.tex |  |
-| `\DockCenterX` | 3.689 | supplementary_ML_GNN.tex |  |
-| `\DockCenterY` | 39.992 | supplementary_ML_GNN.tex |  |
-| `\DockCenterZ` | -62.818 | supplementary_ML_GNN.tex |  |
-| `\DockExhaustiveness` | 32 | supplementary_ML_GNN.tex |  |
-| `\DockInactiveThresh` | -7.5 | supplementary_ML_GNN.tex |  |
-| `\DockMLActiveThresh` | 6.5 | 03Results.tex, supplementary_ML_GNN.tex |  |
-| `\DockMLInactiveThresh` | 6.0 | supplementary_ML_GNN.tex |  |
+| `\DockBoxSize` | 20.0 | — |  |
+| `\DockCenterX` | 3.689 | — |  |
+| `\DockCenterY` | 39.992 | — |  |
+| `\DockCenterZ` | -62.818 | — |  |
+| `\DockExhaustiveness` | 32 | — |  |
+| `\DockInactiveThresh` | -7.5 | — |  |
+| `\DockMLActiveThresh` | 6.5 | — |  |
+| `\DockMLInactiveThresh` | 6.0 | — |  |
 | `\DockNDiscordant` | 0 | — | Number of compounds where the model and the docking disagree; quantifies the discordance the Discussion describes in words |
 | `\DockNFalseNegative` | 2 | — |  |
 | `\DockNNegative` | 0 | — |  |
 | `\DockNNeutral` | 11 | — |  |
-| `\DockNPoses` | 3 | supplementary_ML_GNN.tex |  |
-| `\DockNTotal` | 17 | 03Results.tex, supplementary_ML_GNN.tex |  |
-| `\DockNValidated` | 4 | 03Results.tex |  |
-| `\DockNValidatedUnique` | 4 | 03Results.tex |  |
+| `\DockNPoses` | 3 | — |  |
+| `\DockNTotal` | 17 | — |  |
+| `\DockNValidated` | 4 | — |  |
+| `\DockNValidatedUnique` | 4 | — |  |
 | `\DockRawBestDockScore` | -8.82 | — |  |
-| `\DockSpearmanP` | 0.3258 | 03Results.tex, 05Conclusions.tex |  |
-| `\DockSpearmanRho` | -0.254 | 03Results.tex, 05Conclusions.tex |  |
-| `\MethotrexateDockScore` | -8.66 | 03Results.tex |  |
-| `\MethotrexateMLpIC` | 7.47 | 03Results.tex |  |
-| `\PralatrexateDockScore` | -8.68 | 03Results.tex |  |
-| `\PralatrexateMLpIC` | 6.54 | 03Results.tex |  |
-| `\PyrimethamineDockScore` | -7.62 | 03Results.tex |  |
+| `\DockSpearmanP` | 0.3258 | — |  |
+| `\DockSpearmanRho` | -0.254 | — |  |
+| `\MethotrexateDockScore` | -8.66 | — |  |
+| `\MethotrexateMLpIC` | 7.47 | — |  |
+| `\PralatrexateDockScore` | -8.68 | — |  |
+| `\PralatrexateMLpIC` | 6.54 | — |  |
+| `\PyrimethamineDockScore` | -7.62 | — |  |
 | `\PyrimethamineMLpIC` | 6.49 | — |  |
-| `\TriamtereneDockScore` | -8.07 | 03Results.tex |  |
-| `\TriamtereneMLpIC` | 6.77 | 03Results.tex |  |
-| `\TrimethoprimDockScore` | -7.56 | 03Results.tex |  |
+| `\TriamtereneDockScore` | -8.07 | — |  |
+| `\TriamtereneMLpIC` | 6.77 | — |  |
+| `\TrimethoprimDockScore` | -7.56 | — |  |
 | `\TrimethoprimMLpIC` | 5.68 | — |  |
-| `\TrimetrexateDockScore` | -8.76 | 03Results.tex |  |
-| `\TrimetrexateMLpIC` | 7.96 | 03Results.tex |  |
+| `\TrimetrexateDockScore` | -8.76 | — |  |
+| `\TrimetrexateMLpIC` | 7.96 | — |  |
 
 ## Generalization across twelve MoleculeACE targets
 
@@ -319,7 +319,7 @@ The classical ensemble against the default D-MPNN on twelve external targets: pe
 | `\GenCvAdvCIHigh` | +0.127 | 03Results.tex, 05Conclusions.tex |  |
 | `\GenCvAdvCILow` | +0.058 | 03Results.tex, 05Conclusions.tex |  |
 | `\GenCvAdvMax` | +0.209 | 03Results.tex |  |
-| `\GenCvAdvMean` | +0.092 | 00abstract.tex, 03Results.tex, 05Conclusions.tex |  |
+| `\GenCvAdvMean` | +0.092 | 03Results.tex, 05Conclusions.tex |  |
 | `\GenCvAdvMin` | +0.035 | 03Results.tex |  |
 | `\GenCvAdvN` | 12 | — |  |
 | `\GenCvAdvNClassical` | 12 | — |  |
@@ -479,8 +479,8 @@ The pretrained CheMeleon model, the five-seed ensemble, the descriptor-augmented
 | Macro | Current value | Cited in | Note |
 | --- | --- | --- | --- |
 | `\ChemeleonCostFactor` | 5.5 | — |  |
-| `\ChemeleonCostFactorCores` | 0.48 | — |  |
-| `\ChemeleonFoldCoreMinutes` | 929 | — |  |
+| `\ChemeleonCostFactorCores` | 0.48 | 03Results.tex |  |
+| `\ChemeleonFoldCoreMinutes` | 929 | 03Results.tex |  |
 | `\ChemeleonFoldMinutes` | 232.2 | 03Results.tex |  |
 | `\ChemeleonMae` | 0.465 | 03Results.tex |  |
 | `\ChemeleonRTwoMean` | 0.741 | 00abstract.tex, 03Results.tex, 05Conclusions.tex, pipeline_workflow.tex |  |
@@ -531,12 +531,12 @@ The pretrained CheMeleon model, the five-seed ensemble, the descriptor-augmented
 | `\ChemeleonVsRdkitTwoDThreeDFpEquivPRTwo` | 0.003 | — |  |
 | `\ChemeleonVsRdkitTwoDThreeDFpPMae` | 0.983 | — |  |
 | `\ChemeleonVsRdkitTwoDThreeDFpPRTwo` | 1.000 | — |  |
-| `\ClassicalMorganFoldCoreMinutes` | 1934 | — |  |
+| `\ClassicalMorganFoldCoreMinutes` | 1934 | 03Results.tex |  |
 | `\ClassicalMorganFoldMinutes` | 42.1 | 03Results.tex |  |
 | `\DmpnnEnsCostFactor` | 0.87 | — |  |
-| `\DmpnnEnsCostFactorCores` | 0.08 | — |  |
-| `\DmpnnEnsFoldCoreMinutes` | 146 | — |  |
-| `\DmpnnEnsFoldMinutes` | 36.5 | 03Results.tex |  |
+| `\DmpnnEnsCostFactorCores` | 0.08 | 03Results.tex |  |
+| `\DmpnnEnsFoldCoreMinutes` | 146 | 03Results.tex |  |
+| `\DmpnnEnsFoldMinutes` | 36.5 | — |  |
 | `\DmpnnEnsMae` | 0.479 | — |  |
 | `\DmpnnEnsRTwoMean` | 0.721 | 03Results.tex |  |
 | `\DmpnnEnsRTwoStd` | 0.049 | 03Results.tex |  |
@@ -1074,14 +1074,14 @@ Corrected paired t-tests between every pair of representations, their Holm adjus
 | `\NBciLowRTwoTwoDVsTwoDThreeDFp` | -0.061 | — |  |
 | `\NBdiffMAEMorganVsTwoD` | 0.032 | — |  |
 | `\NBdiffMAEMorganVsTwoDFp` | 0.004 | 03Results.tex |  |
-| `\NBdiffMAEMorganVsTwoDThreeDFp` | 0.003 | 03Results.tex, 04Discussion.tex |  |
+| `\NBdiffMAEMorganVsTwoDThreeDFp` | 0.003 | 03Results.tex |  |
 | `\NBdiffMAETwoDFpVsTwoDThreeDFp` | 0.001 | — |  |
 | `\NBdiffMAETwoDVsTwoDFp` | 0.036 | — |  |
 | `\NBdiffMAETwoDVsTwoDThreeDFp` | 0.036 | — |  |
-| `\NBdiffRTwoMorganVsTwoD` | 0.042 | 04Discussion.tex |  |
+| `\NBdiffRTwoMorganVsTwoD` | 0.042 | — |  |
 | `\NBdiffRTwoMorganVsTwoDFp` | 0.001 | — |  |
-| `\NBdiffRTwoMorganVsTwoDThreeDFp` | 0.001 | 04Discussion.tex |  |
-| `\NBdiffRTwoTwoDFpVsTwoDThreeDFp` | 0.000 | 04Discussion.tex |  |
+| `\NBdiffRTwoMorganVsTwoDThreeDFp` | 0.001 | — |  |
+| `\NBdiffRTwoTwoDFpVsTwoDThreeDFp` | 0.000 | — |  |
 | `\NBdiffRTwoTwoDVsTwoDFp` | 0.040 | — |  |
 | `\NBdiffRTwoTwoDVsTwoDThreeDFp` | 0.041 | — |  |
 | `\NBequivPMAEMorganVsTwoD` | 0.1352 | — |  |
@@ -1098,13 +1098,13 @@ Corrected paired t-tests between every pair of representations, their Holm adjus
 | `\NBequivPRTwoTwoDVsTwoDThreeDFp` | 0.2209 | — |  |
 | `\NBpHolmMAEMorganVsTwoD` | 0.1929 | — |  |
 | `\NBpHolmMAEMorganVsTwoDFp` | 1.0000 | 03Results.tex |  |
-| `\NBpHolmMAEMorganVsTwoDThreeDFp` | 1.0000 | 04Discussion.tex |  |
+| `\NBpHolmMAEMorganVsTwoDThreeDFp` | 1.0000 | — |  |
 | `\NBpHolmMAETwoDFpVsTwoDThreeDFp` | 1.0000 | — |  |
 | `\NBpHolmMAETwoDVsTwoDFp` | 0.0022 | — |  |
 | `\NBpHolmMAETwoDVsTwoDThreeDFp` | 0.0063 | — |  |
-| `\NBpHolmRTwoMorganVsTwoD` | 0.0733 | 04Discussion.tex |  |
+| `\NBpHolmRTwoMorganVsTwoD` | 0.0733 | — |  |
 | `\NBpHolmRTwoMorganVsTwoDFp` | 1.0000 | — |  |
-| `\NBpHolmRTwoMorganVsTwoDThreeDFp` | 1.0000 | 04Discussion.tex |  |
+| `\NBpHolmRTwoMorganVsTwoDThreeDFp` | 1.0000 | — |  |
 | `\NBpHolmRTwoTwoDFpVsTwoDThreeDFp` | 1.0000 | — |  |
 | `\NBpHolmRTwoTwoDVsTwoDFp` | 0.0058 | — |  |
 | `\NBpHolmRTwoTwoDVsTwoDThreeDFp` | 0.0086 | — |  |
@@ -1117,7 +1117,7 @@ Corrected paired t-tests between every pair of representations, their Holm adjus
 | `\NBpRTwoMorganVsTwoD` | 0.0183 | 03Results.tex |  |
 | `\NBpRTwoMorganVsTwoDFp` | 0.9102 | 03Results.tex |  |
 | `\NBpRTwoMorganVsTwoDThreeDFp` | 0.9421 | 03Results.tex |  |
-| `\NBpRTwoTwoDFpVsTwoDThreeDFp` | 0.8955 | 03Results.tex, 04Discussion.tex |  |
+| `\NBpRTwoTwoDFpVsTwoDThreeDFp` | 0.8955 | 03Results.tex |  |
 | `\NBpRTwoTwoDVsTwoDFp` | 0.0010 | 03Results.tex |  |
 | `\NBpRTwoTwoDVsTwoDThreeDFp` | 0.0017 | 03Results.tex |  |
 
@@ -1133,11 +1133,11 @@ What changes when the two extreme potencies are kept: accuracy of every represen
 | `\OutlierFenceLow` | 2.06 | 02materials.tex |  |
 | `\OutlierHighErr` | 5.14 | 03Results.tex |  |
 | `\OutlierHighPIC` | 11.68 | 02materials.tex, 03Results.tex |  |
-| `\OutlierHighPred` | 6.53 | 03Results.tex |  |
+| `\OutlierHighPred` | 6.53 | — |  |
 | `\OutlierHighRatio` | 8.0 | 03Results.tex |  |
 | `\OutlierLowErr` | 3.40 | 03Results.tex |  |
 | `\OutlierLowPIC` | 1.56 | 02materials.tex, 03Results.tex |  |
-| `\OutlierLowPred` | 4.96 | 03Results.tex |  |
+| `\OutlierLowPred` | 4.96 | — |  |
 | `\OutlierLowRatio` | 5.3 | 03Results.tex |  |
 | `\OutlierMaxDeltaMAE` | +0.012 | 03Results.tex |  |
 | `\OutlierMaxDeltaRTwo` | -0.015 | 03Results.tex |  |
@@ -1181,7 +1181,7 @@ The main benchmark: accuracy of each representation over the outer folds, and ho
 | `\MorganPooledRTwoMax` | 0.761 | — |  |
 | `\MorganPooledRTwoMean` | 0.751 | — |  |
 | `\MorganPooledRTwoMin` | 0.736 | — |  |
-| `\MorganRTwoMean` | 0.748 | 00abstract.tex, 03Results.tex, 04Discussion.tex, 05Conclusions.tex, pipeline_workflow.tex |  |
+| `\MorganRTwoMean` | 0.748 | 00abstract.tex, 03Results.tex, 05Conclusions.tex, pipeline_workflow.tex |  |
 | `\MorganRTwoStd` | 0.045 | 00abstract.tex, 03Results.tex, 05Conclusions.tex |  |
 | `\MorganStability` | 76.0 | 02materials.tex, 03Results.tex, 04Discussion.tex |  |
 | `\NArchitectureCombos` | 41 | 02materials.tex, 04Discussion.tex, nested_cv_figure.tex |  |
@@ -1225,7 +1225,7 @@ The main benchmark: accuracy of each representation over the outer folds, and ho
 | `\RdkitTwoDFpPooledRTwoMax` | 0.758 | — |  |
 | `\RdkitTwoDFpPooledRTwoMean` | 0.750 | — |  |
 | `\RdkitTwoDFpPooledRTwoMin` | 0.735 | — |  |
-| `\RdkitTwoDFpRTwoMean` | 0.747 | 03Results.tex, 04Discussion.tex |  |
+| `\RdkitTwoDFpRTwoMean` | 0.747 | 03Results.tex |  |
 | `\RdkitTwoDFpRTwoStd` | 0.049 | 03Results.tex |  |
 | `\RdkitTwoDFpStability` | 28.0 | 03Results.tex, 04Discussion.tex |  |
 | `\RdkitTwoDMaeMean` | 0.491 | 03Results.tex |  |
@@ -1240,7 +1240,7 @@ The main benchmark: accuracy of each representation over the outer folds, and ho
 | `\RdkitTwoDPooledRTwoMax` | 0.716 | — |  |
 | `\RdkitTwoDPooledRTwoMean` | 0.709 | — |  |
 | `\RdkitTwoDPooledRTwoMin` | 0.699 | — |  |
-| `\RdkitTwoDRTwoMean` | 0.707 | 03Results.tex, 04Discussion.tex |  |
+| `\RdkitTwoDRTwoMean` | 0.707 | 03Results.tex |  |
 | `\RdkitTwoDRTwoStd` | 0.052 | 03Results.tex |  |
 | `\RdkitTwoDStability` | 56.0 | 03Results.tex |  |
 | `\RdkitTwoDThreeDFpBestArchitecture` | ET+XGB+SVM | — |  |
@@ -1258,32 +1258,32 @@ The main benchmark: accuracy of each representation over the outer folds, and ho
 | `\RdkitTwoDThreeDFpPooledRTwoMax` | 0.758 | — |  |
 | `\RdkitTwoDThreeDFpPooledRTwoMean` | 0.750 | — |  |
 | `\RdkitTwoDThreeDFpPooledRTwoMin` | 0.738 | — |  |
-| `\RdkitTwoDThreeDFpRTwoMean` | 0.748 | 03Results.tex, 04Discussion.tex |  |
+| `\RdkitTwoDThreeDFpRTwoMean` | 0.748 | 03Results.tex |  |
 | `\RdkitTwoDThreeDFpRTwoStd` | 0.048 | 03Results.tex |  |
 | `\RdkitTwoDThreeDFpStability` | 32.0 | 03Results.tex |  |
-| `\SelMorganETPct` | 8 | 03Results.tex |  |
-| `\SelMorganLGBMPct` | 8 | 03Results.tex |  |
+| `\SelMorganETPct` | 8 | — |  |
+| `\SelMorganLGBMPct` | 8 | — |  |
 | `\SelMorganNArchitectures` | 6 | — |  |
 | `\SelMorganNOthers` | 4 | 03Results.tex |  |
 | `\SelMorganOthersMaxCount` | 1 | 03Results.tex |  |
-| `\SelMorganRFPct` | 88 | 03Results.tex |  |
-| `\SelMorganSVMPct` | 92 | 03Results.tex |  |
+| `\SelMorganRFPct` | 88 | — |  |
+| `\SelMorganSVMPct` | 92 | — |  |
 | `\SelMorganSecond` | RF+ET+SVM | 03Results.tex |  |
 | `\SelMorganSecondCount` | 2 | 03Results.tex |  |
-| `\SelMorganSizeOnePct` | 0 | 03Results.tex |  |
-| `\SelMorganSizeThreePct` | 100 | 03Results.tex |  |
-| `\SelMorganSizeTwoPct` | 0 | 03Results.tex |  |
+| `\SelMorganSizeOnePct` | 0 | — |  |
+| `\SelMorganSizeThreePct` | 100 | — |  |
+| `\SelMorganSizeTwoPct` | 0 | — |  |
 | `\SelMorganTopCount` | 19 | 03Results.tex |  |
-| `\SelMorganXGBPct` | 92 | 03Results.tex |  |
-| `\SelMorgankNNPct` | 12 | 03Results.tex |  |
-| `\SelRdkitTwoDETPct` | 100 | 03Results.tex |  |
-| `\SelRdkitTwoDFpETPct` | 100 | 03Results.tex |  |
+| `\SelMorganXGBPct` | 92 | — |  |
+| `\SelMorgankNNPct` | 12 | — |  |
+| `\SelRdkitTwoDETPct` | 100 | — |  |
+| `\SelRdkitTwoDFpETPct` | 100 | — |  |
 | `\SelRdkitTwoDFpLGBMPct` | 28 | — |  |
 | `\SelRdkitTwoDFpNArchitectures` | 5 | — |  |
 | `\SelRdkitTwoDFpNOthers` | 3 | — |  |
 | `\SelRdkitTwoDFpOthersMaxCount` | 4 | — |  |
 | `\SelRdkitTwoDFpRFPct` | 16 | — |  |
-| `\SelRdkitTwoDFpSVMPct` | 100 | 03Results.tex |  |
+| `\SelRdkitTwoDFpSVMPct` | 100 | — |  |
 | `\SelRdkitTwoDFpSecond` | ET+XGB+SVM | — |  |
 | `\SelRdkitTwoDFpSecondCount` | 6 | — |  |
 | `\SelRdkitTwoDFpSizeOnePct` | 0 | — |  |
@@ -1297,19 +1297,19 @@ The main benchmark: accuracy of each representation over the outer folds, and ho
 | `\SelRdkitTwoDNOthers` | 2 | — |  |
 | `\SelRdkitTwoDOthersMaxCount` | 1 | — |  |
 | `\SelRdkitTwoDRFPct` | 36 | — |  |
-| `\SelRdkitTwoDSVMPct` | 96 | 03Results.tex |  |
+| `\SelRdkitTwoDSVMPct` | 96 | — |  |
 | `\SelRdkitTwoDSecond` | RF+ET+SVM | — |  |
 | `\SelRdkitTwoDSecondCount` | 9 | — |  |
 | `\SelRdkitTwoDSizeOnePct` | 4 | — |  |
 | `\SelRdkitTwoDSizeThreePct` | 92 | — |  |
 | `\SelRdkitTwoDSizeTwoPct` | 4 | — |  |
-| `\SelRdkitTwoDThreeDFpETPct` | 100 | 03Results.tex |  |
+| `\SelRdkitTwoDThreeDFpETPct` | 100 | — |  |
 | `\SelRdkitTwoDThreeDFpLGBMPct` | 24 | — |  |
 | `\SelRdkitTwoDThreeDFpNArchitectures` | 5 | — |  |
 | `\SelRdkitTwoDThreeDFpNOthers` | 3 | — |  |
 | `\SelRdkitTwoDThreeDFpOthersMaxCount` | 6 | — |  |
 | `\SelRdkitTwoDThreeDFpRFPct` | 16 | — |  |
-| `\SelRdkitTwoDThreeDFpSVMPct` | 100 | 03Results.tex |  |
+| `\SelRdkitTwoDThreeDFpSVMPct` | 100 | — |  |
 | `\SelRdkitTwoDThreeDFpSecond` | ET+SVM | — |  |
 | `\SelRdkitTwoDThreeDFpSecondCount` | 6 | — |  |
 | `\SelRdkitTwoDThreeDFpSizeOnePct` | 0 | — |  |
@@ -1364,12 +1364,12 @@ Geometry of the re-docked crystallographic ligand that validates the docking pro
 | `\RedockCenterX` | 3.689 | — |  |
 | `\RedockCenterY` | 39.992 | — |  |
 | `\RedockCenterZ` | -62.818 | — |  |
-| `\RedockCentroidDist` | 0.35 | supplementary_ML_GNN.tex |  |
-| `\RedockChain` | B | supplementary_ML_GNN.tex |  |
+| `\RedockCentroidDist` | 0.35 | — |  |
+| `\RedockChain` | B | — |  |
 | `\RedockEnergy` | -7.63 | — |  |
-| `\RedockLigand` | CP6 | supplementary_ML_GNN.tex |  |
-| `\RedockRMSD` | 1.11 | supplementary_ML_GNN.tex |  |
-| `\RedockThreshold` | 2.0 | supplementary_ML_GNN.tex |  |
+| `\RedockLigand` | CP6 | — |  |
+| `\RedockRMSD` | 1.11 | — |  |
+| `\RedockThreshold` | 2.0 | — |  |
 | `\RedockValidated` | true | — |  |
 
 ## Scaffold-grouped re-run
@@ -1695,8 +1695,8 @@ The FDA library funnel, the similarity domain with its threshold sensitivity, th
 
 | Macro | Current value | Cited in | Note |
 | --- | --- | --- | --- |
-| `\AntifolateLEMax` | 0.40 | 03Results.tex |  |
-| `\AntifolateLEMin` | 0.26 | 03Results.tex |  |
+| `\AntifolateLEMax` | 0.40 | — |  |
+| `\AntifolateLEMin` | 0.26 | — |  |
 | `\CandMethotrexateBEI` | 16.4 | — |  |
 | `\CandMethotrexateLE` | 0.31 | — |  |
 | `\CandMethotrexateLower` | 6.37 | — |  |
@@ -1715,8 +1715,8 @@ The FDA library funnel, the similarity domain with its threshold sensitivity, th
 | `\CandPyrimethaminePred` | 6.49 | — |  |
 | `\CandPyrimethamineSim` | 0.66 | — |  |
 | `\CandPyrimethamineUpper` | 7.60 | — |  |
-| `\CandTriamtereneBEI` | 26.7 | 03Results.tex |  |
-| `\CandTriamtereneLE` | 0.49 | 03Results.tex |  |
+| `\CandTriamtereneBEI` | 26.7 | — |  |
+| `\CandTriamtereneLE` | 0.49 | — |  |
 | `\CandTriamtereneLower` | 5.67 | 03Results.tex |  |
 | `\CandTriamterenePred` | 6.77 | 03Results.tex |  |
 | `\CandTriamtereneSim` | 0.60 | 03Results.tex |  |
@@ -1745,13 +1745,13 @@ The FDA library funnel, the similarity domain with its threshold sensitivity, th
 | `\ScreenADTrainMedian` | 0.69 | 03Results.tex, 04Discussion.tex |  |
 | `\ScreenADZ` | 0.5 | 02materials.tex, supplementary_ML_GNN.tex |  |
 | `\ScreenConformalCoverage` | 90 | 02materials.tex, 03Results.tex |  |
-| `\ScreenConformalHalfWidth` | 1.10 | 02materials.tex, 03Results.tex, 04Discussion.tex |  |
+| `\ScreenConformalHalfWidth` | 1.10 | 02materials.tex, 03Results.tex, 04Discussion.tex, 05Conclusions.tex |  |
 | `\ScreenConformalNCal` | 128 | 02materials.tex, 03Results.tex |  |
 | `\ScreenMaskBits` | 744 | 04Discussion.tex |  |
 | `\ScreenMaxMW` | 1000 | 02materials.tex |  |
 | `\ScreenNCandidates` | 17 | 03Results.tex |  |
 | `\ScreenNCandidatesInDomain` | 6 | 03Results.tex, 04Discussion.tex |  |
-| `\ScreenNCandidatesInDomainNovel` | 0 | 03Results.tex |  |
+| `\ScreenNCandidatesInDomainNovel` | 0 | 03Results.tex, 05Conclusions.tex |  |
 | `\ScreenNCandidatesInTrain` | 7 | — |  |
 | `\ScreenNDomain` | 14 | 00abstract.tex, 03Results.tex, 04Discussion.tex, 05Conclusions.tex |  |
 | `\ScreenNLibrary` | 3378 | 02materials.tex, 03Results.tex, pipeline_workflow.tex |  |

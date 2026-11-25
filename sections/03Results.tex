@@ -66,7 +66,13 @@ reproducible only when the selection is allowed to see the test data.
 \subsection{Comparative Performance of Classical ML Across Feature Spaces}
 \label{sec:res_classical}
 
-We established a baseline for TgDHFR inhibitor prediction by evaluating classical machine learning ensembles across four molecular representations with a \TotalOuterFolds-fold nested cross-validation framework. Figure~\ref{fig:nested_cv_boxplot} shows the distribution of the \TotalOuterFolds\ outer-fold $R^2$ values of each, in the order used below. The purely structural Morgan fingerprints (ECFP4, \MorganNFeaturesTotal\ bits) reached $R^2 = \MorganRTwoMean \pm \MorganRTwoStd$ (MAE = \MorganMaeMean), the 3D hybrid space $R^2 = \RdkitTwoDThreeDFpRTwoMean \pm \RdkitTwoDThreeDFpRTwoStd$ (MAE = \RdkitTwoDThreeDFpMaeMean), and RDKit 2D descriptors combined with fingerprints $R^2 = \RdkitTwoDFpRTwoMean \pm \RdkitTwoDFpRTwoStd$ (MAE = \RdkitTwoDFpMaeMean). RDKit 2D descriptors alone were clearly inferior ($R^2 = \RdkitTwoDRTwoMean \pm \RdkitTwoDRTwoStd$, MAE = \RdkitTwoDMaeMean). Figure~\ref{S-fig:performance_summary} shows the per-fold values of both metrics with their confidence intervals.
+The four representations were evaluated under the nested protocol of Section~\ref{sec:materials_ncv}
+(Figure~\ref{fig:nested_cv_boxplot}; Figure~\ref{S-fig:performance_summary} gives the per-fold values of both metrics
+with their confidence intervals). Morgan fingerprints on their own (ECFP4, \MorganNFeaturesTotal\ bits) reached $R^2 =
+\MorganRTwoMean \pm \MorganRTwoStd$ (MAE = \MorganMaeMean), the 2D+3D+FP hybrid $\RdkitTwoDThreeDFpRTwoMean \pm
+\RdkitTwoDThreeDFpRTwoStd$ (MAE = \RdkitTwoDThreeDFpMaeMean) and the 2D+FP hybrid $\RdkitTwoDFpRTwoMean \pm
+\RdkitTwoDFpRTwoStd$ (MAE = \RdkitTwoDFpMaeMean). The RDKit 2D descriptors alone were the weakest by a wide margin
+($R^2 = \RdkitTwoDRTwoMean \pm \RdkitTwoDRTwoStd$, MAE = \RdkitTwoDMaeMean).
 
 \begin{figure}[htbp]
 	\centering
@@ -75,11 +81,38 @@ We established a baseline for TgDHFR inhibitor prediction by evaluating classica
 	\label{fig:nested_cv_boxplot}
 \end{figure}
 
-Differences between representations were assessed with Nadeau-Bengio corrected paired $t$-tests on the shared outer folds. The three fingerprint-containing spaces could not be separated in $R^2$ (Morgan versus 2D descriptors with fingerprints, $p = \NBpRTwoMorganVsTwoDFp$; Morgan versus the 3D hybrid, $p = \NBpRTwoMorganVsTwoDThreeDFp$; 2D descriptors with fingerprints versus the 3D hybrid, $p = \NBpRTwoTwoDFpVsTwoDThreeDFp$), and all three pairs are equivalent within the $\pm\EquivMarginRTwo$ margin, so the absence of a difference here is a demonstrated equivalence and not an underpowered comparison. In MAE, Morgan trailed the two hybrid spaces by \NBdiffMAEMorganVsTwoDFp\ and \NBdiffMAEMorganVsTwoDThreeDFp\ $pIC_{50}$ units ($p = \NBpMAEMorganVsTwoDFp$ and $p = \NBpMAEMorganVsTwoDThreeDFp$), a small gap that is no longer significant after Holm adjustment for the six comparisons ($p_{\mathrm{Holm}} = \NBpHolmMAEMorganVsTwoDFp$ for both). Table~\ref{S-tab:pairwise} gives the six comparisons in both metrics. In contrast, 2D descriptors alone were significantly worse than every space that includes fingerprints (versus 2D descriptors with fingerprints, $p = \NBpRTwoTwoDVsTwoDFp$; versus the 3D hybrid, $p = \NBpRTwoTwoDVsTwoDThreeDFp$; versus Morgan, $p = \NBpRTwoMorganVsTwoD$). Topological fingerprints are therefore the primary driver of predictive capacity, and the ten 3D shape descriptors derived from ETKDGv3 embedding and MMFF94 minimization added no measurable advantage for this benchmark. Because the three fingerprint-containing spaces are equivalent rather than merely indistinguishable, the choice among them for the deployed model is not a choice about accuracy. Morgan fingerprints were adopted for the feature selection, the augmentation study and the virtual screening on that basis: within a set of demonstrated equivalents, they are the only space that needs neither descriptor calculation nor conformer generation.
+Differences between representations were assessed with Nadeau--Bengio corrected paired $t$-tests on the shared outer
+folds (Table~\ref{S-tab:pairwise} gives the six comparisons in both metrics). The three fingerprint-containing spaces
+could not be separated in $R^2$ (Morgan versus 2D+FP, $p = \NBpRTwoMorganVsTwoDFp$; Morgan versus 2D+3D+FP, $p =
+\NBpRTwoMorganVsTwoDThreeDFp$; 2D+FP versus 2D+3D+FP, $p = \NBpRTwoTwoDFpVsTwoDThreeDFp$), and all three pairs are
+equivalent within the $\pm\EquivMarginRTwo$ margin, so the absence of a difference here is a demonstrated equivalence
+and not an underpowered comparison. In MAE, Morgan trailed the two hybrids by \NBdiffMAEMorganVsTwoDFp\ and
+\NBdiffMAEMorganVsTwoDThreeDFp\ $pIC_{50}$ units ($p = \NBpMAEMorganVsTwoDFp$ and $p =
+\NBpMAEMorganVsTwoDThreeDFp$), a gap that does not survive Holm adjustment for the six comparisons
+($p_{\mathrm{Holm}} = \NBpHolmMAEMorganVsTwoDFp$ for both). The 2D descriptors alone, by contrast, were worse than
+every space that includes fingerprints (versus 2D+FP, $p = \NBpRTwoTwoDVsTwoDFp$; versus 2D+3D+FP, $p =
+\NBpRTwoTwoDVsTwoDThreeDFp$; versus Morgan, $p = \NBpRTwoMorganVsTwoD$). Topological fingerprints therefore carry the
+predictive signal, and the ten 3D shape descriptors added nothing measurable to it.
+
+That the three fingerprint spaces are equivalent, rather than merely indistinguishable, makes the choice among them
+for the deployed model a choice about cost. Morgan fingerprints were adopted for the feature selection, the
+augmentation study and the screening on that basis: within a set of demonstrated equivalents, they are the only space
+that needs neither descriptor calculation nor conformer generation.
 
 To rule out chance correlation, the y-randomization tests prescribed by \citep{rucker2007} were run in four forms, each with \YRandomNPermutations\ randomizations scored by \YRandomCVFolds-fold cross-validation (Table~\ref{S-tab:yrandom}). Applied to the stacking architecture alone (\YRandomArchitecture: random forest, XGBoost and SVR with a ridge meta-learner, on all \ExpBNFeaturesTotal\ bits), the real model reached $R^2 = \YRandomTrueRTwo$ (a single \YRandomCVFolds-fold partition, which explains the small difference from the nested estimate) while the permuted models collapsed to $\YRandomMeanRTwo \pm \YRandomStdRTwo$, a separation of $Z = \YRandomZScore$ standard deviations. The demanding form of the test repeats the whole procedure that produces the deployed screening model, bit selection included, inside every randomization: the separation then falls to $Z = \YRandomProcZScore$ when the response is permuted and to $Z = \YRandomProcPseudoZScore$ when the descriptors themselves are replaced by random ones, the smallest of the four and still far outside the randomized distribution. All four reach the smallest $p$ attainable with \YRandomNPermutations\ permutations ($p = \YRandomPValue$ against $\alpha = \YRandomAlpha$). Neither the architecture nor the selection procedure therefore owes its accuracy to chance correlation.
 
-Architecture selection was only partly stable, and markedly less so outside the Morgan space (Figure~\ref{fig:algorithm_selection}; Figure~\ref{S-fig:selection_heatmap} gives the full grid of combinations chosen in every fold and representation). Within the Morgan space, Support Vector Regression entered the selected ensemble in \SelMorganSVMPct\% of the outer folds, XGBoost in \SelMorganXGBPct\% and Random Forest in \SelMorganRFPct\%, followed at a distance by $k$-nearest neighbors (\SelMorgankNNPct\%), LightGBM (\SelMorganLGBMPct\%) and Extra Trees (\SelMorganETPct\%); the selected ensembles contained one, two, or three models in \SelMorganSizeOnePct\%, \SelMorganSizeTwoPct\%, and \SelMorganSizeThreePct\% of the folds. One combination dominated without being universal: \MorganBestArchitecture\ won \MorganStability\% of the folds (\SelMorganTopCount/\TotalOuterFolds), followed by \SelMorganSecond\ (\SelMorganSecondCount/\TotalOuterFolds) and \SelMorganNOthers\ further architectures, none of them chosen in more than \SelMorganOthersMaxCount\ of the \TotalOuterFolds\ folds. The descriptor-based spaces were less settled. Their base learners are consistent (Extra Trees entered in \SelRdkitTwoDETPct\%, \SelRdkitTwoDFpETPct\%, and \SelRdkitTwoDThreeDFpETPct\% of the folds of the 2D, 2D+FP, and 2D+3D+FP spaces, and SVR in \SelRdkitTwoDSVMPct\%, \SelRdkitTwoDFpSVMPct\%, and \SelRdkitTwoDThreeDFpSVMPct\%), but the exact three-model combination varied much more: the most frequent one was chosen in \RdkitTwoDStability\%, \RdkitTwoDFpStability\%, and \RdkitTwoDThreeDFpStability\% of the folds, against \MorganStability\% for Morgan. Table~\ref{S-tab:selection} reports the composition of the selected ensembles for every representation. Aggregated performance is stable across outer folds, but outside the Morgan space the \NCompounds-compound benchmark does not let the inner loop settle on one ensemble, so the reported performance is that of the selection procedure rather than that of a fixed architecture.
+Architecture selection was only partly stable, and markedly less so outside the Morgan space
+(Figure~\ref{fig:algorithm_selection}; Figure~\ref{S-fig:selection_heatmap} gives the combination chosen in every fold
+and representation, Table~\ref{S-tab:selection} the composition of the selected ensembles). In the Morgan space one
+combination dominated without being universal: \MorganBestArchitecture\ won \MorganStability\% of the folds
+(\SelMorganTopCount/\TotalOuterFolds), followed by \SelMorganSecond\ (\SelMorganSecondCount/\TotalOuterFolds) and
+\SelMorganNOthers\ further architectures, none of them chosen in more than \SelMorganOthersMaxCount\ of the
+\TotalOuterFolds\ folds. The descriptor-based spaces were less settled. Their base learners recur, Extra Trees and SVR
+entering most of their selected ensembles, but the exact three-model combination varied much more: the most frequent
+one was chosen in \RdkitTwoDStability\%, \RdkitTwoDFpStability\% and \RdkitTwoDThreeDFpStability\% of the folds,
+against \MorganStability\% for Morgan. Aggregated performance is stable across outer folds, but at \NCompounds\
+compounds the inner loop does not settle on one ensemble, so the reported performance is that of the selection
+procedure rather than of a fixed architecture.
 
 \begin{figure}[htbp]
 	\centering
@@ -88,7 +121,15 @@ Architecture selection was only partly stable, and markedly less so outside the 
 	\label{fig:algorithm_selection}
 \end{figure}
 
-We then placed these results against the incremental progression reported in the original study (Table~\ref{tab:methodological_comparison}). Our classical stacking ensemble trained solely on Morgan features ($R^2 = \MorganRTwoMean$) performed comparably to their unselected 2D/3D/FP baseline ($R^2 = \PaperBaselineRTwo$); under a Nadeau-Bengio corrected one-sample $t$-test the difference was not significant ($t = \TStatMorganVsPaperBaseline$, $p = \PValueMorganVsPaperBaseline$). In contrast, the literature value for the model with permutation-importance feature selection ($R^2 = \PaperSelectedRTwo$) lies significantly above our nested cross-validated Morgan estimate ($t = \TStatMorganVsPaperSelected$, $p = \PValueMorganVsPaperSelected$), and so does the final data-augmented deep neural network ensemble ($R^2 = \PaperFinalRTwo$; $t = \TStatMorganVsPaperFinal$, $p = \PValueMorganVsPaperFinal$). This comparison has a limitation: the original values come from a single hold-out split without a reported dispersion and are treated here as fixed constants, so the test does not capture the sampling variability of that split. Achieving a competitive baseline ($R^2 \approx \PaperBaselineRTwo$) does not require computationally expensive 3D descriptors or complex neural network architectures; simple 2D fingerprints paired with classical algorithms suffice.
+Placed against the progression reported in the original study (Table~\ref{tab:methodological_comparison}), the
+classical ensemble on Morgan features ($R^2 = \MorganRTwoMean$) matches their unselected 2D/3D/FP baseline ($R^2 =
+\PaperBaselineRTwo$), the difference not reaching significance under a Nadeau--Bengio corrected one-sample $t$-test
+($t = \TStatMorganVsPaperBaseline$, $p = \PValueMorganVsPaperBaseline$). Their feature-selected model ($R^2 =
+\PaperSelectedRTwo$) lies above our nested estimate ($t = \TStatMorganVsPaperSelected$, $p =
+\PValueMorganVsPaperSelected$), and so does their final data-augmented deep ensemble ($R^2 = \PaperFinalRTwo$; $t =
+\TStatMorganVsPaperFinal$, $p = \PValueMorganVsPaperFinal$). One limitation bounds these three tests: the original
+values come from a single hold-out split without a reported dispersion and are treated here as fixed constants, so the
+tests do not capture the sampling variability of that split.
 
 \begin{table}[htbp]
 	\centering
@@ -108,7 +149,24 @@ We then placed these results against the incremental progression reported in the
 	\end{tabular}
 \end{table}
 
-To test whether the interventions credited with the gains of the original study transfer to classical learners, we replicated its protocol (\HoldoutPct\% hold-out, seed \RandomSeed; \ExpNTest\ molecules held out before any selection or augmentation, \ExpNDev\ for development) on a stacking ensemble (Figure~\ref{fig:augmentation_ablation}). The unselected baseline reached $R^2 = \ExpARTwoMean$ (MAE = \ExpAMae). Permutation-importance selection (\ExpBNFeaturesSelected\ of \ExpBNFeaturesTotal\ bits retained) yielded $R^2 = \ExpBRTwoMean$ (MAE = \ExpBMae), and Gaussian-noise augmentation yielded $R^2 = \ExpCRTwoMean$ (MAE = \ExpCMae). Paired bootstrap differences showed no significant effect of either intervention: selection changed $R^2$ by $\ExpBvsADeltaRTwo$ (95\% CI $[\ExpBvsADeltaCILow, \ExpBvsADeltaCIHigh]$) and augmentation by $\ExpCvsADeltaRTwo$ (95\% CI $[\ExpCvsADeltaCILow, \ExpCvsADeltaCIHigh]$) relative to the baseline, and both intervals include zero. The hold-out intervals are wide, spanning roughly 0.2 $R^2$ units, and contain the original baseline of \PaperBaselineRTwo; the original values of \PaperSelectedRTwo\ and \PaperFinalRTwo\ lie above the upper limits of the intervals for selection ($p_{\mathrm{boot}} = \ExpBVsPaperSelectedPBoot$) and augmentation ($p_{\mathrm{boot}} = \ExpCVsPaperFinalPBoot$), respectively. The gains reported for the original deep ensemble were therefore not reproduced by feature selection or augmentation applied to a classical learner; they may depend on the neural architecture, or reflect the sampling variability of a single hold-out split. Two properties of the replicated interventions limit how strong this negative result is. First, the permutation importance was computed on the data the model was fitted on, so the selection removes essentially the bits the model never uses and little else, and no change is expected for tree-based learners. Second, Gaussian noise of $\sigma \leq \NoiseLevelHigh$ added to binary fingerprint bits barely moves the split thresholds of tree models, so the augmented copies are almost identical to the originals. Neither intervention was therefore a demanding test of its idea.
+The same interventions were then applied to a classical learner under the original hold-out protocol
+(\HoldoutPct\% hold-out, seed \RandomSeed; \ExpNTest\ molecules held out before any selection or augmentation,
+\ExpNDev\ for development; Figure~\ref{fig:augmentation_ablation}). The unselected baseline reached $R^2 =
+\ExpARTwoMean$ (MAE = \ExpAMae), permutation-importance selection \ExpBRTwoMean\ (MAE = \ExpBMae) with
+\ExpBNFeaturesSelected\ of \ExpBNFeaturesTotal\ bits retained, and Gaussian-noise augmentation \ExpCRTwoMean\ (MAE =
+\ExpCMae). Neither intervention had a detectable effect: selection changed $R^2$ by $\ExpBvsADeltaRTwo$ (95\% CI
+$[\ExpBvsADeltaCILow, \ExpBvsADeltaCIHigh]$) and augmentation by $\ExpCvsADeltaRTwo$ ($[\ExpCvsADeltaCILow,
+\ExpCvsADeltaCIHigh]$), both intervals including zero. Those intervals span roughly 0.2 $R^2$ units and contain the
+original baseline of \PaperBaselineRTwo, while the reported \PaperSelectedRTwo\ and \PaperFinalRTwo\ lie above their
+upper limits ($p_{\mathrm{boot}} = \ExpBVsPaperSelectedPBoot$ and $\ExpCVsPaperFinalPBoot$). The reported gains
+therefore do not reproduce on a classical learner, which leaves two possibilities open: that they depend on the neural
+architecture, or that they reflect the variability of a single hold-out split.
+
+How strong that negative result is depends on how demanding the two interventions are, and neither is demanding here.
+The permutation importance is computed on the data the model was fitted on, so the selection removes the bits the
+model never uses and little else, which changes nothing for a tree-based learner. Gaussian noise of $\sigma \leq
+\NoiseLevelHigh$ added to binary fingerprint bits barely moves the split thresholds of tree models, so the augmented
+copies are almost identical to the originals.
 
 \begin{figure}[htbp]
 	\centering
@@ -131,7 +189,13 @@ Tuning did not change this picture. In the nested search, the selected configura
 
 Equivalence is a separate question; Table~\ref{S-tab:gnn_pairwise} gives every comparison of the two network variants against the four representations, in both metrics, from which the figures below are taken. With the $\pm\EquivMarginRTwo$ margin, the tuned network was equivalent to the 2D descriptors in $R^2$ (90\% CI $[\GnnTunedVsRdkitTwoDCILowRTwo, \GnnTunedVsRdkitTwoDCIHighRTwo]$, $p = \GnnTunedVsRdkitTwoDEquivPRTwo$), but equivalence to the Morgan ensemble could not be shown for $R^2$ (90\% CI $[\GnnTunedVsMorganCILowRTwo, \GnnTunedVsMorganCIHighRTwo]$, $p = \GnnTunedVsMorganEquivPRTwo$). Equivalence in MAE could not be shown either ($\Delta = \GnnTunedVsMorganDiffMae$, 90\% CI $[\GnnTunedVsMorganCILowMae, \GnnTunedVsMorganCIHighMae]$, $p = \GnnTunedVsMorganEquivPMae$), because the upper limit of the interval exceeds the margin. The two tests therefore agree: against the Morgan ensemble the network is neither shown to be equivalent nor comfortably shown to be worse, and the data leave open a deficit in $R^2$ as large as $\Delta R^2 = \GnnTunedVsMorganCILowRTwo$. Against the 2D descriptors, by contrast, equivalence holds in both metrics ($p = \GnnTunedVsRdkitTwoDEquivPRTwo$ for $R^2$ and $\GnnTunedVsRdkitTwoDEquivPMae$ for MAE). The tuned search was deliberately modest (Methods), so a larger search or a different architecture could change this.
 
-Both graph-network variants and the classical ensembles fall in the same range as the original study's unselected baseline ($R^2 = \PaperBaselineRTwo$). The final augmented ensemble of the original study ($R^2 = \PaperFinalRTwo$) lies above this range, but, as discussed in Section~\ref{sec:res_classical}, that value comes from a single hold-out split and was not reproduced by selection or augmentation on a classical learner. Under the data volume of this benchmark, the graph architecture therefore did not provide a gain over fixed fingerprints; it trailed the fingerprint-based ensembles by about \GnnTunedVsMorganDiffRTwo\ in $R^2$, a difference whose adjusted $p$ values fall just below 0.05 and which leaves the network on a par with 2D descriptors alone. The defensible reading is that the graph representation, trained this way, buys nothing here, not that it is inferior in principle.
+Both graph-network variants and the classical ensembles fall in the range of the original study's unselected baseline
+($R^2 = \PaperBaselineRTwo$); its final augmented ensemble ($\PaperFinalRTwo$) lies above them, a value that
+Section~\ref{sec:res_classical} has already placed. At the data volume of this benchmark the graph architecture
+brought no gain over fixed fingerprints: it trailed the fingerprint-based ensembles by about
+\GnnTunedVsMorganDiffRTwo\ in $R^2$, by adjusted $p$ values that fall just below 0.05, and ended on a par with the 2D
+descriptors alone. What that supports is that the graph representation trained this way buys nothing here, not that it
+is inferior in principle.
 
 \label{sec:cost_results}
 Computational cost does not favor the classical approach in this protocol, but the comparison needs care (Table~\ref{tab:cost}). One default D-MPNN training took about \GnnFoldSecMean\ s on the workstation CPU (about \GnnTotalMin\ minutes for the \TotalOuterFolds\ folds), whereas a classical outer fold with its complete inner search took between \ClassicalFoldSecMin\ and \ClassicalFoldSecMax\ s depending on the representation (\ClassicalMorganFoldSec\ s, about \ClassicalMorganTotalHours\ h in total, for Morgan). The default network received no model selection. When it did, in the tuned variant, one outer fold took \GnnTunedFoldSecMean\ s, about \GnnTunedTotalHours\ h of worker time for the whole benchmark. That is more than the \ClassicalMorganTotalHours\ h of the Morgan protocol, although not more than the most expensive classical representation (\ClassicalFoldSecMax\ s per fold), and the network's search was the smaller of the two. The case for the classical ensembles therefore rests on accuracy that is not lower, on simpler inputs and models that run on a CPU, and on a deployed model that uses only a subset of the fingerprint bits, and not on a shorter benchmark. For the study as a whole, a complete execution from scratch takes on the order of eight days on this workstation, dominated by the three nested cross-validation runs (main, sensitivity and scaffold-grouped, between 46 and 57 hours each) and the y-randomization test (about 19 hours); the repository documents the measured cost of every step.
@@ -155,13 +219,17 @@ classical ensembles use reached \MlpEcfpRTwoMean.
 	\projtable{latex/strong_baselines_table.tex}
 \end{table}
 
-The pretrained network needed \ChemeleonFoldMinutes\ minutes of wall-clock time per outer fold against the
-\ClassicalMorganFoldMinutes\ minutes of a complete classical fold with its architecture search, and it reaches the
-accuracy of the fingerprint ensemble without exceeding it. The two figures were measured with different numbers of
-cores available to each run, so they are waiting times on this workstation and not a ratio of computational cost. The
-seed ensemble is the more economical of the two routes in wall-clock time, at \DmpnnEnsFoldMinutes\ minutes per fold. Read together with the default and tuned
-variants, these results place the ceiling of representation learning on this data set at the level of a fixed
-fingerprint, reached only with pretraining on an external corpus.
+What parity costs depends on how the cost is counted, and the two counts disagree. In wall-clock time the pretrained
+network needed \ChemeleonFoldMinutes\ minutes per outer fold against the \ClassicalMorganFoldMinutes\ minutes of a
+complete classical fold with its architecture search, so it is the slower of the two to wait for on this workstation.
+Those two runs did not have the same number of cores available, however: the classical fold spreads its inner search
+over all threads, the network trains on four. Multiplying each fold by the cores it used gives
+\ChemeleonFoldCoreMinutes\ core-minutes for the network against \ClassicalMorganFoldCoreMinutes\ for the classical
+fold, a factor of \ChemeleonCostFactorCores. Measured as computation rather than as waiting, parity is the cheaper of
+the two, and the seed ensemble is cheaper still (\DmpnnEnsFoldCoreMinutes\ core-minutes,
+\DmpnnEnsCostFactorCores\ of the classical fold). Read together with the default and tuned variants, these results
+place the ceiling of representation learning on this data set at the level of a fixed fingerprint, reached only with
+pretraining on an external corpus.
 
 The architecture of the original study behaves the same way once its protocol is repaired. Evaluated on these folds
 with the selection and the augmentation confined to each training partition (Section~\ref{sec:materials_audit}), the
@@ -214,13 +282,12 @@ benchmark therefore overstate the performance expected on new chemotypes.
 
 The size of the drop is not random across models. The two representations that carry the least information beyond the
 training set lose the most (\ScaffoldRdkitTwoDDropRTwo\ for the 2D descriptors), and the two that carry the most lose
-the least: the Morgan ensemble (\ScaffoldMorganDropRTwo) and the pretrained network
-(\ScaffoldChemeleonDropRTwo), which ends as the highest-scoring model of the scaffold protocol
-($\ScaffoldChemeleonRTwoMean \pm \ScaffoldChemeleonRTwoStd$) although it cannot be separated from the Morgan ensemble
-there either ($\Delta R^2 = \ScaffoldChemeleonVsMorganDiffRTwo$, Holm-adjusted $p = \ScaffoldChemeleonVsMorganPRTwo$;
-equivalent in MAE, $p = \ScaffoldChemeleonVsMorganEquivPMae$). Pretraining on an external corpus thus buys robustness
-to a change of chemotype rather than accuracy within one, which is the one advantage of representation learning that
-this benchmark does show.
+the least: the Morgan ensemble (\ScaffoldMorganDropRTwo) and the pretrained network (\ScaffoldChemeleonDropRTwo). The
+pretrained network ends as the highest-scoring model of the scaffold protocol ($\ScaffoldChemeleonRTwoMean \pm
+\ScaffoldChemeleonRTwoStd$), though it cannot be separated from the Morgan ensemble there either ($\Delta R^2 =
+\ScaffoldChemeleonVsMorganDiffRTwo$, Holm-adjusted $p = \ScaffoldChemeleonVsMorganPRTwo$; equivalent in MAE, $p =
+\ScaffoldChemeleonVsMorganEquivPMae$). Pretraining on an external corpus thus buys resilience to a change of chemotype
+rather than accuracy within one, and that is the one advantage of representation learning this benchmark does show.
 
 
 The comparison between families kept its direction but not its resolution. Under scaffold splits the D-MPNN was lower than the Morgan ensemble by $\Delta R^2 = \ScaffoldGnnVsMorganDiffRTwo$ (corrected $p = \ScaffoldGnnVsMorganPRTwo$, Holm-adjusted; $\Delta$MAE $= \ScaffoldGnnVsMorganDiffMae$, $p = \ScaffoldGnnVsMorganPMae$). The 90\% confidence interval of the $R^2$ difference, $[\ScaffoldGnnVsMorganCILowRTwo, \ScaffoldGnnVsMorganCIHighRTwo]$, excludes zero only barely, and its lower limit extends far beyond the $\pm\EquivMarginRTwo$ equivalence margin; the equivalence test was accordingly not significant ($p = \ScaffoldGnnVsMorganEquivPRTwo$). The interval carries no multiplicity adjustment while the $p$ values do, which is why the two do not point the same way; Table~\ref{S-tab:scaffold_pairwise} gives both the unadjusted and the adjusted values for every comparison under this protocol. With the present data we can thus neither claim a difference nor equivalence between the two families on new scaffolds; the sample (\NCompounds\ compounds) is too small to separate them given the larger variance of this protocol.
@@ -294,7 +361,7 @@ external pretraining, and whether that holds across targets is open.
 \subsection{Sensitivity to Extreme Potency Values}
 \label{sec:outlier_sensitivity}
 
-The two records excluded by the Tukey rule (Section~\ref{sec:materials_curation}) were retained in a second, complete execution of the nested cross-validation benchmark ($n = \OutlierNSens$ versus $n = \OutlierNMain$ in the primary analysis; identical algorithms, search space and 5$\times$5 protocol). If these records were informative members of the chemical series, retaining them should not degrade generalization; if they are outliers, retaining them should lower accuracy. Table~\ref{tab:outlier_sensitivity} reports the outcome.
+The two records excluded by the Tukey rule (Section~\ref{sec:materials_curation}) were retained in a second, complete execution of the nested cross-validation benchmark ($n = \OutlierNSens$ versus $n = \OutlierNMain$ in the primary analysis; identical algorithms, search space and 5$\times$5 protocol). If they are informative members of the chemical series, retaining them should not degrade generalization; if they are outliers, it should lower accuracy.
 
 \begin{table}[htbp]
 	\centering
@@ -303,36 +370,55 @@ The two records excluded by the Tukey rule (Section~\ref{sec:materials_curation}
 	\projtable{latex/outlier_table.tex}
 \end{table}
 
-Retaining the two records lowered $R^2$ in all four representations ($\Delta R^2$ between $\OutlierMinDeltaRTwo$ and $\OutlierMaxDeltaRTwo$) and raised the MAE ($\Delta$MAE between $\OutlierMinDeltaMAE$ and $\OutlierMaxDeltaMAE$ pIC$_{50}$ units), a consistent direction that is nevertheless indistinguishable from fold-to-fold variability ($p$ between $\OutlierMinP$ and $\OutlierMaxP$). For the Morgan representation, $R^2$ moved from $\OutlierMorganRTwoMain$ to $\OutlierMorganRTwoSens$ ($p = \OutlierMorganRTwoP$). The ordering of the three best representations changed between runs, but their differences were already within noise in the primary analysis, so the central conclusion (no representation is reliably superior) holds in both.
+Retaining them lowered $R^2$ in all four representations ($\Delta R^2$ between $\OutlierMinDeltaRTwo$ and $\OutlierMaxDeltaRTwo$) and raised the MAE ($\Delta$MAE between $\OutlierMinDeltaMAE$ and $\OutlierMaxDeltaMAE$ pIC$_{50}$ units), a consistent direction that is nevertheless indistinguishable from fold-to-fold variability ($p$ between $\OutlierMinP$ and $\OutlierMaxP$); for Morgan, $R^2$ moved from $\OutlierMorganRTwoMain$ to $\OutlierMorganRTwoSens$ ($p = \OutlierMorganRTwoP$). The ordering of the three best representations changed between runs, but their differences were already within noise in the primary analysis, so the conclusion that no representation is reliably superior holds in both.
 
-To test whether the records are predictable at all, a Morgan fingerprint Random Forest trained on the primary set was asked to predict them. The record at $pIC_{50} = \OutlierHighPIC$ was predicted as $\OutlierHighPred$ (absolute error $\OutlierHighErr$) and the record at $\OutlierLowPIC$ as $\OutlierLowPred$ (error $\OutlierLowErr$), that is, $\OutlierHighRatio$ and $\OutlierLowRatio$ times the out-of-fold RMSE of that model ($\OutlierOofRMSE$), and larger than every out-of-fold error among the $\OutlierNMain$ retained compounds.
+The two records also behave as outliers with respect to the model. Asked to predict them, a Morgan-fingerprint Random Forest trained on the primary set missed the record at $pIC_{50} = \OutlierHighPIC$ by $\OutlierHighErr$ and the one at $\OutlierLowPIC$ by $\OutlierLowErr$, that is, $\OutlierHighRatio$ and $\OutlierLowRatio$ times its out-of-fold RMSE ($\OutlierOofRMSE$) and more than every out-of-fold error among the $\OutlierNMain$ retained compounds. Neither can be anticipated from the structure--activity relationship learned from the rest of the series.
 
-The exclusion rule was fixed before any model was fitted (Section~\ref{sec:materials_curation}), so what this section tests is not whether the records should have been removed but whether their removal changes any conclusion, and it does not: every comparison reported in this study holds on the sensitivity benchmark. The two records do behave as outliers with respect to the model, in that they cannot be anticipated from the structure--activity relationship learned from the rest of the series, and keeping them modestly worsens, without significantly altering, the reported metrics. That observation corroborates the pre-specified decision; it is not what motivates it. We note that the high-potency record may be a genuine measurement of a very potent antifolate rather than an error; in either case it lies outside the domain that the present data can support.
+The exclusion rule was fixed before any model was fitted (Section~\ref{sec:materials_curation}), so what this section tests is not whether the records should have been removed but whether their removal changes any conclusion. It does not: every comparison reported in this study holds on the sensitivity benchmark. The high-potency record may well be a genuine measurement of a very potent antifolate rather than an error; either way it lies outside the domain these data can support.
 
 % ==========================================
 % 3. SECTION 3.4 (screening and docking: hypothesis generation)
 % ==========================================
-\subsection{Hypothesis Generation: Screening and Docking}
+\subsection{The Reach of the Deployed Model}
 \label{sec:screening_results}
-\label{sec:consensus_results}
 
-The deployed model, the feature-selected Morgan-fingerprint stacking ensemble of the augmentation experiment (Section~\ref{sec:res_classical}), was applied to the FDA-approved library after the funnel described in the Methods: \ScreenNLibrary{} compounds were reduced to \ScreenNStructural{} by the size and elemental filters, and all of these were scored. Their mean Tanimoto similarity to the five most similar training compounds had a median of \ScreenADFdaMedian{} (5th--95th percentile \ScreenADFdaLow{}--\ScreenADFdaHigh{}), against \ScreenADTrainMedian{} for the training compounds measured against each other, and only \ScreenNDomain{} of them reached the applicability-domain threshold of \ScreenADMinSimilarity{}. The predicted potencies of this library are therefore mostly extrapolations, and each candidate's similarity to the training set is reported with its prediction; of the \ScreenNCandidates{} candidates advanced to docking, \ScreenNCandidatesInDomain{} were inside the domain, and every one of those is a compound of the training set, so \ScreenNCandidatesInDomainNovel{} candidates are at once supported by the applicability domain and absent from the data the model was fitted on. A ranking by predicted potency therefore mixes two kinds of entry that have to be read differently: training compounds, whose predictions are fitted values, and extrapolations beyond the domain. The individual predictions are also imprecise: calibrated on the \ScreenConformalNCal{} held-out compounds, the \ScreenConformalCoverage{}\,\% conformal interval of this ensemble is $\pm\ScreenConformalHalfWidth{}$ $pIC_{50}$ units, so a compound predicted at 8 cannot be distinguished from one an order of magnitude less potent, and the admissible threshold of the domain changes the count of supported predictions by no more than a factor of two in either direction (Table~\ref{S-tab:ad_sensitivity}). Both bounds point the same way: the ranking orders hypotheses, not potencies. As a consistency check, pyrimethamine was predicted at pIC$_{50}$ \ControlPyrimethaminePred{} (experimental \ControlPyrimethamineExp{}) and trimethoprim at \ControlTrimethoprimPred{} (experimental \ControlTrimethoprimExp{}); both belong to the training partition, so this verifies that the final model fits its training data and says nothing about generalization.
+The deployed model, the feature-selected Morgan-fingerprint stacking ensemble of the augmentation experiment
+(Section~\ref{sec:res_classical}), was applied to the library of approved drugs after the funnel described in the
+Methods: \ScreenNLibrary{} compounds were reduced to \ScreenNStructural{} by the size and elemental filters, and all
+of these were scored. The library sits far from the training data. Its median mean Tanimoto similarity to the five
+most similar training compounds is \ScreenADFdaMedian{} (5th--95th percentile
+\ScreenADFdaLow{}--\ScreenADFdaHigh{}), against \ScreenADTrainMedian{} for the training compounds measured against
+each other, and only \ScreenNDomain{} compounds reach the applicability-domain threshold of \ScreenADMinSimilarity{}.
+No admissible choice of that threshold changes the count by more than a factor of two
+(Table~\ref{S-tab:ad_sensitivity}).
 
-Table~\ref{S-tab:fda_candidates} and Figures~\ref{S-fig:fda_scatter}--\ref{S-fig:candidates_heatmap} give the ranking with its efficiency metrics. The antifolates methotrexate, trimetrexate and pralatrexate lead by absolute potency, but potency scales with molecular size and their efficiency is modest (ligand efficiency between \AntifolateLEMin{} and \AntifolateLEMax{}, against the value of 0.30 commonly taken as the lower bound of a good lead \citep{hopkins2004, hopkins2014}); methotrexate is also in the training set, so its rank partly reflects memorization. Size-corrected metrics reorder the list: triamterene, which is absent from the training data, combines a predicted pIC$_{50}$ of \CandTriamterenePred{} with the highest ligand efficiency (\CandTriamtereneLE{}) and binding efficiency index (\CandTriamtereneBEI{}) of the table, and is therefore the clearest repurposing hypothesis of the ML stage. It is also the clearest illustration of what such a hypothesis is worth here: its similarity to the training set is \CandTriamtereneSim{}, below the threshold of \ScreenADMinSimilarity{}, so the prediction is an extrapolation, and the conformal interval places its potency anywhere between \CandTriamtereneLower{} and \CandTriamtereneUpper{}.
+That leaves little for the model to speak to, and the top of the ranking shows it. Of the \ScreenNCandidates{}
+highest-ranked compounds, \ScreenNCandidatesInDomain{} fall inside the domain, and every one of those belongs to the
+training set, so \ScreenNCandidatesInDomainNovel{} compounds are at once supported by the applicability domain and
+absent from the data the model was fitted on. A ranking by predicted potency therefore mixes two kinds of entry that
+have to be read differently: training compounds, whose predictions are fitted values, and extrapolations beyond the
+domain. The individual predictions are imprecise in either case. Calibrated on the \ScreenConformalNCal{} held-out
+compounds, the \ScreenConformalCoverage{}\,\% conformal interval of this ensemble is $\pm\ScreenConformalHalfWidth{}$
+$pIC_{50}$ units, so a compound predicted at 8 cannot be told apart from one an order of magnitude less potent.
 
-Because neither ligand-based prediction nor docking is reliable alone, the \DockNTotal{} candidates were scored by both and classified by agreement (Figure~\ref{fig:docking_scatter}), a compound being a consensus hit when the model predicts it active ($pIC_{50} > \DockMLActiveThresh$) and it docks favorably ($\Delta G < \DockActiveThresh\text{ kcal/mol}$). This yielded \DockNValidated{} entries (\DockNValidatedUnique{} unique compounds): pralatrexate ($pIC_{50} = \PralatrexateMLpIC$, $\Delta G = \PralatrexateDockScore$ kcal/mol, the best docking score of the set), methotrexate (\MethotrexateMLpIC, \MethotrexateDockScore), trimetrexate glucuronate (\TrimetrexateMLpIC, \TrimetrexateDockScore) and triamterene (\TriamtereneMLpIC, \TriamtereneDockScore). Agreement between the two methods is weak: Spearman's rank correlation between predicted $pIC_{50}$ and Vina score was $\rho = \DockSpearmanRho$ ($p = \DockSpearmanP$), with the expected sign but no statistical significance, and the estimate is less informative than its $N = \DockNTotal$ suggests, because the four trimethoprim entries share one structure and one docking score. We therefore read the correlation only as evidence that docking does not reproduce the ML ranking.
+Table~\ref{S-tab:fda_candidates} and Figures~\ref{S-fig:fda_scatter}--\ref{S-fig:candidates_heatmap} give the ranking
+with its efficiency metrics. The antifolates methotrexate, trimetrexate and pralatrexate lead it by predicted potency,
+which is the expected ordering: methotrexate is itself a training compound, so its rank partly reflects memorization.
+Triamterene is the highest-ranked compound absent from the training data, at a predicted $pIC_{50}$ of
+\CandTriamterenePred{}, and it illustrates what such a prediction is worth here. Its similarity to the training set is
+\CandTriamtereneSim{}, below the threshold of \ScreenADMinSimilarity{}, so the value is an extrapolation, and the
+conformal interval places its potency anywhere between \CandTriamtereneLower{} and \CandTriamtereneUpper{}.
 
-The discordant cases bound both methods. Pyrimethamine, an established TgDHFR inhibitor, docked at only $\Delta G = \PyrimethamineDockScore$ kcal/mol and trimethoprim similarly ($\Delta G = \TrimethoprimDockScore$ kcal/mol); small ligands obtain modest Vina scores because the score grows with the number of contacts, which points to a limited sensitivity of the scoring function for small inhibitors rather than to an ML artifact. Bisacodyl is the opposite case, favored by docking ($\Delta G = \BisacodylDockScore$ kcal/mol) while the model predicted $pIC_{50} = \BisacodylMLpIC$; it carries none of the diaminopyrimidine-like features of the antifolate ligands in the training set, so a docking artifact of a flexible, hydrophobic ligand is the more plausible explanation. Without experimental data we cannot arbitrate between the two methods.
+Two controls confirm that the model fits what it was given. Pyrimethamine was predicted at $pIC_{50}$
+\ControlPyrimethaminePred{} against an experimental \ControlPyrimethamineExp{}, and trimethoprim at
+\ControlTrimethoprimPred{} against \ControlTrimethoprimExp{}. Both belong to the training partition, so these numbers
+say that the final model reproduces its training data and say nothing about generalization.
 
-\begin{figure}[htbp]
-	\centering
-	\includegraphics[width=0.9\textwidth]{figures/07_docking_scatter.png}
-	\caption{Predicted pIC$_{50}$ versus AutoDock Vina score for the \DockNTotal{} docked candidates, coloured by agreement class. The shaded region is the consensus zone ($pIC_{50} > \DockMLActiveThresh$ and $\Delta G < \DockActiveThresh$ kcal/mol).}
-	\label{fig:docking_scatter}
-\end{figure}
-
-
-This whole stage is a computational prioritization. The receptor is rigid, no water molecules or protonation states are modelled, and Vina scores are empirical estimates. Most of the library lies outside the applicability domain of the model, and selectivity against human DHFR was not assessed. The consensus hits are therefore hypotheses for experimental testing and not confirmed inhibitors.
+What this stage measures is therefore the reach of a model built on \NCompounds\ compounds, and the measurement is
+that the reach is short: \ScreenNDomain{} of \ScreenNStructural{} screened structures lie inside the domain, none of
+the highest-ranked compounds is both supported and new, and every individual prediction carries an interval of
+$\pm\ScreenConformalHalfWidth{}$ $pIC_{50}$ units. No compound was tested experimentally, and selectivity against
+human DHFR, which the antifolates in the library are known to inhibit, was not assessed.
 
 % ==========================================
 % 3. SECTION 3.5

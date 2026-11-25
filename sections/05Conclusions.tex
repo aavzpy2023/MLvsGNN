@@ -1,11 +1,48 @@
 \subsection{Conclusions and Future Directions}
 
-This study compared classical machine learning ensembles with a graph neural network on a small TgDHFR data set ($N = \NCompounds$), under a leakage-free nested cross-validation protocol, repeated that comparison on \GenNTargets\ external targets, and applied the best classical model to a library of FDA-approved drugs with an orthogonal docking check. Three conclusions follow.
+This study compared classical machine learning ensembles with graph neural networks on a small TgDHFR data set ($N =
+\NCompounds$) under a leakage-free nested cross-validation protocol, repeated that comparison on \GenNTargets\
+external targets, and applied the best classical model to a library of approved drugs. Three conclusions follow.
 
-First, on this data set a classical stacking ensemble on 2D Morgan fingerprints performed at least as well as the alternatives we tested. It reached $R^2 = \MorganRTwoMean \pm \MorganRTwoStd$, against $\ChemPropDMPNNFoldRTwoMean \pm \ChemPropDMPNNFoldRTwoStd$ for a default D-MPNN and $\GnnTunedRTwoMean \pm \GnnTunedRTwoStd$ for one tuned in a nested search; the difference ($\Delta R^2 = \GnnTunedVsMorganDiffRTwo$ for the tuned network) was small but survived multiple-comparison correction, and equivalence with the Morgan ensemble could not be established in either metric, so the network as usually trained is behind the fingerprint-based ensembles rather than interchangeable with them. The gap is one of training budget and not of architecture: averaging five networks narrows it, and a D-MPNN initialized from a pretrained model reaches $\ChemeleonRTwoMean$ and is the only model equivalent to the Morgan ensemble in both metrics, without exceeding it. Adding 3D descriptors to the fingerprint-based sets changed nothing detectable. Feature selection and Gaussian-noise augmentation, which the original study credited with large gains, did not improve a classical learner under the same hold-out protocol. Those gains are accounted for by information leaks: removing them one at a time from the published code takes its $R^2$ from \KarLadderRungZeroRTwoMean\ to \KarLadderRungFourRTwoMean, and the same selection applied leakily to a classical learner reproduces them (\ExpBleakyRTwoMean\ against \ExpBRTwoMean). The comparison between the two families is not specific to this target. Repeated on \GenNTargets\ external bioactivity sets of \GenNMin\ to \GenNMax\ compounds, the classical ensemble was ahead of the default network on every one of them (mean advantage \GenCvAdvMean\ $R^2$, 95\,\% CI [\GenCvAdvCILow, \GenCvAdvCIHigh]) and on \GenHoldoutAdvNClassical\ of \GenNTargets\ on the partitions their authors published, which replicates a result those authors had already reported \citep{vantilborg2022}. Two limits of that replication should travel with it: it covers targets of at most \GenMaxCompounds\ compounds, and its neural side is a network trained from scratch, so the pretrained architecture that achieved parity here remains untested across targets. These findings do not show that graph networks cannot match fixed fingerprints. The classical protocol was also not cheaper to run: the benchmark took longer than the network's, and its advantage lies in accuracy that is not lower, simpler inputs, and a deployed model that needs only a subset of fingerprint bits.
+First, a classical stacking ensemble on 2D Morgan fingerprints performed at least as well as every alternative tested
+here. It reached $R^2 = \MorganRTwoMean \pm \MorganRTwoStd$, against $\ChemPropDMPNNFoldRTwoMean \pm
+\ChemPropDMPNNFoldRTwoStd$ for a default D-MPNN and $\GnnTunedRTwoMean \pm \GnnTunedRTwoStd$ for one tuned in a nested
+search. The difference is small ($\Delta R^2 = \GnnTunedVsMorganDiffRTwo$ for the tuned network) but it survived
+multiple-comparison correction, and equivalence could not be established in either metric. The network as usually
+trained is therefore behind the fingerprint ensembles rather than interchangeable with them. The gap is one of
+training budget and not of architecture: averaging five networks narrows it, and a D-MPNN initialized from a
+pretrained model reaches $\ChemeleonRTwoMean$ and is the only model equivalent to the Morgan ensemble in both metrics.
+Adding 3D descriptors to the fingerprint sets changed nothing detectable.
 
-Second, nested cross-validation and a careful curation of the data (removal of duplicates and of two extreme potency values, with a sensitivity analysis of the latter) were necessary to obtain estimates that can be compared across models. Our random-split estimates are also optimistic: with scaffold-grouped splits every model lost between \ScaffoldChemeleonDropRTwo\ and \ScaffoldRdkitTwoDDropRTwo\ units of $R^2$ (to $\ScaffoldMorganRTwoMean$ for the Morgan ensemble and $\ScaffoldGnnRTwoMean$ for the D-MPNN), and the data could not resolve the differences between them. The loss was smallest for the pretrained network, so what representation learning offers on this data set is robustness to a change of chemotype rather than accuracy within one.
+Second, the gain reported for the original pipeline is accounted for by information leaks rather than by its
+interventions. Feature selection and Gaussian-noise augmentation did not improve a classical learner under the same
+hold-out protocol. Removing the leaks of the published code one at a time takes its $R^2$ from
+\KarLadderRungZeroRTwoMean\ to \KarLadderRungFourRTwoMean, the level of a model with no selection at all, and the same
+selection performed leakily on a classical learner reproduces the improvement (\ExpBleakyRTwoMean\ against
+\ExpBRTwoMean). The comparison between the two model families is not specific to this target: repeated on
+\GenNTargets\ external bioactivity sets of \GenNMin\ to \GenNMax\ compounds, the classical ensemble was ahead of the
+default network on every one of them (mean advantage \GenCvAdvMean\ $R^2$, 95\,\% CI [\GenCvAdvCILow,
+\GenCvAdvCIHigh]) and on \GenHoldoutAdvNClassical\ of \GenNTargets\ on the partitions their authors published. That
+replicates a result those authors had already reported \citep{vantilborg2022}. Two limits travel with it: the cohort
+covers targets of at most \GenMaxCompounds\ compounds, and its neural side is a network trained from scratch, so the
+pretrained architecture that achieved parity here remains untested across targets. None of this shows that graph
+networks cannot match fixed fingerprints.
 
-Third, combining ML prediction with docking produced a short, reproducible list of hypotheses and not validated leads. Only \ScreenNDomain{} of the \ScreenNStructural{} scored compounds fell inside the model's applicability domain, the agreement between predicted potency and docking energy was weak ($\rho = \DockSpearmanRho$, $p = \DockSpearmanP$), and the compounds leading the ranking by potency are antifolates that also inhibit the human enzyme, whose selectivity was not assessed.
+Third, a leakage-free estimate is not a licence to extrapolate. The deployed model placed only \ScreenNDomain{} of
+\ScreenNStructural{} screened structures inside its applicability domain, and of its highest-ranked compounds, those
+supported by the domain are all training structures, so \ScreenNCandidatesInDomainNovel{} are at once
+domain-supported and new. Every individual prediction carries a conformal interval of
+$\pm\ScreenConformalHalfWidth{}$ $pIC_{50}$ units. The compounds leading the ranking are antifolates that also
+inhibit the human enzyme, whose selectivity was not assessed. What the screening measures is how far a model built on
+a few hundred compounds reaches, and the answer is not far.
 
-Future work should therefore (i) dock the consensus hits against human DHFR and test them in enzymatic assays against TgDHFR, (ii) evaluate temporal splits, (iii) run the pretrained graph models across the external targets, where cost confined them to one, and (iv) audit further published pipelines, since the leakage measurement reported here covers a single implementation while the benchmark around it now covers \GenNTargets\ targets.
+Our random-split estimates are themselves optimistic. Under scaffold-grouped splits every model lost between
+\ScaffoldChemeleonDropRTwo\ and \ScaffoldRdkitTwoDDropRTwo\ units of $R^2$, to $\ScaffoldMorganRTwoMean$ for the
+Morgan ensemble and $\ScaffoldGnnRTwoMean$ for the D-MPNN, and the data could not resolve the differences between
+them there. The loss was smallest for the pretrained network, so what representation learning offers on this data set
+is resilience to a change of chemotype rather than accuracy within one.
+
+Future work should (i) test the highest-ranked compounds against human DHFR for selectivity and in enzymatic assays
+against TgDHFR, (ii) evaluate temporal splits, (iii) run the pretrained graph models across the external targets,
+where cost confined them to one, and (iv) audit further published pipelines, since the leakage measurement reported
+here covers a single implementation while the benchmark around it now covers \GenNTargets\ targets.

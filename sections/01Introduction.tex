@@ -7,22 +7,19 @@
 \subsection{Predictive Modeling in Low-Data Bioactivity Regimes}
 
 Quantitative structure--activity relationship (QSAR) modeling is constrained when few labeled compounds are available
-\citep{winkler2026}. In that regime, simpler and more interpretable approaches, such as multivariate linear regression
-or classical tree-based ensembles, often match or exceed the predictive reliability of neural networks
-\citep{hadas2023, xiewt2023}. Relative to highly parameterized neural models, these learners impose stronger inductive
-constraints and tend to exhibit lower estimation variance in small-sample settings, so their performance depends less
-on which compounds happen to fall in the training split, particularly when they are given informative descriptors
-\citep{xiewt2023}.
+\citep{winkler2026}. In that regime, classical tree-based ensembles and even multivariate linear regression often
+match or exceed the predictive reliability of neural networks \citep{hadas2023, xiewt2023}, because they impose
+stronger inductive constraints and vary less with which compounds happen to fall in the training split, particularly
+when given informative descriptors \citep{xiewt2023}.
 
 The counterpart of that stability is how readily small data sets are overfitted, a risk that grows as the number of
 molecular descriptors approaches or exceeds the number of compounds \citep{hawkins2004, godarzi2013}. A common
-response is to enlarge the training set by data augmentation or synthetic sample generation \citep{gerz2026,
-tyler2025}, which adds computational cost \citep{calle2025} and, applied carelessly, obscures what the base algorithm
-achieves on its own. What matters most is where augmentation sits relative to partitioning: when copies are generated
-before the split, the ``augment-then-split'' fallacy, perturbed versions of a test molecule reach the training set,
-the partitions are no longer independent, and the reported metrics are inflated \citep{gerz2026, john2025,
-kannoth2024}. Augmentation therefore has to stay inside the training folds of a partition fixed beforehand
-\citep{gerz2026, john2025}.
+response is to enlarge the training set by augmentation or synthetic sample generation \citep{gerz2026, tyler2025},
+which adds computational cost \citep{calle2025} and, applied carelessly, hides what the base algorithm achieves on its
+own. Where augmentation sits relative to partitioning decides this. When copies are generated before the split, the
+``augment-then-split'' fallacy, perturbed versions of a test molecule reach the training set, the partitions stop
+being independent and the reported metrics are inflated \citep{gerz2026, john2025, kannoth2024}. Augmentation has to
+stay inside the training folds of a partition fixed beforehand \citep{gerz2026, john2025}.
 
 Evaluation in this regime also requires separating model building from model assessment. Tuning hyperparameters on a
 small sample with a large search space biases the selection \citep{cawley2010}, so an architecture scored on the same
@@ -55,18 +52,15 @@ error \citep{godarzi2013, hadas2023}.
 
 End-to-end representation learning avoids manual feature engineering. Graph neural networks (GNNs) map molecular
 topologies into continuous latent spaces and model nonlinear interactions without a predefined descriptor set
-\citep{abul2026, rajesh2026}, chemical language processing (CLP) applies the same idea to string representations such
-as SMILES \citep{riza2025}, and generative architectures, among them variational autoencoders and generative
-adversarial networks, learn to sample from those spaces rather than to predict from them \citep{yifan2023}. The latter
-distinction matters here because synthetic sample generation is itself the augmentation strategy under evaluation: in
-the sparse, discrete space of SMILES strings a single altered character can yield an invalid structure
-\citep{yifan2023}, so the quality of the generated molecules, and not only the capacity of the predictor, conditions
-what augmentation can contribute.
+\citep{abul2026, rajesh2026}. Generating synthetic molecules from such a space is a different task from predicting
+with one, and a harder one to do safely: in the sparse, discrete space of SMILES strings a single altered character
+can yield an invalid structure \citep{yifan2023}, so what augmentation contributes depends on the quality of the
+molecules it generates and not only on the capacity of the predictor.
 
 How much this flexibility is worth when labels are scarce remains unsettled. Representation learning needs enough
 examples to recover what a descriptor encodes by construction, which makes it less effective as the labeled set
-shrinks \citep{sotirios2025}. The boundary is nonetheless moving \citep{Dalmau2025}: regularized nonlinear algorithms
-combined with structured linear priors reach results comparable to classical methods \citep{Dalmau2025, salman2023},
+shrinks \citep{sotirios2025}. The boundary is nonetheless moving \citep{dalmau2025}: regularized nonlinear algorithms
+combined with structured linear priors reach results comparable to classical methods \citep{dalmau2025, salman2023},
 and fine-tuning pretrained networks such as ChemBERTa has produced usable predictions from a few dozen labeled
 compounds \citep{latefa2025, samuel2023}. Classical ensembles, for their part, are reported to match or exceed deep
 architectures when data are scarce \citep{beatrice2026, hadas2023, rajesh2026, salman2023, samuel2023, xiewt2023},
