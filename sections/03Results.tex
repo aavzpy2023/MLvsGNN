@@ -155,10 +155,11 @@ classical ensembles use reached \MlpEcfpRTwoMean.
 	\projtable{latex/strong_baselines_table.tex}
 \end{table}
 
-Parity therefore costs something. The pretrained network needed \ChemeleonFoldMinutes\ minutes per outer fold against
-the \ClassicalMorganFoldMinutes\ minutes of a complete classical fold with its architecture search, a factor of
-\ChemeleonCostFactor, and it reaches the accuracy of the fingerprint ensemble without exceeding it. The seed ensemble is the
-more economical of the two routes, at \DmpnnEnsFoldMinutes\ minutes per fold. Read together with the default and tuned
+The pretrained network needed \ChemeleonFoldMinutes\ minutes of wall-clock time per outer fold against the
+\ClassicalMorganFoldMinutes\ minutes of a complete classical fold with its architecture search, and it reaches the
+accuracy of the fingerprint ensemble without exceeding it. The two figures were measured with different numbers of
+cores available to each run, so they are waiting times on this workstation and not a ratio of computational cost. The
+seed ensemble is the more economical of the two routes in wall-clock time, at \DmpnnEnsFoldMinutes\ minutes per fold. Read together with the default and tuned
 variants, these results place the ceiling of representation learning on this data set at the level of a fixed
 fingerprint, reached only with pretraining on an external corpus.
 

@@ -122,7 +122,7 @@ The pipeline is dominated by a handful of steps. Measured here, from scratch:
 | 01 | Nested CV, 4 representations x 25 outer folds, 41 stacking candidates per inner loop | ~46 h |
 | S01 | Step 01 re-run on the set that keeps the 2 extreme pIC50 values (`sensitivity/`) | ~57 h |
 | SC01 | Step 01 on scaffold-grouped outer folds (`scaffold/`) | ~56 h |
-| 03 | Y-randomization, 4 tests x 100 permutations, selection repeated inside every permutation | ~19 h |
+| 03 | Y-randomization, 4 tests x 100 permutations, bit selection repeated inside every permutation (the architecture is the deployed one and is not searched again) | ~19 h |
 | 12 | D-MPNN with a hyperparameter search inside every outer fold | ~15 h of worker time |
 | SC19 | Pretrained graph networks (CheMeleon, D-MPNN ensemble) on scaffold folds | ~12 h |
 | 16, 17, SC17 | TensorFlow audit of the original network (leakage ladder, nested CV) | ~1.5 h each |
@@ -159,8 +159,8 @@ If you reproduce this pipeline on different hardware, expect small variation in 
 | File | Description |
 | :--- | :--- |
 | `data/V2-combined_bd_chmbl_unique.csv` | Training set: SMILES + pIC50 (TgDHFR inhibition), without the min/max pIC50 outliers (873 compounds); full version in `..._full.csv` (875) |
-| `data/V2-combined_bd_chmbl_unique_dedup.csv` | Training set actually used by the pipeline (`TRAIN_FILE`), written by step 00 from `..._full.csv`: the 2 pIC50 values outside the Tukey fences (Q1 - 1.5 IQR, Q3 + 1.5 IQR; listed in `..._outliers.csv`) removed, then 14 duplicate structures by canonical SMILES collapsed (859). Collapsed records, with the kept/removed flag, in `..._duplicates.csv` |
-| `data/V2-combined_bd_chmbl_unique_dedup_with_outliers.csv` | Same as above but keeping the 2 extreme values (861); used only by the sensitivity steps S01/S02 |
+| `data/V2-combined_bd_chmbl_unique_dedup.csv` | Training set actually used by the pipeline (`TRAIN_FILE`), written by step 00 from `..._full.csv`: 1 record describing a mixture of two compounds dropped, the 2 pIC50 values outside the Tukey fences (Q1 - 1.5 IQR, Q3 + 1.5 IQR; listed in `..._outliers.csv`) removed, then the records that describe one compound after standardization collapsed to one row each — 42 groups, 45 rows, by the policy of `qsartools/standardize.py` rather than by the SMILES as supplied (827). Collapsed records, with the kept/removed flag and the averaged value, in `..._duplicates.csv` |
+| `data/V2-combined_bd_chmbl_unique_dedup_with_outliers.csv` | Same as above but keeping the 2 extreme values (829); used only by the sensitivity steps S01/S02 |
 | `data/PubChem_FDA-approved_NoInorganics.csv` | FDA-approved compound library screened in step 05 |
 | `data/herg.tab`, `data/caco2_wang.tab` | Local copies of the TDC hERG and Caco2-Wang datasets used in step 08 (PyTDC will use these local copies instead of downloading) |
 
