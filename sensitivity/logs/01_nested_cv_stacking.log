@@ -1,13 +1,13 @@
-=== START LOG: 01_nested_cv_stacking.py [2026-11-01 17:18:40] ===
+=== START LOG: 01_nested_cv_stacking.py [2026-11-16 18:03:38] ===
 
 [INFO] Active profile: workstation | N_JOBS=46 | Outer folds=5x5=25
-[DATA] /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/data/V2-combined_bd_chmbl_unique_dedup_with_outliers.csv: 861 rows read, 861 usable (SMILES and pIC50 present). pIC50 range 1.56 - 11.68, mean 6.37, SD 1.28.
+[DATA] /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/data/V2-combined_bd_chmbl_unique_dedup_with_outliers.csv: 829 rows read, 829 usable (SMILES and pIC50 present). pIC50 range 1.56 - 11.68, mean 6.40, SD 1.29.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 [EXPLAIN] What this step does
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   Builds and honestly evaluates machine-learning models that predict how potently a molecule
-  inhibits TgDHFR (pIC50, higher         = more potent) from its structure. The dataset has 861
+  inhibits TgDHFR (pIC50, higher         = more potent) from its structure. The dataset has 829
   molecules with measured potency.
   Molecules must be converted to numbers before a model can use them. Several descriptions are
   compared:         Morgan fingerprints (ECFP4, 2048 bits); RDKit 2D physicochemical descriptors;
@@ -35,119 +35,119 @@
 ####################################################################################################
 # NESTED CV (5x5=25 Folds) — REPRESENTATION: morgan
 ####################################################################################################
-[morgan] Fold 1/25 -> Best: XGB+SVM+kNN     | R2_outer: 0.8058 | MAE: 0.4262 (2014.6s)
-[morgan] Fold 2/25 -> Best: RF+SVM          | R2_outer: 0.6923 | MAE: 0.4860 (1946.8s)
-[morgan] Fold 3/25 -> Best: LGBM+XGB+kNN    | R2_outer: 0.7164 | MAE: 0.4460 (1931.0s)
-[morgan] Fold 4/25 -> Best: XGB+SVM         | R2_outer: 0.7787 | MAE: 0.4169 (1905.5s)
-[morgan] Fold 5/25 -> Best: XGB+SVM+kNN     | R2_outer: 0.7266 | MAE: 0.4703 (1837.9s)
-[morgan] Fold 6/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7853 | MAE: 0.4427 (1943.2s)
-[morgan] Fold 7/25 -> Best: RF+SVM          | R2_outer: 0.7000 | MAE: 0.4912 (1920.3s)
-[morgan] Fold 8/25 -> Best: LGBM+XGB+SVM    | R2_outer: 0.7852 | MAE: 0.4339 (1914.8s)
-[morgan] Fold 9/25 -> Best: RF+SVM          | R2_outer: 0.8202 | MAE: 0.3881 (1945.6s)
-[morgan] Fold 10/25 -> Best: RF+XGB+SVM      | R2_outer: 0.6671 | MAE: 0.5084 (1982.5s)
-[morgan] Fold 11/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7688 | MAE: 0.4210 (2016.4s)
-[morgan] Fold 12/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7679 | MAE: 0.4343 (1962.5s)
-[morgan] Fold 13/25 -> Best: RF+XGB+SVM      | R2_outer: 0.6985 | MAE: 0.4681 (1873.6s)
-[morgan] Fold 14/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7394 | MAE: 0.4521 (1956.6s)
-[morgan] Fold 15/25 -> Best: LGBM+XGB+SVM    | R2_outer: 0.7772 | MAE: 0.4494 (1901.4s)
-[morgan] Fold 16/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7144 | MAE: 0.5063 (1954.1s)
-[morgan] Fold 17/25 -> Best: RF+LGBM+XGB     | R2_outer: 0.8153 | MAE: 0.4026 (1940.3s)
-[morgan] Fold 18/25 -> Best: RF+SVM          | R2_outer: 0.6818 | MAE: 0.4915 (1928.5s)
-[morgan] Fold 19/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7580 | MAE: 0.4399 (1987.2s)
-[morgan] Fold 20/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7908 | MAE: 0.4033 (1972.2s)
-[morgan] Fold 21/25 -> Best: RF+XGB+SVM      | R2_outer: 0.6821 | MAE: 0.4578 (1853.8s)
-[morgan] Fold 22/25 -> Best: LGBM+XGB+SVM    | R2_outer: 0.7895 | MAE: 0.4362 (1951.2s)
-[morgan] Fold 23/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7890 | MAE: 0.4311 (1995.4s)
-[morgan] Fold 24/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7227 | MAE: 0.4890 (1958.0s)
-[morgan] Fold 25/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7648 | MAE: 0.4437 (1969.1s)
+[morgan] Fold 1/25 -> Best: XGB+SVM+kNN     | R2_outer: 0.7239 | MAE: 0.4768 (1983.3s)
+[morgan] Fold 2/25 -> Best: LGBM+XGB+SVM    | R2_outer: 0.7300 | MAE: 0.4665 (1895.2s)
+[morgan] Fold 3/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7314 | MAE: 0.4551 (1915.1s)
+[morgan] Fold 4/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7118 | MAE: 0.4619 (1927.2s)
+[morgan] Fold 5/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7402 | MAE: 0.4740 (1929.2s)
+[morgan] Fold 6/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7716 | MAE: 0.4447 (1963.5s)
+[morgan] Fold 7/25 -> Best: LGBM+SVM        | R2_outer: 0.7359 | MAE: 0.4904 (1878.2s)
+[morgan] Fold 8/25 -> Best: RF+XGB+SVM      | R2_outer: 0.8062 | MAE: 0.4391 (1932.6s)
+[morgan] Fold 9/25 -> Best: RF+SVM          | R2_outer: 0.6809 | MAE: 0.4659 (1854.4s)
+[morgan] Fold 10/25 -> Best: LGBM+XGB+SVM    | R2_outer: 0.7224 | MAE: 0.4837 (1974.0s)
+[morgan] Fold 11/25 -> Best: LGBM+XGB+SVM    | R2_outer: 0.6998 | MAE: 0.4887 (1948.2s)
+[morgan] Fold 12/25 -> Best: RF+XGB+SVM      | R2_outer: 0.6093 | MAE: 0.4946 (1893.1s)
+[morgan] Fold 13/25 -> Best: XGB+SVM+kNN     | R2_outer: 0.7522 | MAE: 0.4725 (1909.3s)
+[morgan] Fold 14/25 -> Best: RF+XGB+SVM      | R2_outer: 0.8354 | MAE: 0.3715 (1943.3s)
+[morgan] Fold 15/25 -> Best: XGB+SVM+kNN     | R2_outer: 0.7573 | MAE: 0.4572 (1883.1s)
+[morgan] Fold 16/25 -> Best: RF+SVM          | R2_outer: 0.7712 | MAE: 0.4598 (1989.8s)
+[morgan] Fold 17/25 -> Best: XGB+SVM+kNN     | R2_outer: 0.7508 | MAE: 0.4754 (1883.6s)
+[morgan] Fold 18/25 -> Best: XGB+SVM+kNN     | R2_outer: 0.6901 | MAE: 0.4929 (1833.4s)
+[morgan] Fold 19/25 -> Best: RF+XGB+SVM      | R2_outer: 0.6863 | MAE: 0.4654 (1943.0s)
+[morgan] Fold 20/25 -> Best: RF+XGB+SVM      | R2_outer: 0.6869 | MAE: 0.4924 (1947.2s)
+[morgan] Fold 21/25 -> Best: RF+XGB+SVM      | R2_outer: 0.7028 | MAE: 0.5113 (1937.9s)
+[morgan] Fold 22/25 -> Best: LGBM+XGB+kNN    | R2_outer: 0.7506 | MAE: 0.4800 (1923.6s)
+[morgan] Fold 23/25 -> Best: LGBM+XGB+SVM    | R2_outer: 0.7816 | MAE: 0.4254 (1920.0s)
+[morgan] Fold 24/25 -> Best: XGB+SVM+kNN     | R2_outer: 0.7331 | MAE: 0.4753 (1887.3s)
+[morgan] Fold 25/25 -> Best: ET+SVM          | R2_outer: 0.7657 | MAE: 0.4297 (1909.8s)
 
 ####################################################################################################
 # NESTED CV (5x5=25 Folds) — REPRESENTATION: rdkit2d
 ####################################################################################################
-[rdkit2d] Fold 1/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7674 | MAE: 0.4655 (1182.9s)
-[rdkit2d] Fold 2/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6596 | MAE: 0.4939 (1174.4s)
-[rdkit2d] Fold 3/25 -> Best: ET+LGBM         | R2_outer: 0.6930 | MAE: 0.4867 (1183.3s)
-[rdkit2d] Fold 4/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7282 | MAE: 0.4786 (1178.0s)
-[rdkit2d] Fold 5/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6933 | MAE: 0.4986 (1185.9s)
-[rdkit2d] Fold 6/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7384 | MAE: 0.4921 (1188.0s)
-[rdkit2d] Fold 7/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6658 | MAE: 0.5110 (1173.9s)
-[rdkit2d] Fold 8/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7544 | MAE: 0.4558 (1181.5s)
-[rdkit2d] Fold 9/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7940 | MAE: 0.4041 (1179.8s)
-[rdkit2d] Fold 10/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6161 | MAE: 0.5482 (1176.9s)
-[rdkit2d] Fold 11/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7550 | MAE: 0.4534 (1186.3s)
-[rdkit2d] Fold 12/25 -> Best: RF+ET+SVM       | R2_outer: 0.7073 | MAE: 0.4933 (1213.1s)
-[rdkit2d] Fold 13/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6586 | MAE: 0.4957 (1174.5s)
-[rdkit2d] Fold 14/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6738 | MAE: 0.5238 (1174.9s)
-[rdkit2d] Fold 15/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6820 | MAE: 0.5088 (1190.2s)
-[rdkit2d] Fold 16/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7269 | MAE: 0.4876 (1181.8s)
-[rdkit2d] Fold 17/25 -> Best: RF+ET+SVM       | R2_outer: 0.7808 | MAE: 0.4042 (1218.5s)
-[rdkit2d] Fold 18/25 -> Best: RF+ET+SVM       | R2_outer: 0.5880 | MAE: 0.5584 (1219.2s)
-[rdkit2d] Fold 19/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7180 | MAE: 0.4657 (1182.0s)
-[rdkit2d] Fold 20/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7579 | MAE: 0.4544 (1187.3s)
-[rdkit2d] Fold 21/25 -> Best: ET+SVM          | R2_outer: 0.6347 | MAE: 0.4842 (1173.4s)
-[rdkit2d] Fold 22/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7859 | MAE: 0.4342 (1193.3s)
-[rdkit2d] Fold 23/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7211 | MAE: 0.4747 (1182.4s)
-[rdkit2d] Fold 24/25 -> Best: RF+ET+SVM       | R2_outer: 0.7211 | MAE: 0.4706 (1221.9s)
-[rdkit2d] Fold 25/25 -> Best: RF+ET+SVM       | R2_outer: 0.7057 | MAE: 0.5058 (1213.0s)
+[rdkit2d] Fold 1/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6829 | MAE: 0.5042 (1136.3s)
+[rdkit2d] Fold 2/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6850 | MAE: 0.4880 (1140.4s)
+[rdkit2d] Fold 3/25 -> Best: RF+ET+SVM       | R2_outer: 0.6665 | MAE: 0.5085 (1163.2s)
+[rdkit2d] Fold 4/25 -> Best: RF+ET+SVM       | R2_outer: 0.6501 | MAE: 0.5232 (1166.2s)
+[rdkit2d] Fold 5/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7286 | MAE: 0.4955 (1139.6s)
+[rdkit2d] Fold 6/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7007 | MAE: 0.5080 (1127.7s)
+[rdkit2d] Fold 7/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6732 | MAE: 0.5259 (1147.7s)
+[rdkit2d] Fold 8/25 -> Best: RF+ET+SVM       | R2_outer: 0.7441 | MAE: 0.4871 (1171.5s)
+[rdkit2d] Fold 9/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6357 | MAE: 0.4990 (1131.7s)
+[rdkit2d] Fold 10/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6804 | MAE: 0.5276 (1138.2s)
+[rdkit2d] Fold 11/25 -> Best: RF+ET+SVM       | R2_outer: 0.6248 | MAE: 0.5468 (1170.3s)
+[rdkit2d] Fold 12/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.5452 | MAE: 0.5775 (1128.2s)
+[rdkit2d] Fold 13/25 -> Best: RF+ET+SVM       | R2_outer: 0.7008 | MAE: 0.5287 (1166.9s)
+[rdkit2d] Fold 14/25 -> Best: RF+ET+SVM       | R2_outer: 0.7726 | MAE: 0.4156 (1168.4s)
+[rdkit2d] Fold 15/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7438 | MAE: 0.4557 (1151.3s)
+[rdkit2d] Fold 16/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7443 | MAE: 0.4553 (1143.8s)
+[rdkit2d] Fold 17/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7264 | MAE: 0.4795 (1141.1s)
+[rdkit2d] Fold 18/25 -> Best: RF+ET+SVM       | R2_outer: 0.6172 | MAE: 0.5480 (1174.7s)
+[rdkit2d] Fold 19/25 -> Best: RF+ET+SVM       | R2_outer: 0.6780 | MAE: 0.4943 (1146.4s)
+[rdkit2d] Fold 20/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6191 | MAE: 0.5297 (1141.3s)
+[rdkit2d] Fold 21/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6522 | MAE: 0.5296 (1135.1s)
+[rdkit2d] Fold 22/25 -> Best: RF+ET+SVM       | R2_outer: 0.6896 | MAE: 0.5207 (1168.5s)
+[rdkit2d] Fold 23/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7446 | MAE: 0.4667 (1145.5s)
+[rdkit2d] Fold 24/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7485 | MAE: 0.4553 (1136.4s)
+[rdkit2d] Fold 25/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7336 | MAE: 0.4742 (1140.5s)
 
 ####################################################################################################
 # NESTED CV (5x5=25 Folds) — REPRESENTATION: rdkit2d_fp
 ####################################################################################################
-[rdkit2d_fp] Fold 1/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.8021 | MAE: 0.4301 (2536.4s)
-[rdkit2d_fp] Fold 2/25 -> Best: ET+SVM          | R2_outer: 0.7183 | MAE: 0.4472 (2469.3s)
-[rdkit2d_fp] Fold 3/25 -> Best: ET+SVM          | R2_outer: 0.7287 | MAE: 0.4424 (2526.9s)
-[rdkit2d_fp] Fold 4/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7690 | MAE: 0.4200 (2502.0s)
-[rdkit2d_fp] Fold 5/25 -> Best: ET+SVM          | R2_outer: 0.7340 | MAE: 0.4422 (2524.9s)
-[rdkit2d_fp] Fold 6/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7790 | MAE: 0.4495 (2547.6s)
-[rdkit2d_fp] Fold 7/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7082 | MAE: 0.4712 (2491.8s)
-[rdkit2d_fp] Fold 8/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7983 | MAE: 0.4174 (2501.0s)
-[rdkit2d_fp] Fold 9/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.8279 | MAE: 0.3823 (2511.8s)
-[rdkit2d_fp] Fold 10/25 -> Best: ET+SVM          | R2_outer: 0.6849 | MAE: 0.4947 (2508.7s)
-[rdkit2d_fp] Fold 11/25 -> Best: ET+SVM          | R2_outer: 0.7609 | MAE: 0.4180 (2534.4s)
-[rdkit2d_fp] Fold 12/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7893 | MAE: 0.4138 (2495.2s)
-[rdkit2d_fp] Fold 13/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7141 | MAE: 0.4366 (2479.1s)
-[rdkit2d_fp] Fold 14/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7324 | MAE: 0.4490 (2508.2s)
-[rdkit2d_fp] Fold 15/25 -> Best: ET+SVM          | R2_outer: 0.7432 | MAE: 0.4557 (2534.2s)
-[rdkit2d_fp] Fold 16/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7321 | MAE: 0.4808 (2515.8s)
-[rdkit2d_fp] Fold 17/25 -> Best: ET+XGB+SVM      | R2_outer: 0.8150 | MAE: 0.3896 (2504.9s)
-[rdkit2d_fp] Fold 18/25 -> Best: ET+XGB+SVM      | R2_outer: 0.6958 | MAE: 0.4820 (2512.3s)
-[rdkit2d_fp] Fold 19/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7496 | MAE: 0.4475 (2528.1s)
-[rdkit2d_fp] Fold 20/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.8130 | MAE: 0.3869 (2561.5s)
-[rdkit2d_fp] Fold 21/25 -> Best: ET+SVM+kNN      | R2_outer: 0.6852 | MAE: 0.4386 (2470.8s)
-[rdkit2d_fp] Fold 22/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.8171 | MAE: 0.4017 (2557.0s)
-[rdkit2d_fp] Fold 23/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7552 | MAE: 0.4490 (2540.1s)
-[rdkit2d_fp] Fold 24/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7310 | MAE: 0.4707 (2541.4s)
-[rdkit2d_fp] Fold 25/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7421 | MAE: 0.4630 (2467.9s)
+[rdkit2d_fp] Fold 1/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7038 | MAE: 0.5005 (2439.1s)
+[rdkit2d_fp] Fold 2/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7451 | MAE: 0.4517 (2416.2s)
+[rdkit2d_fp] Fold 3/25 -> Best: RF+ET+SVM       | R2_outer: 0.7053 | MAE: 0.4662 (2473.2s)
+[rdkit2d_fp] Fold 4/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7007 | MAE: 0.4779 (2381.9s)
+[rdkit2d_fp] Fold 5/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7726 | MAE: 0.4580 (2399.6s)
+[rdkit2d_fp] Fold 6/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7504 | MAE: 0.4460 (2390.3s)
+[rdkit2d_fp] Fold 7/25 -> Best: RF+ET+SVM       | R2_outer: 0.7284 | MAE: 0.4932 (2485.7s)
+[rdkit2d_fp] Fold 8/25 -> Best: RF+ET+SVM       | R2_outer: 0.7923 | MAE: 0.4358 (2457.3s)
+[rdkit2d_fp] Fold 9/25 -> Best: ET+SVM+kNN      | R2_outer: 0.6818 | MAE: 0.4594 (2364.2s)
+[rdkit2d_fp] Fold 10/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7162 | MAE: 0.4857 (2434.8s)
+[rdkit2d_fp] Fold 11/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7008 | MAE: 0.4867 (2384.9s)
+[rdkit2d_fp] Fold 12/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.5988 | MAE: 0.5366 (2391.9s)
+[rdkit2d_fp] Fold 13/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7220 | MAE: 0.4943 (2403.9s)
+[rdkit2d_fp] Fold 14/25 -> Best: ET+SVM          | R2_outer: 0.8187 | MAE: 0.3894 (2389.3s)
+[rdkit2d_fp] Fold 15/25 -> Best: ET+SVM          | R2_outer: 0.7816 | MAE: 0.4367 (2440.2s)
+[rdkit2d_fp] Fold 16/25 -> Best: ET+SVM          | R2_outer: 0.7679 | MAE: 0.4431 (2423.2s)
+[rdkit2d_fp] Fold 17/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7561 | MAE: 0.4641 (2407.2s)
+[rdkit2d_fp] Fold 18/25 -> Best: ET+XGB+SVM      | R2_outer: 0.6766 | MAE: 0.4940 (2398.1s)
+[rdkit2d_fp] Fold 19/25 -> Best: RF+ET+SVM       | R2_outer: 0.7058 | MAE: 0.4565 (2419.1s)
+[rdkit2d_fp] Fold 20/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6771 | MAE: 0.4956 (2424.9s)
+[rdkit2d_fp] Fold 21/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7113 | MAE: 0.4970 (2387.9s)
+[rdkit2d_fp] Fold 22/25 -> Best: RF+ET+SVM       | R2_outer: 0.7267 | MAE: 0.4859 (2483.6s)
+[rdkit2d_fp] Fold 23/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7779 | MAE: 0.4227 (2415.7s)
+[rdkit2d_fp] Fold 24/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7473 | MAE: 0.4468 (2435.4s)
+[rdkit2d_fp] Fold 25/25 -> Best: ET+SVM          | R2_outer: 0.7770 | MAE: 0.4278 (2395.0s)
 
 ####################################################################################################
 # NESTED CV (5x5=25 Folds) — REPRESENTATION: rdkit2d3d_fp
 ####################################################################################################
     [INFO] Generating 3D conformers (ETKDGv3 + MMFF)...
-[rdkit2d3d_fp] Fold 1/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7996 | MAE: 0.4341 (2637.7s)
-[rdkit2d3d_fp] Fold 2/25 -> Best: ET+SVM          | R2_outer: 0.7170 | MAE: 0.4438 (2556.8s)
-[rdkit2d3d_fp] Fold 3/25 -> Best: ET+SVM          | R2_outer: 0.7288 | MAE: 0.4443 (2622.2s)
-[rdkit2d3d_fp] Fold 4/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7707 | MAE: 0.4197 (2603.3s)
-[rdkit2d3d_fp] Fold 5/25 -> Best: ET+SVM          | R2_outer: 0.7298 | MAE: 0.4466 (2627.1s)
-[rdkit2d3d_fp] Fold 6/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7825 | MAE: 0.4489 (2639.3s)
-[rdkit2d3d_fp] Fold 7/25 -> Best: RF+ET+SVM       | R2_outer: 0.7061 | MAE: 0.4666 (2655.9s)
-[rdkit2d3d_fp] Fold 8/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.8112 | MAE: 0.4005 (2600.2s)
-[rdkit2d3d_fp] Fold 9/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.8157 | MAE: 0.3981 (2606.2s)
-[rdkit2d3d_fp] Fold 10/25 -> Best: ET+SVM          | R2_outer: 0.6828 | MAE: 0.5011 (2599.6s)
-[rdkit2d3d_fp] Fold 11/25 -> Best: ET+SVM          | R2_outer: 0.7602 | MAE: 0.4203 (2626.4s)
-[rdkit2d3d_fp] Fold 12/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7944 | MAE: 0.4116 (2599.8s)
-[rdkit2d3d_fp] Fold 13/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7114 | MAE: 0.4475 (2575.9s)
-[rdkit2d3d_fp] Fold 14/25 -> Best: RF+ET+SVM       | R2_outer: 0.7364 | MAE: 0.4488 (2673.3s)
-[rdkit2d3d_fp] Fold 15/25 -> Best: ET+SVM          | R2_outer: 0.7518 | MAE: 0.4496 (2634.4s)
-[rdkit2d3d_fp] Fold 16/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7302 | MAE: 0.4817 (2613.1s)
-[rdkit2d3d_fp] Fold 17/25 -> Best: ET+XGB+SVM      | R2_outer: 0.8116 | MAE: 0.3971 (2602.3s)
-[rdkit2d3d_fp] Fold 18/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7024 | MAE: 0.4791 (2608.5s)
-[rdkit2d3d_fp] Fold 19/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7439 | MAE: 0.4477 (2626.0s)
-[rdkit2d3d_fp] Fold 20/25 -> Best: ET+SVM          | R2_outer: 0.8170 | MAE: 0.3803 (2645.1s)
-[rdkit2d3d_fp] Fold 21/25 -> Best: ET+SVM+kNN      | R2_outer: 0.6842 | MAE: 0.4420 (2570.7s)
-[rdkit2d3d_fp] Fold 22/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.8090 | MAE: 0.4049 (2648.0s)
-[rdkit2d3d_fp] Fold 23/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7746 | MAE: 0.4329 (2634.0s)
-[rdkit2d3d_fp] Fold 24/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7285 | MAE: 0.4784 (2630.7s)
-[rdkit2d3d_fp] Fold 25/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7410 | MAE: 0.4685 (2567.1s)
+[rdkit2d3d_fp] Fold 1/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6969 | MAE: 0.5055 (2528.7s)
+[rdkit2d3d_fp] Fold 2/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7525 | MAE: 0.4461 (2506.6s)
+[rdkit2d3d_fp] Fold 3/25 -> Best: RF+ET+SVM       | R2_outer: 0.7002 | MAE: 0.4708 (2571.2s)
+[rdkit2d3d_fp] Fold 4/25 -> Best: ET+XGB+SVM      | R2_outer: 0.6873 | MAE: 0.4875 (2485.8s)
+[rdkit2d3d_fp] Fold 5/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7730 | MAE: 0.4597 (2493.5s)
+[rdkit2d3d_fp] Fold 6/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7442 | MAE: 0.4471 (2485.0s)
+[rdkit2d3d_fp] Fold 7/25 -> Best: RF+ET+SVM       | R2_outer: 0.7292 | MAE: 0.4951 (2585.6s)
+[rdkit2d3d_fp] Fold 8/25 -> Best: RF+ET+SVM       | R2_outer: 0.7879 | MAE: 0.4437 (2561.2s)
+[rdkit2d3d_fp] Fold 9/25 -> Best: ET+SVM          | R2_outer: 0.6984 | MAE: 0.4470 (2462.9s)
+[rdkit2d3d_fp] Fold 10/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7083 | MAE: 0.4982 (2528.7s)
+[rdkit2d3d_fp] Fold 11/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7004 | MAE: 0.4810 (2478.8s)
+[rdkit2d3d_fp] Fold 12/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.6098 | MAE: 0.5201 (2490.2s)
+[rdkit2d3d_fp] Fold 13/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7217 | MAE: 0.5054 (2512.4s)
+[rdkit2d3d_fp] Fold 14/25 -> Best: ET+SVM          | R2_outer: 0.8170 | MAE: 0.3928 (2487.6s)
+[rdkit2d3d_fp] Fold 15/25 -> Best: ET+SVM          | R2_outer: 0.7867 | MAE: 0.4363 (2530.9s)
+[rdkit2d3d_fp] Fold 16/25 -> Best: ET+SVM          | R2_outer: 0.7662 | MAE: 0.4465 (2517.7s)
+[rdkit2d3d_fp] Fold 17/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7624 | MAE: 0.4633 (2502.4s)
+[rdkit2d3d_fp] Fold 18/25 -> Best: RF+ET+SVM       | R2_outer: 0.6782 | MAE: 0.5060 (2564.5s)
+[rdkit2d3d_fp] Fold 19/25 -> Best: RF+ET+SVM       | R2_outer: 0.7031 | MAE: 0.4570 (2513.7s)
+[rdkit2d3d_fp] Fold 20/25 -> Best: ET+XGB+SVM      | R2_outer: 0.6917 | MAE: 0.4840 (2544.5s)
+[rdkit2d3d_fp] Fold 21/25 -> Best: ET+LGBM+SVM     | R2_outer: 0.7070 | MAE: 0.4976 (2482.7s)
+[rdkit2d3d_fp] Fold 22/25 -> Best: RF+ET+SVM       | R2_outer: 0.7290 | MAE: 0.4854 (2585.4s)
+[rdkit2d3d_fp] Fold 23/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7760 | MAE: 0.4334 (2518.8s)
+[rdkit2d3d_fp] Fold 24/25 -> Best: ET+XGB+SVM      | R2_outer: 0.7412 | MAE: 0.4560 (2500.1s)
+[rdkit2d3d_fp] Fold 25/25 -> Best: ET+SVM          | R2_outer: 0.7833 | MAE: 0.4243 (2493.1s)
 
 ====================================================================================================
 RESULTS SUMMARY (Nested CV 5x5)
@@ -172,30 +172,30 @@ RESULTS SUMMARY (Nested CV 5x5)
 
 Table 1. R² by molecular representation:
         Mode     mean      std  count
-rdkit2d3d_fp 0.753629 0.042704     25
-  rdkit2d_fp 0.753052 0.042673     25
-      morgan 0.749504 0.045858     25
-     rdkit2d 0.709081 0.053349     25
+      morgan 0.733086 0.045971     25
+rdkit2d3d_fp 0.730073 0.045738     25
+  rdkit2d_fp 0.729699 0.047082     25
+     rdkit2d 0.687516 0.053794     25
 
 Table 2. t-tests (Nadeau-Bengio Corrected) vs Original Publication:
         Mode Paper_reference_label  Paper_R2  Our_R2_mean  Our_R2_std    t_stat  p_value  Significant_p<0.05
-      morgan         PaperBaseline      0.75     0.749504    0.044931 -0.020087 0.984140               False
-      morgan         PaperSelected      0.82     0.749504    0.044931 -2.854653 0.008742                True
-      morgan            PaperFinal      0.85     0.749504    0.044931 -4.069467 0.000442                True
-     rdkit2d         PaperBaseline      0.75     0.709081    0.052271 -1.424277 0.167240               False
-     rdkit2d         PaperSelected      0.82     0.709081    0.052271 -3.860796 0.000748                True
-     rdkit2d            PaperFinal      0.85     0.709081    0.052271 -4.905019 0.000053                True
-  rdkit2d_fp         PaperBaseline      0.75     0.753052    0.041811  0.132796 0.895462               False
-  rdkit2d_fp         PaperSelected      0.82     0.753052    0.041811 -2.913331 0.007618                True
-  rdkit2d_fp            PaperFinal      0.85     0.753052    0.041811 -4.218814 0.000303                True
-rdkit2d3d_fp         PaperBaseline      0.75     0.753629    0.041841  0.157793 0.875940               False
-rdkit2d3d_fp         PaperSelected      0.82     0.753629    0.041841 -2.886114 0.008121                True
-rdkit2d3d_fp            PaperFinal      0.85     0.753629    0.041841 -4.190646 0.000325                True
+      morgan         PaperBaseline      0.75     0.733086    0.045042 -0.683209 0.501017               False
+      morgan         PaperSelected      0.82     0.733086    0.045042 -3.510799 0.001794                True
+      morgan            PaperFinal      0.85     0.733086    0.045042 -4.722623 0.000084                True
+     rdkit2d         PaperBaseline      0.75     0.687516    0.052708 -2.156909 0.041245                True
+     rdkit2d         PaperSelected      0.82     0.687516    0.052708 -4.573269 0.000123                True
+     rdkit2d            PaperFinal      0.85     0.687516    0.052708 -5.608852 0.000009                True
+  rdkit2d_fp         PaperBaseline      0.75     0.729699    0.046130 -0.800709 0.431156               False
+  rdkit2d_fp         PaperSelected      0.82     0.729699    0.046130 -3.561593 0.001582                True
+  rdkit2d_fp            PaperFinal      0.85     0.729699    0.046130 -4.744829 0.000079                True
+rdkit2d3d_fp         PaperBaseline      0.75     0.730073    0.044813 -0.809044 0.426438               False
+rdkit2d3d_fp         PaperSelected      0.82     0.730073    0.044813 -3.651058 0.001266                True
+rdkit2d3d_fp            PaperFinal      0.85     0.730073    0.044813 -4.869065 0.000058                True
 
-Paired comparison (Nadeau-Bengio) between rdkit2d3d_fp and rdkit2d_fp:
-  t = 0.163, p = 0.8718
+Paired comparison (Nadeau-Bengio) between morgan and rdkit2d3d_fp:
+  t = 0.290, p = 0.7743
 
-[SUPPLEMENTARY CSV] Selection frequency exported to: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/sensitivity/results/01_architecture_selection_frequency.csv
+[SUPPLEMENTARY CSV] Selection frequency exported to: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/sensitivity/results/01_architecture_selection_frequency.csv
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 [EXPLAIN] Architecture selection frequency
@@ -209,11 +209,11 @@ Paired comparison (Nadeau-Bengio) between rdkit2d3d_fp and rdkit2d_fp:
 
 Nested CV error of each outer repeat on its pooled test predictions (Krstajic et al., 2014):
               R2_mean  R2_min  R2_max  MAE_mean  MAE_min  MAE_max
-morgan         0.7508  0.7468  0.7535    0.4494   0.4450   0.4528
-rdkit2d        0.7109  0.6972  0.7174    0.4820   0.4739   0.4950
-rdkit2d3d_fp   0.7547  0.7495  0.7615    0.4398   0.4355   0.4453
-rdkit2d_fp     0.7541  0.7483  0.7618    0.4392   0.4346   0.4446
-[LATEX] Variables successfully exported to: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/sensitivity/latex/paper_variables.tex
+morgan         0.7359  0.7196  0.7462    0.4660   0.4570   0.4771
+rdkit2d        0.6909  0.6815  0.7129    0.5019   0.4894   0.5094
+rdkit2d3d_fp   0.7326  0.7233  0.7463    0.4676   0.4594   0.4739
+rdkit2d_fp     0.7324  0.7201  0.7474    0.4661   0.4561   0.4708
+[LATEX] Variables successfully exported to: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/sensitivity/latex/paper_variables.tex
 
 === END LOG: 01_nested_cv_stacking.py [EXIT CODE: 0] ===
 

@@ -1,5 +1,5 @@
 Mode,N_rows,N_features,N_cells_missing,N_rows_missing,N_rows_3D_failed,Featurization_s
-morgan,859,2048,0,0,0,0.41
-rdkit2d,859,217,0,0,0,3.78
-rdkit2d_fp,859,2265,0,0,0,1.75
-rdkit2d3d_fp,859,2275,0,0,0,6.86
+morgan,827,2048,0,0,0,0.38
+rdkit2d,827,217,0,0,0,1.44
+rdkit2d_fp,827,2265,0,0,0,0.76
+rdkit2d3d_fp,827,2275,0,0,0,3.42

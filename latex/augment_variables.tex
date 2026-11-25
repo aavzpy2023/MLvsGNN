@@ -3,45 +3,45 @@
 % Includes rigorous bootstrap CIs and non-parametric p-values
 % =====================================================
 
-\newcommand{\ExpNDev}{730}
-\newcommand{\ExpNTest}{129}
+\newcommand{\ExpNDev}{699}
+\newcommand{\ExpNTest}{128}
 
 % --- Experiment A: Baseline Stacking (No Feat Sel, No Aug) ---
-\newcommand{\ExpARTwoMean}{0.733}
-\newcommand{\ExpAMae}{0.441}
-\newcommand{\ExpARTwoCILow}{0.627}
-\newcommand{\ExpARTwoCIHigh}{0.817}
+\newcommand{\ExpARTwoMean}{0.704}
+\newcommand{\ExpAMae}{0.466}
+\newcommand{\ExpARTwoCILow}{0.584}
+\newcommand{\ExpARTwoCIHigh}{0.805}
 
 % --- Experiment B: Permutation Importance Selection ---
-\newcommand{\ExpBRTwoMean}{0.748}
-\newcommand{\ExpBMae}{0.433}
-\newcommand{\ExpBRTwoCILow}{0.647}
-\newcommand{\ExpBRTwoCIHigh}{0.829}
+\newcommand{\ExpBRTwoMean}{0.690}
+\newcommand{\ExpBMae}{0.476}
+\newcommand{\ExpBRTwoCILow}{0.566}
+\newcommand{\ExpBRTwoCIHigh}{0.794}
 \newcommand{\ExpBNFeaturesTotal}{2048}
-\newcommand{\ExpBNFeaturesSelected}{747}
+\newcommand{\ExpBNFeaturesSelected}{744}
 
 % --- Experiment C: Feature Selection + Gaussian Augmentation ---
-\newcommand{\ExpCRTwoMean}{0.732}
-\newcommand{\ExpCMae}{0.439}
-\newcommand{\ExpCRTwoCILow}{0.623}
-\newcommand{\ExpCRTwoCIHigh}{0.820}
+\newcommand{\ExpCRTwoMean}{0.679}
+\newcommand{\ExpCMae}{0.493}
+\newcommand{\ExpCRTwoCILow}{0.553}
+\newcommand{\ExpCRTwoCIHigh}{0.784}
 \newcommand{\ExpCAugFactor}{3}
-\newcommand{\ExpCAugSizeTrain}{2190}
+\newcommand{\ExpCAugSizeTrain}{2097}
 \newcommand{\ExpCNoiseLevels}{0.01, 0.001}
 
 % --- Diagnostic: Experiments B/C with selection on the test set (leaky, original-study protocol) ---
-\newcommand{\ExpBleakyRTwoMean}{0.836}
-\newcommand{\ExpBleakyMae}{0.356}
-\newcommand{\ExpBleakyRTwoCILow}{0.761}
-\newcommand{\ExpBleakyRTwoCIHigh}{0.892}
-\newcommand{\ExpBleakyNFeaturesSelected}{446}
-\newcommand{\ExpCleakyRTwoMean}{0.826}
-\newcommand{\ExpCleakyMae}{0.365}
-\newcommand{\ExpCleakyRTwoCILow}{0.748}
-\newcommand{\ExpCleakyRTwoCIHigh}{0.885}
-\newcommand{\ExpCleakyNFeaturesSelected}{446}
-\newcommand{\ExpLeakyMaskJaccard}{0.3197}
-\newcommand{\ExpLeakyMaskJaccardPct}{32.0}
+\newcommand{\ExpBleakyRTwoMean}{0.769}
+\newcommand{\ExpBleakyMae}{0.407}
+\newcommand{\ExpBleakyRTwoCILow}{0.671}
+\newcommand{\ExpBleakyRTwoCIHigh}{0.851}
+\newcommand{\ExpBleakyNFeaturesSelected}{365}
+\newcommand{\ExpCleakyRTwoMean}{0.764}
+\newcommand{\ExpCleakyMae}{0.418}
+\newcommand{\ExpCleakyRTwoCILow}{0.664}
+\newcommand{\ExpCleakyRTwoCIHigh}{0.845}
+\newcommand{\ExpCleakyNFeaturesSelected}{365}
+\newcommand{\ExpLeakyMaskJaccard}{0.2419}
+\newcommand{\ExpLeakyMaskJaccardPct}{24.2}
 
 % --- Reference Benchmarks ---
 \providecommand{\PaperBaselineRTwo}{0.75}
@@ -50,73 +50,73 @@
 
 % --- Rigorous Statistical Evaluations vs Benchmarks ---
 \newcommand{\ExpAVsPaperBaselineInCI}{true}
-\newcommand{\ExpAVsPaperBaselinePBoot}{0.6950}
+\newcommand{\ExpAVsPaperBaselinePBoot}{0.4230}
 \newcommand{\ExpAVsPaperBaselineSig}{false}
 \newcommand{\ExpAVsPaperSelectedInCI}{false}
-\newcommand{\ExpAVsPaperSelectedPBoot}{0.0440}
+\newcommand{\ExpAVsPaperSelectedPBoot}{0.0200}
 \newcommand{\ExpAVsPaperSelectedSig}{true}
 \newcommand{\ExpAVsPaperFinalInCI}{false}
-\newcommand{\ExpAVsPaperFinalPBoot}{0.0050}
+\newcommand{\ExpAVsPaperFinalPBoot}{0.0010}
 \newcommand{\ExpAVsPaperFinalSig}{true}
 \newcommand{\ExpBVsPaperBaselineInCI}{true}
-\newcommand{\ExpBVsPaperBaselinePBoot}{0.9480}
+\newcommand{\ExpBVsPaperBaselinePBoot}{0.3120}
 \newcommand{\ExpBVsPaperBaselineSig}{false}
-\newcommand{\ExpBVsPaperSelectedInCI}{true}
-\newcommand{\ExpBVsPaperSelectedPBoot}{0.0850}
-\newcommand{\ExpBVsPaperSelectedSig}{false}
+\newcommand{\ExpBVsPaperSelectedInCI}{false}
+\newcommand{\ExpBVsPaperSelectedPBoot}{0.0100}
+\newcommand{\ExpBVsPaperSelectedSig}{true}
 \newcommand{\ExpBVsPaperFinalInCI}{false}
-\newcommand{\ExpBVsPaperFinalPBoot}{0.0110}
+\newcommand{\ExpBVsPaperFinalPBoot}{0.0010}
 \newcommand{\ExpBVsPaperFinalSig}{true}
 \newcommand{\ExpCVsPaperBaselineInCI}{true}
-\newcommand{\ExpCVsPaperBaselinePBoot}{0.7100}
+\newcommand{\ExpCVsPaperBaselinePBoot}{0.2270}
 \newcommand{\ExpCVsPaperBaselineSig}{false}
-\newcommand{\ExpCVsPaperSelectedInCI}{true}
-\newcommand{\ExpCVsPaperSelectedPBoot}{0.0510}
-\newcommand{\ExpCVsPaperSelectedSig}{false}
+\newcommand{\ExpCVsPaperSelectedInCI}{false}
+\newcommand{\ExpCVsPaperSelectedPBoot}{0.0050}
+\newcommand{\ExpCVsPaperSelectedSig}{true}
 \newcommand{\ExpCVsPaperFinalInCI}{false}
-\newcommand{\ExpCVsPaperFinalPBoot}{0.0050}
+\newcommand{\ExpCVsPaperFinalPBoot}{0.0000}
 \newcommand{\ExpCVsPaperFinalSig}{true}
-\newcommand{\ExpBleakyVsPaperBaselineInCI}{false}
-\newcommand{\ExpBleakyVsPaperBaselinePBoot}{0.0250}
-\newcommand{\ExpBleakyVsPaperBaselineSig}{true}
+\newcommand{\ExpBleakyVsPaperBaselineInCI}{true}
+\newcommand{\ExpBleakyVsPaperBaselinePBoot}{0.6840}
+\newcommand{\ExpBleakyVsPaperBaselineSig}{false}
 \newcommand{\ExpBleakyVsPaperSelectedInCI}{true}
-\newcommand{\ExpBleakyVsPaperSelectedPBoot}{0.6280}
+\newcommand{\ExpBleakyVsPaperSelectedPBoot}{0.2600}
 \newcommand{\ExpBleakyVsPaperSelectedSig}{false}
 \newcommand{\ExpBleakyVsPaperFinalInCI}{true}
-\newcommand{\ExpBleakyVsPaperFinalPBoot}{0.6640}
+\newcommand{\ExpBleakyVsPaperFinalPBoot}{0.0550}
 \newcommand{\ExpBleakyVsPaperFinalSig}{false}
 \newcommand{\ExpCleakyVsPaperBaselineInCI}{true}
-\newcommand{\ExpCleakyVsPaperBaselinePBoot}{0.0560}
+\newcommand{\ExpCleakyVsPaperBaselinePBoot}{0.7650}
 \newcommand{\ExpCleakyVsPaperBaselineSig}{false}
 \newcommand{\ExpCleakyVsPaperSelectedInCI}{true}
-\newcommand{\ExpCleakyVsPaperSelectedPBoot}{0.8640}
+\newcommand{\ExpCleakyVsPaperSelectedPBoot}{0.2180}
 \newcommand{\ExpCleakyVsPaperSelectedSig}{false}
-\newcommand{\ExpCleakyVsPaperFinalInCI}{true}
-\newcommand{\ExpCleakyVsPaperFinalPBoot}{0.4580}
-\newcommand{\ExpCleakyVsPaperFinalSig}{false}
+\newcommand{\ExpCleakyVsPaperFinalInCI}{false}
+\newcommand{\ExpCleakyVsPaperFinalPBoot}{0.0400}
+\newcommand{\ExpCleakyVsPaperFinalSig}{true}
 
 % --- Paired bootstrap R2 differences (same resampled test indices) ---
-\newcommand{\ExpCvsADeltaRTwo}{-0.001}
-\newcommand{\ExpCvsADeltaCILow}{-0.027}
-\newcommand{\ExpCvsADeltaCIHigh}{+0.020}
-\newcommand{\ExpCvsADeltaPBoot}{0.9890}
-\newcommand{\ExpBvsADeltaRTwo}{+0.015}
-\newcommand{\ExpBvsADeltaCILow}{-0.013}
-\newcommand{\ExpBvsADeltaCIHigh}{+0.043}
-\newcommand{\ExpBvsADeltaPBoot}{0.2740}
-\newcommand{\ExpCvsBDeltaRTwo}{-0.016}
-\newcommand{\ExpCvsBDeltaCILow}{-0.036}
-\newcommand{\ExpCvsBDeltaCIHigh}{-0.000}
-\newcommand{\ExpCvsBDeltaPBoot}{0.0460}
-\newcommand{\ExpBleakyvsADeltaRTwo}{+0.103}
-\newcommand{\ExpBleakyvsADeltaCILow}{+0.057}
-\newcommand{\ExpBleakyvsADeltaCIHigh}{+0.159}
+\newcommand{\ExpCvsADeltaRTwo}{-0.024}
+\newcommand{\ExpCvsADeltaCILow}{-0.047}
+\newcommand{\ExpCvsADeltaCIHigh}{-0.001}
+\newcommand{\ExpCvsADeltaPBoot}{0.0410}
+\newcommand{\ExpBvsADeltaRTwo}{-0.013}
+\newcommand{\ExpBvsADeltaCILow}{-0.029}
+\newcommand{\ExpBvsADeltaCIHigh}{+0.003}
+\newcommand{\ExpBvsADeltaPBoot}{0.1120}
+\newcommand{\ExpCvsBDeltaRTwo}{-0.011}
+\newcommand{\ExpCvsBDeltaCILow}{-0.026}
+\newcommand{\ExpCvsBDeltaCIHigh}{+0.003}
+\newcommand{\ExpCvsBDeltaPBoot}{0.1590}
+\newcommand{\ExpBleakyvsADeltaRTwo}{+0.065}
+\newcommand{\ExpBleakyvsADeltaCILow}{+0.028}
+\newcommand{\ExpBleakyvsADeltaCIHigh}{+0.109}
 \newcommand{\ExpBleakyvsADeltaPBoot}{0.0000}
-\newcommand{\ExpBleakyvsBDeltaRTwo}{+0.088}
-\newcommand{\ExpBleakyvsBDeltaCILow}{+0.047}
-\newcommand{\ExpBleakyvsBDeltaCIHigh}{+0.139}
+\newcommand{\ExpBleakyvsBDeltaRTwo}{+0.079}
+\newcommand{\ExpBleakyvsBDeltaCILow}{+0.035}
+\newcommand{\ExpBleakyvsBDeltaCIHigh}{+0.126}
 \newcommand{\ExpBleakyvsBDeltaPBoot}{0.0000}
-\newcommand{\ExpCleakyvsCDeltaRTwo}{+0.095}
-\newcommand{\ExpCleakyvsCDeltaCILow}{+0.046}
-\newcommand{\ExpCleakyvsCDeltaCIHigh}{+0.153}
+\newcommand{\ExpCleakyvsCDeltaRTwo}{+0.085}
+\newcommand{\ExpCleakyvsCDeltaCILow}{+0.034}
+\newcommand{\ExpCleakyvsCDeltaCIHigh}{+0.143}
 \newcommand{\ExpCleakyvsCDeltaPBoot}{0.0000}

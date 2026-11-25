@@ -1,8 +1,8 @@
-=== START LOG: 02_statistical_tests.py [2026-11-04 02:41:28] ===
+=== START LOG: 02_statistical_tests.py [2026-11-19 01:38:55] ===
 
-2026-11-04 02:41:29,832 | INFO | ================================================================================
-2026-11-04 02:41:29,832 | INFO | 02_statistical_tests.py — Nadeau-Bengio Variance Correction Test
-2026-11-04 02:41:29,832 | INFO | ================================================================================
+2026-11-19 01:38:56,836 | INFO | ================================================================================
+2026-11-19 01:38:56,836 | INFO | 02_statistical_tests.py — Nadeau-Bengio Variance Correction Test
+2026-11-19 01:38:56,836 | INFO | ================================================================================
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 [EXPLAIN] What this step does
@@ -18,47 +18,48 @@
   means we cannot claim         one is better than the other, and the simpler/cheaper one (Morgan)
   is then the reasonable choice.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-2026-11-04 02:41:29,833 | INFO | Loading nested CV results from: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/sensitivity/results/01_nested_cv_checkpoint.csv
-2026-11-04 02:41:29,836 | INFO | Total records loaded: 100. Available modes: ['morgan', 'rdkit2d', 'rdkit2d_fp', 'rdkit2d3d_fp']
-2026-11-04 02:41:29,836 | INFO | Extracting performance metrics for 'morgan' and 'rdkit2d3d_fp' modes...
-2026-11-04 02:41:29,839 | INFO | Data points extracted: 25 outer folds per mode.
-2026-11-04 02:41:29,839 | INFO | Morgan MAE Distribution     -> Mean: 0.4494 | Std: 0.0320 | Min: 0.3881 | Max: 0.5084
-2026-11-04 02:41:29,839 | INFO | 2D/3D/FP MAE Distribution -> Mean: 0.4398 | Std: 0.0297 | Min: 0.3803 | Max: 0.5011
-2026-11-04 02:41:29,839 | INFO | Initializing Nadeau-Bengio variance correction calculations...
+2026-11-19 01:38:56,836 | INFO | Loading nested CV results from: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/sensitivity/results/01_nested_cv_checkpoint.csv
+2026-11-19 01:38:56,840 | INFO | Total records loaded: 100. Available modes: ['morgan', 'rdkit2d', 'rdkit2d_fp', 'rdkit2d3d_fp']
+2026-11-19 01:38:56,841 | INFO | Extracting performance metrics for 'morgan' and 'rdkit2d3d_fp' modes...
+2026-11-19 01:38:56,843 | INFO | Data points extracted: 25 outer folds per mode.
+2026-11-19 01:38:56,843 | INFO | Morgan MAE Distribution     -> Mean: 0.4660 | Std: 0.0280 | Min: 0.3715 | Max: 0.5113
+2026-11-19 01:38:56,843 | INFO | 2D/3D/FP MAE Distribution -> Mean: 0.4676 | Std: 0.0304 | Min: 0.3928 | Max: 0.5201
+2026-11-19 01:38:56,843 | INFO | Initializing Nadeau-Bengio variance correction calculations...
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 [EXPLAIN] How to read the numbers below
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  Mean difference in MAE (Morgan minus 2D/3D/FP) = +0.0097 pIC50 units. A negative value means
+  Mean difference in MAE (Morgan minus 2D/3D/FP) = -0.0016 pIC50 units. A negative value means
   Morgan makes smaller         errors on average. For scale: 0.3 pIC50 units is roughly a 2-fold
   change in potency (IC50).
   The t-statistic is the mean difference divided by its corrected uncertainty; |t| around 2 or
   more usually gives p < 0.05.         Only 25 folds are compared, so the test has limited power
   to detect small differences.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-2026-11-04 02:41:29,840 | INFO | --------------------------------------------------------------------------------
-2026-11-04 02:41:29,840 | INFO | Nadeau-Bengio Corrected Paired t-test Results:
-2026-11-04 02:41:29,840 | INFO |   t-statistic = 1.109
-2026-11-04 02:41:29,840 | INFO |   p-value     = 0.2785
-2026-11-04 02:41:29,840 | INFO | --------------------------------------------------------------------------------
-2026-11-04 02:41:29,840 | INFO | TEST CONCLUSION: No statistically significant difference between Morgan and 2D/3D/FP representations (p >= 0.05).
-2026-11-04 02:41:29,869 | INFO | All-pairs Nadeau-Bengio tests (Holm-adjusted within each metric) saved to: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/sensitivity/results/02_pairwise_nb_tests.csv
-2026-11-04 02:41:29,875 | INFO | 
+2026-11-19 01:38:56,844 | INFO | --------------------------------------------------------------------------------
+2026-11-19 01:38:56,844 | INFO | Nadeau-Bengio Corrected Paired t-test Results:
+2026-11-19 01:38:56,844 | INFO |   t-statistic = -0.174
+2026-11-19 01:38:56,844 | INFO |   p-value     = 0.8634
+2026-11-19 01:38:56,844 | INFO | --------------------------------------------------------------------------------
+2026-11-19 01:38:56,844 | INFO | TEST CONCLUSION: No statistically significant difference between Morgan and 2D/3D/FP representations (p >= 0.05).
+[EXPORT] Pairwise table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/sensitivity/latex/pairwise_nb_table.tex
+2026-11-19 01:38:56,876 | INFO | All-pairs Nadeau-Bengio tests (Holm-adjusted within each metric) saved to: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/sensitivity/results/02_pairwise_nb_tests.csv
+2026-11-19 01:38:56,882 | INFO | 
 Metric          A            B  mean_diff_A_minus_B       t      p  ci90_low  ci90_high  equiv_margin  p_equiv  p_holm
-  RTwo     morgan      rdkit2d               0.0404  2.9532 0.0069    0.0170     0.0638          0.05   0.2454  0.0277
-  RTwo     morgan   rdkit2d_fp              -0.0035 -0.3894 0.7004   -0.0191     0.0120          0.05   0.0000  1.0000
-  RTwo     morgan rdkit2d3d_fp              -0.0041 -0.4926 0.6267   -0.0184     0.0102          0.05   0.0000  1.0000
-  RTwo    rdkit2d   rdkit2d_fp              -0.0440 -3.6324 0.0013   -0.0647    -0.0233          0.05   0.3115  0.0080
-  RTwo    rdkit2d rdkit2d3d_fp              -0.0445 -3.2673 0.0033   -0.0679    -0.0212          0.05   0.3464  0.0163
-  RTwo rdkit2d_fp rdkit2d3d_fp              -0.0006 -0.1632 0.8718   -0.0066     0.0055          0.05   0.0000  1.0000
-   MAE     morgan      rdkit2d              -0.0325 -2.3839 0.0254   -0.0559    -0.0092          0.05   0.1063  0.1016
-   MAE     morgan   rdkit2d_fp               0.0102  1.2086 0.2386   -0.0043     0.0248          0.05   0.0000  0.7158
-   MAE     morgan rdkit2d3d_fp               0.0097  1.1116 0.2773   -0.0052     0.0246          0.05   0.0001  0.7158
-   MAE    rdkit2d   rdkit2d_fp               0.0428  3.7882 0.0009    0.0235     0.0621          0.05   0.2642  0.0054
-   MAE    rdkit2d rdkit2d3d_fp               0.0422  3.3295 0.0028    0.0205     0.0639          0.05   0.2723  0.0140
-   MAE rdkit2d_fp rdkit2d3d_fp              -0.0006 -0.1446 0.8862   -0.0073     0.0062          0.05   0.0000  0.8862
-2026-11-04 02:41:29,875 | INFO | Writing statistical variables to LaTeX file: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/sensitivity/latex/nadeau_bengio_variables.tex
-2026-11-04 02:41:29,877 | INFO | LaTeX variable export completed successfully.
+  RTwo     morgan      rdkit2d               0.0456  3.6013 0.0014    0.0239     0.0672          0.05   0.3647  0.0057
+  RTwo     morgan   rdkit2d_fp               0.0034  0.3822 0.7057   -0.0118     0.0186          0.05   0.0000  1.0000
+  RTwo     morgan rdkit2d3d_fp               0.0030  0.2900 0.7743   -0.0148     0.0208          0.05   0.0001  1.0000
+  RTwo    rdkit2d   rdkit2d_fp              -0.0422 -4.7765 0.0001   -0.0573    -0.0271          0.05   0.1924  0.0004
+  RTwo    rdkit2d rdkit2d3d_fp              -0.0426 -4.0261 0.0005   -0.0606    -0.0245          0.05   0.2441  0.0025
+  RTwo rdkit2d_fp rdkit2d3d_fp              -0.0004 -0.0972 0.9234   -0.0070     0.0062          0.05   0.0000  1.0000
+   MAE     morgan      rdkit2d              -0.0358 -2.7881 0.0102   -0.0577    -0.0138          0.05   0.1394  0.0408
+   MAE     morgan   rdkit2d_fp              -0.0000 -0.0058 0.9954   -0.0146     0.0146          0.05   0.0000  1.0000
+   MAE     morgan rdkit2d3d_fp              -0.0016 -0.1741 0.8633   -0.0172     0.0140          0.05   0.0000  1.0000
+   MAE    rdkit2d   rdkit2d_fp               0.0357  4.4201 0.0002    0.0219     0.0496          0.05   0.0451  0.0011
+   MAE    rdkit2d rdkit2d3d_fp               0.0342  3.6778 0.0012    0.0183     0.0501          0.05   0.0510  0.0059
+   MAE rdkit2d_fp rdkit2d3d_fp              -0.0015 -0.3696 0.7150   -0.0087     0.0056          0.05   0.0000  1.0000
+2026-11-19 01:38:56,882 | INFO | Writing statistical variables to LaTeX file: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/sensitivity/latex/nadeau_bengio_variables.tex
+2026-11-19 01:38:56,884 | INFO | LaTeX variable export completed successfully.
 
 === END LOG: 02_statistical_tests.py [EXIT CODE: 0] ===
 

@@ -1,8 +1,8 @@
-=== START LOG: 09_gnn_baseline.py [2026-11-06 20:01:57] ===
+=== START LOG: 09_gnn_baseline.py [2026-11-21 07:52:09] ===
 
 =========================================================================================================
 09_gnn_baseline.py — Graph Neural Network (GNN) Benchmarking: ChemProp D-MPNN, 5x5 repeated CV
-Log file: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/scaffold/logs/09_gnn_baseline.log
+Log file: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/scaffold/logs/09_gnn_baseline.log
 =========================================================================================================
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -24,319 +24,319 @@ Log file: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/s
   is the average error in pIC50 units (0.5 = about 3-fold in IC50).
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 [1] Loading dataset from /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/data/V2-combined_bd_chmbl_unique_dedup.csv...
-[1] Dataset loaded successfully: 859 compounds.
+[1] Dataset loaded successfully: 827 compounds.
 
 [2] Evaluating ChemProp (D-MPNN 5x5 CV)...
 
-  [ChemProp] Starting 5x5 CV (N=859 compounds)...
+  [ChemProp] Starting 5x5 CV (N=827 compounds)...
 INFO: Seed set to 42
-2026-11-06 20:02:04,957 | INFO | Seed set to 42
-  --> [2026-11-06 20:02:04] Training Fold 1/25...
+2026-11-21 07:52:57,559 | INFO | Seed set to 42
+  --> [2026-11-21 07:52:57] Training Fold 1/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:02:05,358 | INFO | GPU available: False, used: False
+2026-11-21 07:52:57,932 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:02:05,359 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 07:52:57,933 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:02:05,362 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 07:52:57,937 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:05:29,458 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:05:29] Fold 1/25 OK | R2=0.3480 | MAE=0.8373 | 204.9s
+2026-11-21 07:55:31,575 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 07:55:31] Fold 1/25 OK | R2=0.5341 | MAE=0.7473 | 154.3s
 INFO: Seed set to 43
-2026-11-06 20:05:29,870 | INFO | Seed set to 43
-  --> [2026-11-06 20:05:29] Training Fold 2/25...
+2026-11-21 07:55:31,846 | INFO | Seed set to 43
+  --> [2026-11-21 07:55:31] Training Fold 2/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:05:30,438 | INFO | GPU available: False, used: False
+2026-11-21 07:55:32,210 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:05:30,438 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 07:55:32,210 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:05:30,442 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 07:55:32,213 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:08:55,722 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:08:56] Fold 2/25 OK | R2=0.4069 | MAE=0.6620 | 206.2s
+2026-11-21 07:57:58,592 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 07:57:58] Fold 2/25 OK | R2=0.4315 | MAE=0.6980 | 147.0s
 INFO: Seed set to 44
-2026-11-06 20:08:56,108 | INFO | Seed set to 44
-  --> [2026-11-06 20:08:56] Training Fold 3/25...
+2026-11-21 07:57:58,852 | INFO | Seed set to 44
+  --> [2026-11-21 07:57:58] Training Fold 3/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:08:56,662 | INFO | GPU available: False, used: False
+2026-11-21 07:57:59,216 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:08:56,662 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 07:57:59,216 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:08:56,666 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 07:57:59,219 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:12:10,817 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:12:11] Fold 3/25 OK | R2=0.6663 | MAE=0.5334 | 195.1s
+2026-11-21 08:00:26,137 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:00:26] Fold 3/25 OK | R2=0.5803 | MAE=0.5933 | 147.5s
 INFO: Seed set to 45
-2026-11-06 20:12:11,166 | INFO | Seed set to 45
-  --> [2026-11-06 20:12:11] Training Fold 4/25...
+2026-11-21 08:00:26,396 | INFO | Seed set to 45
+  --> [2026-11-21 08:00:26] Training Fold 4/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:12:11,717 | INFO | GPU available: False, used: False
+2026-11-21 08:00:26,758 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:12:11,717 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:00:26,758 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:12:11,721 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:00:26,761 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:15:33,301 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:15:33] Fold 4/25 OK | R2=0.6369 | MAE=0.6329 | 202.5s
+2026-11-21 08:02:47,008 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:02:47] Fold 4/25 OK | R2=0.4802 | MAE=0.6218 | 140.9s
 INFO: Seed set to 46
-2026-11-06 20:15:33,669 | INFO | Seed set to 46
-  --> [2026-11-06 20:15:33] Training Fold 5/25...
+2026-11-21 08:02:47,256 | INFO | Seed set to 46
+  --> [2026-11-21 08:02:47] Training Fold 5/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:15:34,229 | INFO | GPU available: False, used: False
+2026-11-21 08:02:47,620 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:15:34,229 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:02:47,620 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:15:34,233 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:02:47,622 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:18:52,879 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:18:53] Fold 5/25 OK | R2=0.4932 | MAE=0.6317 | 199.6s
+2026-11-21 08:05:12,115 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:05:12] Fold 5/25 OK | R2=0.3871 | MAE=0.7746 | 145.1s
 INFO: Seed set to 47
-2026-11-06 20:18:53,257 | INFO | Seed set to 47
-  --> [2026-11-06 20:18:53] Training Fold 6/25...
+2026-11-21 08:05:12,362 | INFO | Seed set to 47
+  --> [2026-11-21 08:05:12] Training Fold 6/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:18:53,810 | INFO | GPU available: False, used: False
+2026-11-21 08:05:12,732 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:18:53,810 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:05:12,733 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:18:53,814 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:05:12,735 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:22:16,929 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:22:17] Fold 6/25 OK | R2=0.6812 | MAE=0.5778 | 204.1s
+2026-11-21 08:07:34,202 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:07:34] Fold 6/25 OK | R2=0.5950 | MAE=0.7211 | 142.1s
 INFO: Seed set to 48
-2026-11-06 20:22:17,309 | INFO | Seed set to 48
-  --> [2026-11-06 20:22:17] Training Fold 7/25...
+2026-11-21 08:07:34,456 | INFO | Seed set to 48
+  --> [2026-11-21 08:07:34] Training Fold 7/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:22:17,863 | INFO | GPU available: False, used: False
+2026-11-21 08:07:34,826 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:22:17,864 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:07:34,826 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:22:17,867 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:07:34,829 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:25:43,319 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:25:43] Fold 7/25 OK | R2=0.7449 | MAE=0.4815 | 206.4s
+2026-11-21 08:09:57,218 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:09:57] Fold 7/25 OK | R2=0.3553 | MAE=0.7215 | 143.0s
 INFO: Seed set to 49
-2026-11-06 20:25:43,681 | INFO | Seed set to 49
-  --> [2026-11-06 20:25:43] Training Fold 8/25...
+2026-11-21 08:09:57,446 | INFO | Seed set to 49
+  --> [2026-11-21 08:09:57] Training Fold 8/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:25:44,235 | INFO | GPU available: False, used: False
+2026-11-21 08:09:57,813 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:25:44,236 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:09:57,813 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:25:44,239 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:09:57,816 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:29:05,126 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:29:05] Fold 8/25 OK | R2=0.4334 | MAE=0.7231 | 201.8s
+2026-11-21 08:12:22,958 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:12:23] Fold 8/25 OK | R2=0.3386 | MAE=0.6102 | 145.8s
 INFO: Seed set to 50
-2026-11-06 20:29:05,514 | INFO | Seed set to 50
-  --> [2026-11-06 20:29:05] Training Fold 9/25...
+2026-11-21 08:12:23,200 | INFO | Seed set to 50
+  --> [2026-11-21 08:12:23] Training Fold 9/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:29:06,067 | INFO | GPU available: False, used: False
+2026-11-21 08:12:23,569 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:29:06,067 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:12:23,569 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:29:06,070 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:12:23,571 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:32:30,592 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:32:30] Fold 9/25 OK | R2=0.4962 | MAE=0.6021 | 205.4s
+2026-11-21 08:14:45,632 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:14:45] Fold 9/25 OK | R2=0.5904 | MAE=0.5978 | 142.7s
 INFO: Seed set to 51
-2026-11-06 20:32:30,951 | INFO | Seed set to 51
-  --> [2026-11-06 20:32:30] Training Fold 10/25...
+2026-11-21 08:14:45,896 | INFO | Seed set to 51
+  --> [2026-11-21 08:14:45] Training Fold 10/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:32:31,506 | INFO | GPU available: False, used: False
+2026-11-21 08:14:46,266 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:32:31,506 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:14:46,266 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:32:31,509 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:14:46,269 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:35:59,331 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:35:59] Fold 10/25 OK | R2=0.6036 | MAE=0.5452 | 208.7s
+2026-11-21 08:17:11,673 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:17:11] Fold 10/25 OK | R2=0.4923 | MAE=0.7443 | 146.0s
 INFO: Seed set to 52
-2026-11-06 20:35:59,691 | INFO | Seed set to 52
-  --> [2026-11-06 20:35:59] Training Fold 11/25...
+2026-11-21 08:17:11,944 | INFO | Seed set to 52
+  --> [2026-11-21 08:17:11] Training Fold 11/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:36:00,251 | INFO | GPU available: False, used: False
+2026-11-21 08:17:12,321 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:36:00,251 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:17:12,321 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:36:00,254 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:17:12,323 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:39:24,803 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:39:25] Fold 11/25 OK | R2=0.4879 | MAE=0.6892 | 205.5s
+2026-11-21 08:20:26,743 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:20:27] Fold 11/25 OK | R2=0.3840 | MAE=0.6680 | 195.2s
 INFO: Seed set to 53
-2026-11-06 20:39:25,147 | INFO | Seed set to 53
-  --> [2026-11-06 20:39:25] Training Fold 12/25...
+2026-11-21 08:20:27,100 | INFO | Seed set to 53
+  --> [2026-11-21 08:20:27] Training Fold 12/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:39:25,701 | INFO | GPU available: False, used: False
+2026-11-21 08:20:27,608 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:39:25,701 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:20:27,609 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:39:25,705 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:20:27,612 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:42:49,864 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:42:50] Fold 12/25 OK | R2=0.6805 | MAE=0.5572 | 205.1s
+2026-11-21 08:23:35,060 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:23:35] Fold 12/25 OK | R2=0.7668 | MAE=0.5728 | 188.3s
 INFO: Seed set to 54
-2026-11-06 20:42:50,220 | INFO | Seed set to 54
-  --> [2026-11-06 20:42:50] Training Fold 13/25...
+2026-11-21 08:23:35,391 | INFO | Seed set to 54
+  --> [2026-11-21 08:23:35] Training Fold 13/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:42:50,781 | INFO | GPU available: False, used: False
+2026-11-21 08:23:35,902 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:42:50,782 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:23:35,902 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:42:50,785 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:23:35,905 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:46:15,310 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:46:15] Fold 13/25 OK | R2=0.3707 | MAE=0.6240 | 205.4s
+2026-11-21 08:26:38,229 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:26:38] Fold 13/25 OK | R2=0.5029 | MAE=0.7315 | 183.2s
 INFO: Seed set to 55
-2026-11-06 20:46:15,658 | INFO | Seed set to 55
-  --> [2026-11-06 20:46:15] Training Fold 14/25...
+2026-11-21 08:26:38,598 | INFO | Seed set to 55
+  --> [2026-11-21 08:26:38] Training Fold 14/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:46:16,221 | INFO | GPU available: False, used: False
+2026-11-21 08:26:39,104 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:46:16,221 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:26:39,104 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:46:16,225 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:26:39,107 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:49:41,891 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:49:42] Fold 14/25 OK | R2=0.3254 | MAE=0.7307 | 206.6s
+2026-11-21 08:29:49,299 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:29:49] Fold 14/25 OK | R2=0.5628 | MAE=0.5365 | 191.0s
 INFO: Seed set to 56
-2026-11-06 20:49:42,276 | INFO | Seed set to 56
-  --> [2026-11-06 20:49:42] Training Fold 15/25...
+2026-11-21 08:29:49,633 | INFO | Seed set to 56
+  --> [2026-11-21 08:29:49] Training Fold 15/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:49:42,837 | INFO | GPU available: False, used: False
+2026-11-21 08:29:50,143 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:49:42,837 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:29:50,144 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:49:42,840 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:29:50,147 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:53:09,875 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:53:10] Fold 15/25 OK | R2=0.6489 | MAE=0.6544 | 208.0s
+2026-11-21 08:32:54,094 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:32:54] Fold 15/25 OK | R2=0.5582 | MAE=0.6213 | 184.8s
 INFO: Seed set to 57
-2026-11-06 20:53:10,235 | INFO | Seed set to 57
-  --> [2026-11-06 20:53:10] Training Fold 16/25...
+2026-11-21 08:32:54,418 | INFO | Seed set to 57
+  --> [2026-11-21 08:32:54] Training Fold 16/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:53:10,788 | INFO | GPU available: False, used: False
+2026-11-21 08:32:54,930 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:53:10,788 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:32:54,930 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:53:10,792 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:32:54,933 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:56:35,851 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:56:36] Fold 16/25 OK | R2=0.6344 | MAE=0.5886 | 206.0s
+2026-11-21 08:35:55,209 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:35:55] Fold 16/25 OK | R2=0.3301 | MAE=0.7490 | 181.2s
 INFO: Seed set to 58
-2026-11-06 20:56:36,202 | INFO | Seed set to 58
-  --> [2026-11-06 20:56:36] Training Fold 17/25...
+2026-11-21 08:35:55,571 | INFO | Seed set to 58
+  --> [2026-11-21 08:35:55] Training Fold 17/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:56:36,760 | INFO | GPU available: False, used: False
+2026-11-21 08:35:56,088 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:56:36,760 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:35:56,088 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:56:36,764 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:35:56,091 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 20:59:53,124 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 20:59:53] Fold 17/25 OK | R2=0.3092 | MAE=0.7302 | 197.3s
+2026-11-21 08:38:55,119 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:38:55] Fold 17/25 OK | R2=0.5136 | MAE=0.6013 | 179.9s
 INFO: Seed set to 59
-2026-11-06 20:59:53,512 | INFO | Seed set to 59
-  --> [2026-11-06 20:59:53] Training Fold 18/25...
+2026-11-21 08:38:55,476 | INFO | Seed set to 59
+  --> [2026-11-21 08:38:55] Training Fold 18/25...
 INFO: GPU available: False, used: False
-2026-11-06 20:59:54,769 | INFO | GPU available: False, used: False
+2026-11-21 08:38:55,984 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 20:59:54,769 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:38:55,984 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 20:59:54,772 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:38:55,987 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 21:03:13,340 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 21:03:13] Fold 18/25 OK | R2=0.4928 | MAE=0.6314 | 200.2s
+2026-11-21 08:42:01,857 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:42:02] Fold 18/25 OK | R2=0.6294 | MAE=0.6296 | 186.7s
 INFO: Seed set to 60
-2026-11-06 21:03:13,690 | INFO | Seed set to 60
-  --> [2026-11-06 21:03:13] Training Fold 19/25...
+2026-11-21 08:42:02,193 | INFO | Seed set to 60
+  --> [2026-11-21 08:42:02] Training Fold 19/25...
 INFO: GPU available: False, used: False
-2026-11-06 21:03:14,256 | INFO | GPU available: False, used: False
+2026-11-21 08:42:02,704 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 21:03:14,256 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:42:02,704 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 21:03:14,260 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:42:02,707 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 21:06:24,166 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 21:06:24] Fold 19/25 OK | R2=0.4522 | MAE=0.7438 | 190.9s
+2026-11-21 08:45:12,657 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:45:12] Fold 19/25 OK | R2=0.3634 | MAE=0.6089 | 190.8s
 INFO: Seed set to 61
-2026-11-06 21:06:24,546 | INFO | Seed set to 61
-  --> [2026-11-06 21:06:24] Training Fold 20/25...
+2026-11-21 08:45:12,980 | INFO | Seed set to 61
+  --> [2026-11-21 08:45:12] Training Fold 20/25...
 INFO: GPU available: False, used: False
-2026-11-06 21:06:25,093 | INFO | GPU available: False, used: False
+2026-11-21 08:45:13,490 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 21:06:25,093 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:45:13,491 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 21:06:25,097 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:45:13,494 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 21:09:41,105 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 21:09:41] Fold 20/25 OK | R2=0.5630 | MAE=0.7045 | 196.9s
+2026-11-21 08:48:18,390 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:48:18] Fold 20/25 OK | R2=0.4320 | MAE=0.7989 | 185.7s
 INFO: Seed set to 62
-2026-11-06 21:09:41,479 | INFO | Seed set to 62
-  --> [2026-11-06 21:09:41] Training Fold 21/25...
+2026-11-21 08:48:18,724 | INFO | Seed set to 62
+  --> [2026-11-21 08:48:18] Training Fold 21/25...
 INFO: GPU available: False, used: False
-2026-11-06 21:09:42,053 | INFO | GPU available: False, used: False
+2026-11-21 08:48:19,237 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 21:09:42,053 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:48:19,237 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 21:09:42,056 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:48:19,240 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 21:12:53,952 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 21:12:54] Fold 21/25 OK | R2=0.6176 | MAE=0.6381 | 192.8s
+2026-11-21 08:51:16,145 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:51:16] Fold 21/25 OK | R2=0.6421 | MAE=0.6099 | 177.7s
 INFO: Seed set to 63
-2026-11-06 21:12:54,312 | INFO | Seed set to 63
-  --> [2026-11-06 21:12:54] Training Fold 22/25...
+2026-11-21 08:51:16,464 | INFO | Seed set to 63
+  --> [2026-11-21 08:51:16] Training Fold 22/25...
 INFO: GPU available: False, used: False
-2026-11-06 21:12:54,876 | INFO | GPU available: False, used: False
+2026-11-21 08:51:16,977 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 21:12:54,876 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:51:16,977 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 21:12:54,880 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:51:16,980 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 21:16:08,129 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 21:16:08] Fold 22/25 OK | R2=0.6156 | MAE=0.5702 | 194.2s
+2026-11-21 08:54:14,135 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:54:14] Fold 22/25 OK | R2=0.5937 | MAE=0.7314 | 178.0s
 INFO: Seed set to 64
-2026-11-06 21:16:08,476 | INFO | Seed set to 64
-  --> [2026-11-06 21:16:08] Training Fold 23/25...
+2026-11-21 08:54:14,458 | INFO | Seed set to 64
+  --> [2026-11-21 08:54:14] Training Fold 23/25...
 INFO: GPU available: False, used: False
-2026-11-06 21:16:09,051 | INFO | GPU available: False, used: False
+2026-11-21 08:54:14,969 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 21:16:09,051 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:54:14,970 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 21:16:09,054 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:54:14,973 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 21:19:20,690 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 21:19:21] Fold 23/25 OK | R2=0.3974 | MAE=0.7414 | 192.6s
+2026-11-21 08:57:11,841 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 08:57:12] Fold 23/25 OK | R2=0.4394 | MAE=0.6450 | 177.8s
 INFO: Seed set to 65
-2026-11-06 21:19:21,030 | INFO | Seed set to 65
-  --> [2026-11-06 21:19:21] Training Fold 24/25...
+2026-11-21 08:57:12,212 | INFO | Seed set to 65
+  --> [2026-11-21 08:57:12] Training Fold 24/25...
 INFO: GPU available: False, used: False
-2026-11-06 21:19:21,596 | INFO | GPU available: False, used: False
+2026-11-21 08:57:12,734 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 21:19:21,596 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 08:57:12,734 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 21:19:21,600 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 08:57:12,738 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 21:22:32,982 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 21:22:33] Fold 24/25 OK | R2=0.5131 | MAE=0.6354 | 192.3s
+2026-11-21 09:00:09,543 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 09:00:09] Fold 24/25 OK | R2=0.5307 | MAE=0.6176 | 177.7s
 INFO: Seed set to 66
-2026-11-06 21:22:33,340 | INFO | Seed set to 66
-  --> [2026-11-06 21:22:33] Training Fold 25/25...
+2026-11-21 09:00:09,904 | INFO | Seed set to 66
+  --> [2026-11-21 09:00:09] Training Fold 25/25...
 INFO: GPU available: False, used: False
-2026-11-06 21:22:33,894 | INFO | GPU available: False, used: False
+2026-11-21 09:00:10,418 | INFO | GPU available: False, used: False
 INFO: TPU available: False, using: 0 TPU cores
-2026-11-06 21:22:33,895 | INFO | TPU available: False, using: 0 TPU cores
+2026-11-21 09:00:10,419 | INFO | TPU available: False, using: 0 TPU cores
 INFO: Loading `train_dataloader` to estimate number of stepping batches.
-2026-11-06 21:22:33,898 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
+2026-11-21 09:00:10,422 | INFO | Loading `train_dataloader` to estimate number of stepping batches.
 INFO: `Trainer.fit` stopped: `max_epochs=100` reached.
-2026-11-06 21:25:36,960 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
-  --> [2026-11-06 21:25:37] Fold 25/25 OK | R2=0.4065 | MAE=0.7083 | 184.0s
+2026-11-21 09:03:10,398 | INFO | `Trainer.fit` stopped: `max_epochs=100` reached.
+  --> [2026-11-21 09:03:10] Fold 25/25 OK | R2=0.4895 | MAE=0.6210 | 180.8s
 
   [ChemProp] 5x5 CV Completed.
-  [ChemProp Result] R2=0.5210 ± 0.1266 | MAE=0.6470 | 95% CI [0.3803, 0.6617]
+  [ChemProp Result] R2=0.5009 ± 0.1089 | MAE=0.6629 | 95% CI [0.3799, 0.6219]
 
 =========================================================================================================
 GNN BENCHMARK SUMMARY
 =========================================================================================================
-ChemProp (D-MPNN Fold)              | R2: 0.5210 | MAE: 0.6470 | 95% CI: [0.3803, 0.6617]
+ChemProp (D-MPNN Fold)              | R2: 0.5009 | MAE: 0.6629 | 95% CI: [0.3799, 0.6219]
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 [EXPLAIN] Reading the benchmark
@@ -351,11 +351,12 @@ ChemProp (D-MPNN Fold)              | R2: 0.5210 | MAE: 0.6470 | 95% CI: [0.3803
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 [3] Exporting artifacts...
-[EXPORT] LaTeX variables saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/scaffold/latex/gnn_variables.tex
-[EXPORT] Timing variables saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/scaffold/latex/timing_variables.tex
-[EXPORT] Summary CSV saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/scaffold/results/09_gnn_results.csv
-[EXPORT] Out-of-fold predictions (ChemProp (D-MPNN Fold)) saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/scaffold/results/09_gnn_oof_predictions.csv
-[TIME] Total execution: 83m 37s
+[EXPORT] LaTeX variables saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/scaffold/latex/gnn_variables.tex
+[EXPORT] Execution recorded in /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/scaffold/results/09_gnn_reproducibility.csv
+[EXPORT] Timing variables saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/scaffold/latex/timing_variables.tex
+[EXPORT] Summary CSV saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/scaffold/results/09_gnn_results.csv
+[EXPORT] Out-of-fold predictions (ChemProp (D-MPNN Fold)) saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/scaffold/results/09_gnn_oof_predictions.csv
+[TIME] Total execution: 70m 59s
 [DONE] 09_gnn_baseline.py complete.
 
 === END LOG: 09_gnn_baseline.py [EXIT CODE: 0] ===
