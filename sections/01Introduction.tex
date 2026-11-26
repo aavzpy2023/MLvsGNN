@@ -81,24 +81,37 @@ predictive reliability, once every model is scored on identical, leakage-free ou
 Data leakage, the entry of test-set information into the training process, inflates performance estimates without
 producing an error or a warning \citep{brva2026, gerz2026}. That it is widespread is established: a survey across
 seventeen disciplines found it in at least 294 papers, and in the case study that accompanies it, complex models
-stopped outperforming a decades-old baseline once the leaks were repaired \citep{kapoor2023}. Molecular machine
-learning is no exception, and the evidence there has so far come from the data rather than from the procedures: an
-audit of more than fifty configurations of widely used biomolecular benchmarks reports cross-split contamination,
-structural redundancy and inconsistent labels in a majority of them \citep{schuh2026}, while controlled comparisons
-on small molecular benchmarks find that the choice of representation accounts for more of the apparent difference
-between methods than the choice of model does \citep{talkhan2026}.
+stopped outperforming a decades-old baseline once the leaks were repaired \citep{kapoor2023}. Where a single field has
+since been audited at the level of its released code, most of the implementations inspected were found to leak
+\citep{asiaee2026}, and where its evaluation protocol has been rebuilt, deep architectures no longer outperformed
+tuned baselines \citep{bernett2026}. Molecular machine learning is no exception, and the evidence there has so far
+come from the data rather than from the procedures: an audit of more than fifty configurations of widely used
+biomolecular benchmarks reports cross-split contamination, structural redundancy and inconsistent labels in a majority
+of them \citep{schuh2026}, while controlled comparisons on small molecular benchmarks find that the choice of
+representation accounts for more of the apparent difference between methods than the choice of model does
+\citep{talkhan2026}.
 
-What is not established is how much of a particular reported result each leak accounts for. Surveys correct a
-pipeline as a whole and report one difference per paper; benchmark audits characterize the data a method was trained
-on, not the procedure the method applies to it. Neither answers the question an author or a reviewer faces about a
-specific published number, which is whether it measures the intervention it credits or the protocol that produced it.
-Answering that requires closing one path at a time, on fixed test molecules, and reading the share of the reported
-score that each closure removes. That is the measurement this study performs, and the mechanisms differ in where
-independence is lost, so we separate four of them: transformation leakage, selection leakage, partition contamination
-and structural overlap. Three correspond to named categories of the established taxonomy, preprocessing fitted on the
-complete data set, feature selection on the complete data set, and duplicate records \citep{kapoor2023}; the fourth,
-a stopping rule read from the partition the model is then scored on, is covered by that taxonomy's general statement
-but has no category of its own, although it accounts for a measurable share of the reported score here.
+What is not established is how much of a particular reported result each leak accounts for. Field-wide audits
+establish prevalence and correct a pipeline as a whole, reporting one difference per paper \citep{kapoor2023,
+asiaee2026}; benchmark audits characterize the data a method was trained on, not the procedure the method applies to
+it \citep{schuh2026}. The closest existing decomposition comes from the validation study of a leakage-auditing
+package, which splits a performance gap into the contributions of feature selection, split design and leakage
+features \citep{korkmaz2026}. It establishes that such an attribution can be made, but not for a published result:
+the leaks it separates were introduced on purpose, the arms it compares differ in their own split design and so share
+no evaluation samples, and the shares it reports carry no interval. None of this answers the question an author or a
+reviewer faces about a specific published number, which is whether it measures the intervention it credits or the
+protocol that produced it. Answering that requires closing one path at a time, on fixed test molecules, and reading
+the share of the reported score that each closure removes together with its uncertainty.
+
+That attribution is the measurement this study performs, and the mechanisms differ in where independence is lost, so
+we separate four of them: transformation leakage, selection leakage, partition contamination and structural overlap.
+Three
+correspond to named categories of the established taxonomy of leakage in machine-learning-based science:
+preprocessing fitted on the complete data set, feature selection on the complete data set, and duplicate records
+\citep{kapoor2023}. The fourth, a stopping rule read from the partition the model is then scored on, falls only under
+that taxonomy's general statement; a concurrent code-level audit in another domain lists it among its five recurring
+modes and documents it in released implementations \citep{asiaee2026}, and here it accounts for a measurable share of
+the reported score.
 
 Transformation leakage occurs in preprocessing: when scaling, imputation or variance-based filtering is fitted on the
 complete data set, the model is given information about the distribution of the test compounds, the independence of the
@@ -137,8 +150,11 @@ contribute:
 	stopping on the test set, feature importance computed in sample, and duplicate structures---are removed one at a
 	time from a published pipeline, each closure scored on the test molecules common to all of them, so that the
 	contribution of each to the reported $R^2$ is measured with its own confidence interval rather than asserted. Where
-	prior work corrects a pipeline as a whole \citep{kapoor2023} or characterizes the data a method was trained on
-	\citep{schuh2026}, this attributes a share of one published number to each mechanism separately.
+	field-wide audits correct a pipeline as a whole \citep{kapoor2023, asiaee2026}, benchmark audits
+	characterize the data a method was trained on \citep{schuh2026}, and the one published decomposition of a
+	performance gap separates leaks that were introduced deliberately \citep{korkmaz2026}, this attributes a share of
+	one published number to each mechanism found in it, scored on molecules common to every rung and with an interval
+	for each closure.
 
 	\item \textbf{The reported gain, reproduced as an artifact on a second model family.} The feature selection and
 	Gaussian-noise augmentation that took the original $R^2$ from \PaperBaselineRTwo{} to \PaperFinalRTwo{} do not

@@ -110,6 +110,14 @@ Each rung alters only the mechanism it names. What follows from that alteration-
 and which molecules remain evaluable once duplicate structures are removed---is a consequence of it and is reported as
 such, not a further change to the protocol.
 
+One property of a cumulative ladder has to be stated with the shares it produces. Because the rungs are closed in
+sequence, what each one is credited with depends on that order: a mechanism closed late receives only what the earlier
+closures have left it. Their sum does not depend on the order, and it is the difference between R0 and R4. The
+sequence used here closes the re-partitioning first, because the published protocol builds its own evaluation
+partition and no later rung shares test molecules with it, and then moves from what the partition contains to what is
+fitted on it. A different order would redistribute the shares between the four mechanisms without changing what they
+account for together.
+
 The ladder therefore yields two quantities that are not of the same kind, and they are reported differently. The
 differences between rungs R1 to R4 are paired: those rungs share the \KarLadderNCommonTest\ molecules common to all of
 them, so each difference estimates the effect of closing one path on one fixed set of test molecules, and a percentile
