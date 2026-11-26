@@ -29,6 +29,7 @@ ALLOWED = {
     "2000": "bootstrap resamples of the hold-out ablation",
     # Criteria and hyperparameters inherited from a source rather than measured here
     "1.5": "log units of disagreement above which the original study discarded an assay",
+    "294": "papers found to be affected by leakage in the survey of Kapoor and Narayanan, cited in the introduction",
     "5": "repeats of the permutation importance, and the k of the k-nearest-neighbours regressor",
     "10": "the C of the support vector regressor",
     "8": "an illustrative potency in prose ('a compound predicted at 8'), not a measured value",
