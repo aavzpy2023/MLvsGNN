@@ -198,7 +198,36 @@ descriptors alone. What that supports is that the graph representation trained t
 is inferior in principle.
 
 \label{sec:cost_results}
-Computational cost does not favor the classical approach in this protocol, but the comparison needs care (Table~\ref{tab:cost}). One default D-MPNN training took about \GnnFoldSecMean\ s on the workstation CPU (about \GnnTotalMin\ minutes for the \TotalOuterFolds\ folds), whereas a classical outer fold with its complete inner search took between \ClassicalFoldSecMin\ and \ClassicalFoldSecMax\ s depending on the representation (\ClassicalMorganFoldSec\ s, about \ClassicalMorganTotalHours\ h in total, for Morgan). The default network received no model selection. When it did, in the tuned variant, one outer fold took \GnnTunedFoldSecMean\ s, about \GnnTunedTotalHours\ h of worker time for the whole benchmark. That is more than the \ClassicalMorganTotalHours\ h of the Morgan protocol, although not more than the most expensive classical representation (\ClassicalFoldSecMax\ s per fold), and the network's search was the smaller of the two. The case for the classical ensembles therefore rests on accuracy that is not lower, on simpler inputs and models that run on a CPU, and on a deployed model that uses only a subset of the fingerprint bits, and not on a shorter benchmark. For the study as a whole, a complete execution from scratch takes on the order of eight days on this workstation, dominated by the three nested cross-validation runs (main, sensitivity and scaffold-grouped, between 46 and 57 hours each) and the y-randomization test (about 19 hours); the repository documents the measured cost of every step.
+Computational cost separates two questions that are easy to conflate, and the two have different answers
+(Table~\ref{tab:cost}). The first is what it costs to \emph{evaluate} a family under this protocol. There the
+classical side is not the cheaper one. A complete classical outer fold, inner architecture search included, took
+between \ClassicalFoldSecMin\ and \ClassicalFoldSecMax\ s depending on the representation (\ClassicalMorganFoldSec\ s
+for Morgan, \ClassicalMorganTotalHours\ h over the \TotalOuterFolds\ folds), against \GnnTunedFoldSecMean\ s per fold
+for the network variant that also searches its hyperparameters, or \GnnTunedTotalHours\ h in total. The two protocols
+are the only pair whose folds contain the same kind of work, and the network's is the shorter of the two, even though
+its search is the smaller one. Models that perform no search at all are cheaper still in the same accounting: one
+default D-MPNN training took about \GnnFoldSecMean\ s (\GnnTotalMin\ minutes for the whole benchmark).
+
+The second question is what it costs to \emph{train and use} one model, which is what deployment, retraining and
+screening a library actually require. There the ordering reverses by orders of magnitude, because the classical fold
+spends its time on repetition rather than on any single fit: the \ClassicalMorganFoldSec\ s of a Morgan fold cover
+\InnerEvaluationsPerOuterFold\ internal evaluations, so one of them costs a few seconds. A single D-MPNN training
+costs about \GnnFoldSecMean\ s, and one CheMeleon fold \ChemeleonFoldMinutes\ minutes. Between a classical fit and a
+pretrained graph network there are therefore three to four orders of magnitude, and the deployed model of
+Section~\ref{sec:screening_results} inherits that difference every time it is refitted or applied to a new library.
+
+Three limits bound both accountings. The runs did not have equal resources: a classical fold spreads its inner search
+over all available threads while a network trains on four, so wall-clock time is waiting time on this workstation and
+not a measure of work. Multiplying each fold by the cores it used puts the pretrained network at
+\ChemeleonFoldCoreMinutes\ core-minutes against \ClassicalMorganFoldCoreMinutes\ for a classical fold, a factor of
+\ChemeleonCostFactorCores, and the seed ensemble at \DmpnnEnsFoldCoreMinutes; that accounting is conservative towards
+the networks, since a training does not use four threads with the efficiency that \NArchitectureCombos\ independent
+model fits use many. Finally, every model here ran on CPU. A graph-processing unit would shorten the neural times and
+would not shorten the classical ones, so the neural figures reported here are upper bounds, and the comparison of
+accuracy on which this study rests does not depend on any of them. For the study as a whole, a complete execution
+from scratch takes on the order of eight days on this workstation, dominated by the three nested cross-validation runs
+(main, sensitivity and scaffold-grouped, between 46 and 57 hours each) and the y-randomization test (about 19 hours);
+the repository documents the measured cost of every step.
 
 The gap to the fingerprint ensembles is a property of this training budget rather than of the graph architecture
 (Table~\ref{tab:strong}). Averaging five D-MPNN over their seeds recovers part of it, to $R^2 =

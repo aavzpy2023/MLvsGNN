@@ -120,7 +120,7 @@ The hold-out experiments that reproduce the interventions of the original study 
 | `\ExpBleakyvsBDeltaCIHigh` | +0.126 | 03Results.tex |  |
 | `\ExpBleakyvsBDeltaCILow` | +0.035 | 03Results.tex |  |
 | `\ExpBleakyvsBDeltaPBoot` | 0.0000 | — |  |
-| `\ExpBleakyvsBDeltaRTwo` | +0.079 | 03Results.tex |  |
+| `\ExpBleakyvsBDeltaRTwo` | +0.079 | 03Results.tex, 04Discussion.tex |  |
 | `\ExpBvsADeltaCIHigh` | +0.003 | 03Results.tex |  |
 | `\ExpBvsADeltaCILow` | -0.029 | 03Results.tex |  |
 | `\ExpBvsADeltaPBoot` | 0.1120 | — |  |
@@ -170,7 +170,7 @@ The hold-out experiments that reproduce the interventions of the original study 
 | `\ExpLeakyMaskJaccard` | 0.2419 | 03Results.tex |  |
 | `\ExpLeakyMaskJaccardPct` | 24.2 | 03Results.tex |  |
 | `\ExpNDev` | 699 | 02materials.tex, 03Results.tex |  |
-| `\ExpNTest` | 128 | 02materials.tex, 03Results.tex |  |
+| `\ExpNTest` | 128 | 02materials.tex, 03Results.tex, 04Discussion.tex |  |
 
 ## Settings this run used
 
@@ -192,7 +192,7 @@ Values the steps read rather than measure: the seed, the tree count, the schedul
 | `\GnnInnerTrainPct` | 80 | 02materials.tex |  |
 | `\GnnInnerValPct` | 20 | 02materials.tex |  |
 | `\HoldoutPct` | 15 | 02materials.tex, 03Results.tex |  |
-| `\InnerEvaluationsPerOuterFold` | 1025 | 02materials.tex |  |
+| `\InnerEvaluationsPerOuterFold` | 1025 | 02materials.tex, 03Results.tex |  |
 | `\IqrFactor` | 1.5 | 02materials.tex |  |
 | `\MorganRadius` | 2 | 01Introduction.tex, 02materials.tex |  |
 | `\NTrees` | 200 | 02materials.tex |  |
@@ -1184,7 +1184,7 @@ The main benchmark: accuracy of each representation over the outer folds, and ho
 | `\MorganRTwoMean` | 0.748 | 00abstract.tex, 03Results.tex, 05Conclusions.tex, pipeline_workflow.tex |  |
 | `\MorganRTwoStd` | 0.045 | 00abstract.tex, 03Results.tex, 05Conclusions.tex |  |
 | `\MorganStability` | 76.0 | 02materials.tex, 03Results.tex, 04Discussion.tex |  |
-| `\NArchitectureCombos` | 41 | 02materials.tex, 04Discussion.tex, nested_cv_figure.tex |  |
+| `\NArchitectureCombos` | 41 | 02materials.tex, 03Results.tex, 04Discussion.tex, nested_cv_figure.tex |  |
 | `\NClippedPredictions` | 0 | 02materials.tex |  |
 | `\NCompounds` | 827 | 00abstract.tex, 01Introduction.tex, 02materials.tex, 03Results.tex, 04Discussion.tex, 05Conclusions.tex, nested_cv_figure.tex, pipeline_workflow.tex |  |
 | `\NInnerFitsPerOuterFold` | 1025 | — |  |

@@ -12,7 +12,10 @@ multiple-comparison correction, and equivalence could not be established in eith
 trained is therefore behind the fingerprint ensembles rather than interchangeable with them. The gap is one of
 training budget and not of architecture: averaging five networks narrows it, and a D-MPNN initialized from a
 pretrained model reaches $\ChemeleonRTwoMean$ and is the only model equivalent to the Morgan ensemble in both metrics.
-Adding 3D descriptors to the fingerprint sets changed nothing detectable.
+Adding 3D descriptors to the fingerprint sets changed nothing detectable. Cost does not decide between the two
+families either, but it matters in only one of its two senses: evaluating the classical family under this protocol
+took longer than evaluating the networks, while training or applying one classical model costs three to four orders
+of magnitude less than one graph network, which is what a deployed model is refitted and used with.
 
 Second, the gain reported for the original pipeline is accounted for by information leaks rather than by its
 interventions. Feature selection and Gaussian-noise augmentation did not improve a classical learner under the same
