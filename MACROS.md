@@ -769,7 +769,7 @@ The graph network with Chemprop's default hyperparameters on the shared outer fo
 | `\ChemPropDMPNNFoldMae` | 0.494 | 03Results.tex |  |
 | `\ChemPropDMPNNFoldRTwoMean` | 0.703 | 00abstract.tex, 03Results.tex, 04Discussion.tex, 05Conclusions.tex, pipeline_workflow.tex |  |
 | `\ChemPropDMPNNFoldRTwoStd` | 0.049 | 03Results.tex, 05Conclusions.tex |  |
-| `\GnnVsMinPMae` | 0.040 | 03Results.tex |  |
+| `\GnnVsMinPMae` | 0.040 | 03Results.tex, 05Conclusions.tex |  |
 | `\GnnVsMinPRTwo` | 0.073 | 03Results.tex |  |
 | `\GnnVsMorganCIHighMae` | +0.057 | — |  |
 | `\GnnVsMorganCIHighRTwo` | -0.015 | — |  |

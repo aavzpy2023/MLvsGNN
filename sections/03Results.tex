@@ -193,7 +193,7 @@ Both graph-network variants and the classical ensembles fall in the range of the
 ($R^2 = \PaperBaselineRTwo$); its final augmented ensemble ($\PaperFinalRTwo$) lies above them, a value that
 Section~\ref{sec:res_classical} has already placed. At the data volume of this benchmark the graph architecture
 brought no gain over fixed fingerprints: it trailed the fingerprint-based ensembles by about
-\GnnTunedVsMorganDiffRTwo\ in $R^2$, by adjusted $p$ values that fall just below 0.05, and ended on a par with the 2D
+\GnnTunedVsMorganDiffRTwo\ in $R^2$, by margins that Holm adjustment does not resolve, and ended on a par with the 2D
 descriptors alone. What that supports is that the graph representation trained this way buys nothing here, not that it
 is inferior in principle.
 
@@ -231,7 +231,7 @@ the repository documents the measured cost of every step.
 
 The gap to the fingerprint ensembles is a property of this training budget rather than of the graph architecture
 (Table~\ref{tab:strong}). Averaging five D-MPNN over their seeds recovers part of it, to $R^2 =
-\DmpnnEnsRTwoMean \pm \DmpnnEnsRTwoStd$, and leaves a difference from the Morgan ensemble that no longer reaches
+\DmpnnEnsRTwoMean \pm \DmpnnEnsRTwoStd$, and leaves a difference from the Morgan ensemble that is further still from
 significance ($\Delta R^2 = \DmpnnEnsVsMorganDiffRTwo$, Holm-adjusted $p = \DmpnnEnsVsMorganPRTwo$) although
 equivalence is still not established in $R^2$ ($p = \DmpnnEnsVsMorganEquivPRTwo$). Initializing the same network from
 the CheMeleon pretrained model closes the gap altogether: $R^2 = \ChemeleonRTwoMean \pm \ChemeleonRTwoStd$ and MAE

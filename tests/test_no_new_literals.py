@@ -25,7 +25,6 @@ ALLOWED = {
     # Confidence and significance levels: conventions of the test, not measurements of this data set
     "90": "coverage of the confidence intervals of the paired comparisons",
     "95": "coverage of the bootstrap intervals of the ladder and the benchmark",
-    "0.05": "the significance level, which is not the equivalence margin (that one is a macro)",
     "2000": "bootstrap resamples of the hold-out ablation",
     # Criteria and hyperparameters inherited from a source rather than measured here
     "1.5": "log units of disagreement above which the original study discarded an assay",
