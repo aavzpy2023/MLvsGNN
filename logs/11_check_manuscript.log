@@ -1,3 +1,5 @@
+=== START LOG: 11_check_manuscript.py [2026-11-27 20:26:20] ===
+
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 [EXPLAIN] What this step does
@@ -41,3 +43,6 @@
 [OK] figure figures/S1_nested_cv_selection_full_heatmap.png
 [CHECK] 33 files followed, 5 figures, 1621 project variables used, 0 undefined
 [OK] Every figure, included file, and variable used by the 4 document(s) is produced by the pipeline.
+
+=== END LOG: 11_check_manuscript.py [EXIT CODE: 0] ===
+

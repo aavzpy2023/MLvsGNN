@@ -46,11 +46,10 @@ ALLOWED = {
     "24": "physical cores of the workstation",
     "48": "threads of the workstation",
     "247": "RAM of the workstation in GB",
-    # KNOWN GAP: measured durations still written by hand. They move to macros derived from the master logs when the
-    # generalization section is written, which is also when the total changes.
-    "19": "KNOWN GAP: measured hours of the y-randomization test",
-    "46": "KNOWN GAP: measured hours of the cheapest nested cross-validation run",
-    "57": "KNOWN GAP: measured hours of the dearest nested cross-validation run",
+    # KNOWN GAP: a measurement still written by hand. It moves to a macro derived from the hold-out bootstrap when
+    # that step exports the width. The three hand-written durations it used to sit beside are gone: the prose no
+    # longer prints hours, because the measured ones had drifted from the promoted run and the repository is the
+    # place that documents them.
     "0.2": "KNOWN GAP: approximate width of the hold-out intervals in R^2 units",
 }
 
@@ -97,7 +96,7 @@ def test_the_allowed_list_has_no_dead_entries():
 
 
 def test_every_known_gap_is_still_a_gap():
-    """The four measurements written by hand are tracked here, so closing one is noticed and the entry removed."""
+    """The measurements written by hand are tracked here, so closing one is noticed and the entry removed."""
     gaps = sorted(lit for lit, reason in ALLOWED.items() if reason.startswith("KNOWN GAP"))
-    assert gaps == ["0.2", "19", "46", "57"], \
+    assert gaps == ["0.2"], \
         f"the tracked gaps changed to {gaps}; update this test and the reason in ALLOWED"

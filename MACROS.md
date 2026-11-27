@@ -3,14 +3,14 @@
 
 # Macro catalogue
 
-1620 values exported by the pipeline, of which 393 are cited by the manuscript and 1227 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
+1620 values exported by the pipeline, of which 399 are cited by the manuscript and 1221 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
 
 Every number in the manuscript is one of these macros, never a literal, so re-running a step updates the text and rewording a sentence cannot change a value. To propose one for the text, add a row to `macro_notes.csv`; the note then appears in the Note column.
 
 | Family | Prefixes | Values | Cited | Step |
 | --- | --- | --- | --- | --- |
 | [ADMET profile of the candidates](#admet-profile-of-the-candidates) | Admet* | 25 | 0 | 08 |
-| [Augmentation and selection ablation](#augmentation-and-selection-ablation) | Exp* | 100 | 30 | 04 |
+| [Augmentation and selection ablation](#augmentation-and-selection-ablation) | Exp* | 100 | 31 | 04 |
 | [Settings this run used](#settings-this-run-used) | RandomSeed, NTrees, Iqr*, Noise*, Holdout*, Clip*, Morgan*, Gnn* | 19 | 19 | 00.1 |
 | [Curation of the benchmark data](#curation-of-the-benchmark-data) | Data* | 10 | 9 | 00 |
 | [Docking and the consensus](#docking-and-the-consensus) | Dock* | 37 | 0 | 07 |
@@ -19,12 +19,12 @@ Every number in the manuscript is one of these macros, never a literal, so re-ru
 | [Stronger neural baselines](#stronger-neural-baselines) | Chemeleon*, Dmpnn*, MlpEcfp*, ClassicalMorganFold* | 214 | 20 | 19 |
 | [Tuned D-MPNN](#tuned-d-mpnn) | GnnTuned* | 54 | 31 | 12 |
 | [Default D-MPNN benchmark](#default-d-mpnn-benchmark) | ChemProp*, GnnVs*, GnnSearch* | 47 | 12 | 09 |
-| [Audit of the original pipeline](#audit-of-the-original-pipeline) | Kar*, Ladder*, Dnn* | 215 | 44 | 18 |
+| [Audit of the original pipeline](#audit-of-the-original-pipeline) | Kar*, Ladder*, Dnn* | 215 | 48 | 18 |
 | [Paired comparisons between representations](#paired-comparisons-between-representations) | NB*, Equiv*, Corrected* | 76 | 13 | 02 |
 | [Outlier sensitivity](#outlier-sensitivity) | Outlier* | 25 | 20 | 10 |
 | [Nested cross-validation of the four representations](#nested-cross-validation-of-the-four-representations) | Morgan*, RdkitTwoD*, Sel*, N*, Outer*, Inner* | 188 | 46 | 01 |
 | [Re-docking validation](#re-docking-validation) | Redock* | 11 | 0 | 06 |
-| [Scaffold-grouped re-run](#scaffold-grouped-re-run) | Scaffold*, Random* | 306 | 37 | 13 |
+| [Scaffold-grouped re-run](#scaffold-grouped-re-run) | Scaffold*, Random* | 306 | 38 | 13 |
 | [Virtual screening and applicability domain](#virtual-screening-and-applicability-domain) | Screen*, Cand*, Control* | 66 | 31 | 05 |
 | [Measured cost per step](#measured-cost-per-step) | GnnFoldSec*, GnnTotal*, Classical*Fold*, GnnSearch* | 11 | 6 | 09 |
 | [y-randomization](#y-randomization) | YRandom* | 29 | 11 | 03 |
@@ -161,7 +161,7 @@ The hold-out experiments that reproduce the interventions of the original study 
 | `\ExpCleakyvsCDeltaRTwo` | +0.085 | 03Results.tex |  |
 | `\ExpCvsADeltaCIHigh` | -0.001 | 03Results.tex |  |
 | `\ExpCvsADeltaCILow` | -0.047 | 03Results.tex |  |
-| `\ExpCvsADeltaPBoot` | 0.0410 | — |  |
+| `\ExpCvsADeltaPBoot` | 0.0410 | 03Results.tex |  |
 | `\ExpCvsADeltaRTwo` | -0.024 | 03Results.tex, 04Discussion.tex |  |
 | `\ExpCvsBDeltaCIHigh` | +0.003 | — |  |
 | `\ExpCvsBDeltaCILow` | -0.026 | — |  |
@@ -769,7 +769,7 @@ The graph network with Chemprop's default hyperparameters on the shared outer fo
 | `\ChemPropDMPNNFoldMae` | 0.494 | 03Results.tex |  |
 | `\ChemPropDMPNNFoldRTwoMean` | 0.703 | 00abstract.tex, 03Results.tex, 04Discussion.tex, 05Conclusions.tex, pipeline_workflow.tex |  |
 | `\ChemPropDMPNNFoldRTwoStd` | 0.049 | 03Results.tex, 05Conclusions.tex |  |
-| `\GnnVsMinPMae` | 0.040 | 03Results.tex, 05Conclusions.tex |  |
+| `\GnnVsMinPMae` | 0.040 | 03Results.tex |  |
 | `\GnnVsMinPRTwo` | 0.073 | 03Results.tex |  |
 | `\GnnVsMorganCIHighMae` | +0.057 | — |  |
 | `\GnnVsMorganCIHighRTwo` | -0.015 | — |  |
@@ -968,12 +968,12 @@ The published pipeline reproduced and then repaired one leak at a time, with the
 | `\KarLadderCleanBaselineRTwoSd` | 0.011 | 03Results.tex |  |
 | `\KarLadderCleanSelAllMae` | 0.453 | — |  |
 | `\KarLadderCleanSelAllNFeatures` | 953 | — |  |
-| `\KarLadderCleanSelAllRTwoMean` | 0.748 | — |  |
-| `\KarLadderCleanSelAllRTwoSd` | 0.016 | — |  |
+| `\KarLadderCleanSelAllRTwoMean` | 0.748 | 03Results.tex |  |
+| `\KarLadderCleanSelAllRTwoSd` | 0.016 | 03Results.tex |  |
 | `\KarLadderCleanSelFinalMae` | 0.448 | — |  |
 | `\KarLadderCleanSelFinalNFeatures` | 942 | — |  |
-| `\KarLadderCleanSelFinalRTwoMean` | 0.756 | — |  |
-| `\KarLadderCleanSelFinalRTwoSd` | 0.012 | — |  |
+| `\KarLadderCleanSelFinalRTwoMean` | 0.756 | 03Results.tex |  |
+| `\KarLadderCleanSelFinalRTwoSd` | 0.012 | 03Results.tex |  |
 | `\KarLadderNCommonTest` | 125 | 02materials.tex, 03Results.tex, supplementary_ML_GNN.tex |  |
 | `\KarLadderRungFourMae` | 0.424 | — |  |
 | `\KarLadderRungFourNFeatures` | 942 | — |  |
@@ -1085,41 +1085,41 @@ Corrected paired t-tests between every pair of representations, their Holm adjus
 | `\NBdiffRTwoTwoDVsTwoDFp` | 0.040 | — |  |
 | `\NBdiffRTwoTwoDVsTwoDThreeDFp` | 0.041 | — |  |
 | `\NBequivPMAEMorganVsTwoD` | 0.1352 | — |  |
-| `\NBequivPMAEMorganVsTwoDFp` | 0.0001 | — |  |
-| `\NBequivPMAEMorganVsTwoDThreeDFp` | 0.0001 | — |  |
+| `\NBequivPMAEMorganVsTwoDFp` | 0.0001 | 03Results.tex |  |
+| `\NBequivPMAEMorganVsTwoDThreeDFp` | 0.0001 | 03Results.tex |  |
 | `\NBequivPMAETwoDFpVsTwoDThreeDFp` | 0.0000 | — |  |
 | `\NBequivPMAETwoDVsTwoDFp` | 0.0643 | — |  |
 | `\NBequivPMAETwoDVsTwoDThreeDFp` | 0.0765 | — |  |
-| `\NBequivPRTwoMorganVsTwoD` | 0.3091 | — |  |
+| `\NBequivPRTwoMorganVsTwoD` | 0.3091 | 03Results.tex |  |
 | `\NBequivPRTwoMorganVsTwoDFp` | 0.0001 | — |  |
 | `\NBequivPRTwoMorganVsTwoDThreeDFp` | 0.0000 | — |  |
 | `\NBequivPRTwoTwoDFpVsTwoDThreeDFp` | 0.0000 | — |  |
 | `\NBequivPRTwoTwoDVsTwoDFp` | 0.1922 | — |  |
 | `\NBequivPRTwoTwoDVsTwoDThreeDFp` | 0.2209 | — |  |
 | `\NBpHolmMAEMorganVsTwoD` | 0.1929 | — |  |
-| `\NBpHolmMAEMorganVsTwoDFp` | 1.0000 | 03Results.tex |  |
+| `\NBpHolmMAEMorganVsTwoDFp` | 1.0000 | — |  |
 | `\NBpHolmMAEMorganVsTwoDThreeDFp` | 1.0000 | — |  |
 | `\NBpHolmMAETwoDFpVsTwoDThreeDFp` | 1.0000 | — |  |
 | `\NBpHolmMAETwoDVsTwoDFp` | 0.0022 | — |  |
 | `\NBpHolmMAETwoDVsTwoDThreeDFp` | 0.0063 | — |  |
-| `\NBpHolmRTwoMorganVsTwoD` | 0.0733 | — |  |
+| `\NBpHolmRTwoMorganVsTwoD` | 0.0733 | 03Results.tex |  |
 | `\NBpHolmRTwoMorganVsTwoDFp` | 1.0000 | — |  |
 | `\NBpHolmRTwoMorganVsTwoDThreeDFp` | 1.0000 | — |  |
 | `\NBpHolmRTwoTwoDFpVsTwoDThreeDFp` | 1.0000 | — |  |
-| `\NBpHolmRTwoTwoDVsTwoDFp` | 0.0058 | — |  |
-| `\NBpHolmRTwoTwoDVsTwoDThreeDFp` | 0.0086 | — |  |
+| `\NBpHolmRTwoTwoDVsTwoDFp` | 0.0058 | 03Results.tex |  |
+| `\NBpHolmRTwoTwoDVsTwoDThreeDFp` | 0.0086 | 03Results.tex |  |
 | `\NBpMAEMorganVsTwoD` | 0.0482 | — |  |
-| `\NBpMAEMorganVsTwoDFp` | 0.7096 | 03Results.tex |  |
-| `\NBpMAEMorganVsTwoDThreeDFp` | 0.7565 | 03Results.tex |  |
+| `\NBpMAEMorganVsTwoDFp` | 0.7096 | — |  |
+| `\NBpMAEMorganVsTwoDThreeDFp` | 0.7565 | — |  |
 | `\NBpMAETwoDFpVsTwoDThreeDFp` | 0.8907 | — |  |
 | `\NBpMAETwoDVsTwoDFp` | 0.0004 | — |  |
 | `\NBpMAETwoDVsTwoDThreeDFp` | 0.0013 | — |  |
-| `\NBpRTwoMorganVsTwoD` | 0.0183 | 03Results.tex |  |
+| `\NBpRTwoMorganVsTwoD` | 0.0183 | — |  |
 | `\NBpRTwoMorganVsTwoDFp` | 0.9102 | 03Results.tex |  |
 | `\NBpRTwoMorganVsTwoDThreeDFp` | 0.9421 | 03Results.tex |  |
 | `\NBpRTwoTwoDFpVsTwoDThreeDFp` | 0.8955 | 03Results.tex |  |
-| `\NBpRTwoTwoDVsTwoDFp` | 0.0010 | 03Results.tex |  |
-| `\NBpRTwoTwoDVsTwoDThreeDFp` | 0.0017 | 03Results.tex |  |
+| `\NBpRTwoTwoDVsTwoDFp` | 0.0010 | — |  |
+| `\NBpRTwoTwoDVsTwoDThreeDFp` | 0.0017 | — |  |
 
 ## Outlier sensitivity
 
@@ -1545,7 +1545,7 @@ The whole benchmark repeated on scaffold-grouped outer folds, and the drop from 
 | `\ScaffoldDnnBaseVsRdkitTwoDThreeDFpEquivPRTwo` | 0.643 | — |  |
 | `\ScaffoldDnnBaseVsRdkitTwoDThreeDFpPMae` | 1.000 | — |  |
 | `\ScaffoldDnnBaseVsRdkitTwoDThreeDFpPRTwo` | 0.606 | — |  |
-| `\ScaffoldDnnFullDropRTwo` | 0.148 | — |  |
+| `\ScaffoldDnnFullDropRTwo` | 0.148 | 03Results.tex |  |
 | `\ScaffoldDnnFullMae` | 0.601 | — |  |
 | `\ScaffoldDnnFullRTwoMean` | 0.551 | — |  |
 | `\ScaffoldDnnFullRTwoStd` | 0.131 | — |  |
@@ -1597,7 +1597,7 @@ The whole benchmark repeated on scaffold-grouped outer folds, and the drop from 
 | `\ScaffoldFoldPICMeanMin` | 5.92 | 02materials.tex |  |
 | `\ScaffoldFoldSizeMax` | 183 | 02materials.tex |  |
 | `\ScaffoldFoldSizeMin` | 155 | 02materials.tex |  |
-| `\ScaffoldGnnDropRTwo` | 0.203 | 04Discussion.tex |  |
+| `\ScaffoldGnnDropRTwo` | 0.203 | 03Results.tex, 04Discussion.tex |  |
 | `\ScaffoldGnnMae` | 0.663 | 03Results.tex |  |
 | `\ScaffoldGnnRTwoMean` | 0.501 | 03Results.tex, 04Discussion.tex, 05Conclusions.tex |  |
 | `\ScaffoldGnnRTwoStd` | 0.109 | 03Results.tex |  |

@@ -8,11 +8,9 @@ First, a classical stacking ensemble on 2D Morgan fingerprints performed at leas
 here. It reached $R^2 = \MorganRTwoMean \pm \MorganRTwoStd$, against $\ChemPropDMPNNFoldRTwoMean \pm
 \ChemPropDMPNNFoldRTwoStd$ for a default D-MPNN and $\GnnTunedRTwoMean \pm \GnnTunedRTwoStd$ for one tuned in a nested
 search. The difference is small ($\Delta R^2 = \GnnTunedVsMorganDiffRTwo$ for the tuned network) and multiple-comparison
-correction does not resolve it in $R^2$, while equivalence could not be established in either metric. In MAE the
-default network is behind the Morgan ensemble by an adjusted margin that does clear correction
-($p = \GnnVsMinPMae$). The direction is therefore consistent and the $R^2$ difference is not established on this
-sample, which leaves the network as usually trained neither interchangeable with the fingerprint ensembles nor shown
-to differ from them in $R^2$. The gap is one of
+correction resolves it in neither metric, while equivalence could not be established in either. The direction is
+therefore consistent across the fingerprint-based ensembles, and on this sample the network as usually trained is
+neither interchangeable with them nor shown to differ from them. The gap is one of
 training budget and not of architecture: averaging five networks narrows it, and a D-MPNN initialized from a
 pretrained model reaches $\ChemeleonRTwoMean$ and is the only model equivalent to the Morgan ensemble in both metrics.
 Adding 3D descriptors to the fingerprint sets changed nothing detectable. Cost does not decide between the two
@@ -23,9 +21,9 @@ of magnitude less than one graph network, which is what a deployed model is refi
 Second, the gain reported for the original pipeline is accounted for by information leaks rather than by its
 interventions. Feature selection and Gaussian-noise augmentation did not improve a classical learner under the same
 hold-out protocol. Removing the leaks of the published code one at a time takes its $R^2$ from
-\KarLadderRungZeroRTwoMean\ to \KarLadderRungFourRTwoMean, the level of a model with no selection at all, and the same
-selection performed leakily on a classical learner reproduces the improvement (\ExpBleakyRTwoMean\ against
-\ExpBRTwoMean). The comparison between the two model families is not specific to this target: repeated on
+\KarLadderRungZeroRTwoMean\ to \KarLadderRungFourRTwoMean, and holding out the augmentation that the last rung
+restores leaves the selection worth little against a model with no selection at all; the same selection performed
+leakily on a classical learner reproduces the improvement (\ExpBleakyRTwoMean\ against \ExpBRTwoMean). The comparison between the two model families is not specific to this target: repeated on
 \GenNTargets\ external bioactivity sets of \GenNMin\ to \GenNMax\ compounds, the classical ensemble was ahead of the
 default network on every one of them (mean advantage \GenCvAdvMean\ $R^2$, 95\,\% CI [\GenCvAdvCILow,
 \GenCvAdvCIHigh]) and on \GenHoldoutAdvNClassical\ of \GenNTargets\ on the partitions their authors published. That

@@ -108,7 +108,11 @@ Every rung was run over \KarReproNSeeds\ random seeds.
 
 Each rung alters only the mechanism it names. What follows from that alteration---how many bits the selection retains,
 and which molecules remain evaluable once duplicate structures are removed---is a consequence of it and is reported as
-such, not a further change to the protocol.
+such, not a further change to the protocol. The inherited selection rule is what makes the first of those consequences
+large: it keeps every descriptor whose permutation importance falls inside fixed absolute bands rather than a fixed
+number of them, so a change in the importance values moves the count retained with no change to the rule. That is why
+the count differs between the rung that computes the importance out of fold and the one that computes it after the
+duplicate structures are removed.
 
 One property of a cumulative ladder has to be stated with the shares it produces. Because the rungs are closed in
 sequence, what each one is credited with depends on that order: a mechanism closed late receives only what the earlier
@@ -126,6 +130,10 @@ published protocol builds its own evaluation partition by re-splitting the augme
 molecule with the rungs below it, and that difference is summarized over seeds rather than over molecules. What it
 estimates is the gap between the performance the published protocol reports and the performance of the same pipeline
 without the re-split. A reference model with no feature selection of any kind was fitted on the same clean split.
+The last rung also carries the Gaussian augmentation of the published protocol and the network settings that accompany it, which the
+reference does not, so the difference between the two mixes more than one change. Two further models were therefore
+fitted on that split with the out-of-fold importance and without the augmentation, one keeping the bands that the
+original rule keeps and the other every band, and it is those two that isolate what the selection contributes.
 
 % ==========================================
 % 2. SECTION 2.4
@@ -231,8 +239,13 @@ Repeated cross-validation violates the independence assumption of standard param
 overlap across iterations. Every comparison between models was therefore made on the shared outer folds with the
 Nadeau--Bengio corrected paired $t$-test \citep{nadeau2003}. The correction inflates the variance of the mean
 difference over the $J = \TotalOuterFolds$ outer folds from $\hat{\sigma}^2/J$ to $(1/J +
-n_{test}/n_{train})\,\hat{\sigma}^2$, which is $1/J + 1/4$ for the \OuterKFolds-fold outer loop. Within each family of
-comparisons, $p$ values were then adjusted by Holm's step-down procedure \citep{holm1979}. Because a non-significant difference is not evidence that two
+n_{test}/n_{train})\,\hat{\sigma}^2$, which is $1/J + 1/4$ for the \OuterKFolds-fold outer loop. The $p$ values
+were then adjusted by Holm's step-down procedure \citep{holm1979} within each family of comparisons, a family being
+the set that answers one question in one metric: the six pairwise comparisons among the four representations in
+Section~\ref{sec:res_classical}, and the four comparisons of one neural model against those representations in
+Section~\ref{sec:gnn_results}. That boundary was not fixed before the data were seen, and a wider family would make
+significance harder to declare, so the uncorrected $p$ value of every comparison is reported with it and the
+supplementary tables state what a wider family would give. Because a non-significant difference is not evidence that two
 models perform alike, each comparison was also submitted to two one-sided tests \citep{schuirmann1987} against an
 equivalence margin, equivalence being declared only when the 90\% confidence interval of the difference lies entirely
 inside it. The two margins coincide numerically at $\pm \EquivMarginRTwo$ but are not the same quantity. For $R^2$ it
@@ -243,7 +256,7 @@ Section~\ref{sec:materials_curation} tolerates, so a difference below it is smal
 being predicted. Neither margin comes from a standard, because the literature offers none, and neither was fixed
 before the data were seen: both were chosen while analyzing them, and a wider margin would make equivalence easier to
 declare. Every confidence interval needed to re-read these comparisons against a different margin is reported with
-them. Confidence intervals for the hold-out ablation of Section~\ref{sec:res_classical} come instead from 2000
+them, and the equivalence tests themselves carry no multiplicity adjustment. Confidence intervals for the hold-out ablation of Section~\ref{sec:res_classical} come instead from 2000
 percentile bootstrap resamples of the held-out molecules \citep{efron1993}; the resampled indices depend only on the
 seed, so the same molecules are drawn for every model and the differences are paired.
 

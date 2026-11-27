@@ -150,13 +150,14 @@ contribute:
 	\item \textbf{Per-mechanism attribution of a reported result.} Four ways in which information about the test
 	molecules reaches a model in low-data molecular machine learning---re-partitioning after augmentation, early
 	stopping on the test set, feature importance computed in sample, and duplicate structures---are removed one at a
-	time from a published pipeline, each closure scored on the test molecules common to all of them, so that the
-	contribution of each to the reported $R^2$ is measured with its own confidence interval rather than asserted. Where
+	time from a published pipeline, so that the contribution of each to the reported $R^2$ is measured rather than
+	asserted: three of the four closures are scored on the test molecules common to all of them and carry a bootstrap
+	interval, while the first changes the evaluation partition itself, shares no test molecule with the others, and is
+	reported over seeds instead. Where
 	field-wide audits correct a pipeline as a whole \citep{kapoor2023, asiaee2026}, benchmark audits
 	characterize the data a method was trained on \citep{schuh2026}, and the one published decomposition of a
 	performance gap separates leaks that were introduced deliberately \citep{korkmaz2026}, this attributes a share of
-	one published number to each mechanism found in it, scored on molecules common to every rung and with an interval
-	for each closure.
+	one published number to each mechanism found in it, paired on common molecules wherever the closure permits it.
 
 	\item \textbf{The reported gain, reproduced as an artifact on a second model family.} The feature selection and
 	Gaussian-noise augmentation that took the original $R^2$ from \PaperBaselineRTwo{} to \PaperFinalRTwo{} do not

@@ -115,9 +115,12 @@ manuscript.
 	\centering
 	\caption{The two D-MPNN variants of the main benchmark against each classical representation, on the
 		\TotalOuterFolds{} shared outer folds. Difference is the mean of the network minus the classical model over
-		the folds, with its Nadeau--Bengio corrected 90\% interval; $p_{\mathrm{Holm}}$ is adjusted within each metric
-		and $p_{\mathrm{equiv}}$ is the two one-sided test against the $\pm 0.05$ margin. The figures quoted in the
-		manuscript are rows of this table.}
+		the folds, with its Nadeau--Bengio corrected 90\% interval; $p_{\mathrm{Holm}}$ is adjusted within the four
+		representations of each model and metric, as in Table~\ref{tab:strong_pairwise}, and $p_{\mathrm{equiv}}$ is
+		the two one-sided test against the $\pm 0.05$ margin, which carries no multiplicity adjustment. The
+		uncorrected values are given in the $p$ column so that any other family can be reconstructed: over the eight
+		comparisons a metric holds here, no adjusted value falls below the conventional threshold. The figures quoted
+		in the manuscript are rows of this table.}
 	\label{tab:gnn_pairwise}
 	\input{latex/gnn_pairwise_table.tex}
 \end{table}

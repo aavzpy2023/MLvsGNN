@@ -23,23 +23,32 @@ $\KarDeltaRungOneVsRungZeroRTwo \pm \KarDeltaRungOneVsRungZeroRTwoSd$. This last
 published protocol scores itself on the partition its own re-splitting produces, so it shares no test molecules with
 the rungs below it and the difference cannot be paired; it is reported over seeds instead. Each of these three leaks
 lowers the score in every one of the \KarReproNSeeds\ seeds (Table~\ref{S-tab:ladder_seeds}). Removing
-duplicate structures from both sides of the split costs a further $\KarDeltaRungFourVsRungThreeRTwo$, the only step
-whose interval contains zero ([$\KarDeltaRungFourVsRungThreeCILow$, $\KarDeltaRungFourVsRungThreeCIHigh$]).
+duplicate structures from both sides of the split moves the score the other way, by
+$\KarDeltaRungFourVsRungThreeRTwo$, and is the only step whose interval contains zero
+([$\KarDeltaRungFourVsRungThreeCILow$, $\KarDeltaRungFourVsRungThreeCIHigh$]).
 
 \begin{table}[htbp]
 	\centering
-	\caption{Performance of the original pipeline as each information leak is removed, over \KarReproNSeeds\ seeds. $\Delta R^2$ is the change with respect to the rung above, with its 95\% bootstrap confidence interval over the \KarLadderNCommonTest\ molecules common to rungs R1--R4. R0 builds its own evaluation partition by re-splitting the augmented data, so it shares no test molecules with the rungs below and the difference of R1, which is measured against it, cannot be paired: \textsuperscript{a}~that one entry is given as the mean over seeds with its standard deviation instead of a bootstrap interval. The last row is a model with no feature selection, fitted on the same clean split; \textsuperscript{b}~its entry is the difference of R4 with respect to it, not a step of the ladder.}
+	\caption{Performance of the original pipeline as each information leak is removed, over \KarReproNSeeds\ seeds. $\Delta R^2$ is the change with respect to the rung above, with its 95\% bootstrap confidence interval over the \KarLadderNCommonTest\ molecules common to rungs R1--R4. R0 builds its own evaluation partition by re-splitting the augmented data, so it shares no test molecules with the rungs below and the difference of R1, which is measured against it, cannot be paired: \textsuperscript{a}~that one entry is given as the mean over seeds with its standard deviation instead of a bootstrap interval. The last row is a model with no feature selection, fitted on the same clean split and without the Gaussian augmentation that R4 keeps; \textsuperscript{b}~its entry is the difference of R4 with respect to it, not a step of the ladder, and because it spans both changes the text gives the two models that separate them.}
 	\label{tab:ladder}
 	\projtable{latex/leakage_ladder_table.tex}
 \end{table}
 
 Together the four corrections take the model from $R^2 = \KarLadderRungZeroRTwoMean$ to \KarLadderRungFourRTwoMean, a
-drop of $\KarDeltaRungFourVsRungZeroRTwo \pm \KarDeltaRungFourVsRungZeroRTwoSd$. The end point cannot be distinguished
-from a model with no feature selection at all ($\KarLadderCleanBaselineRTwoMean \pm \KarLadderCleanBaselineRTwoSd$;
-difference $\KarDeltaRungFourVsCleanBaselineRTwo$, 95\% CI [$\KarDeltaRungFourVsCleanBaselineCILow$,
-$\KarDeltaRungFourVsCleanBaselineCIHigh$]): once the importance is computed honestly, the selection buys nothing. That
-level is also the one reported by the original study for its own unselected baseline (\PaperBaselineRTwo) and the one
-the classical ensembles reach in Section~\ref{sec:res_classical}.
+drop of $\KarDeltaRungFourVsRungZeroRTwo \pm \KarDeltaRungFourVsRungZeroRTwoSd$. The end point remains above a model
+with no feature selection at all ($\KarLadderCleanBaselineRTwoMean \pm \KarLadderCleanBaselineRTwoSd$; difference
+$\KarDeltaRungFourVsCleanBaselineRTwo$, 95\% CI [$\KarDeltaRungFourVsCleanBaselineCILow$,
+$\KarDeltaRungFourVsCleanBaselineCIHigh$]), but that residue cannot be credited to the selection, because the last
+rung keeps the Gaussian augmentation of the published protocol and the network settings that go with it while the
+reference has neither. Holding the augmentation out separates the two, and that is the comparison the claim needs:
+with the honest importance the selected model reaches $\KarLadderCleanSelFinalRTwoMean \pm
+\KarLadderCleanSelFinalRTwoSd$, and widening the retained bands to every group gives $\KarLadderCleanSelAllRTwoMean
+\pm \KarLadderCleanSelAllRTwoSd$, against the $\KarLadderCleanBaselineRTwoMean$ of no selection at all. Computed out
+of fold, the selection is therefore worth little on its own, and most of what separates the last rung from the
+reference is the augmentation; these three figures are means over seeds, and no bootstrap interval was computed for
+the two models that hold the augmentation out.
+That level is also the one reported by the original study for its own unselected baseline (\PaperBaselineRTwo) and the
+one the classical ensembles reach in Section~\ref{sec:res_classical}.
 
 The evaluation partition itself shows the mechanism most directly. Because the published protocol augments the data and
 then splits it again, the partition it scores as a test set holds \KarRZeroNScored\ molecules, of which
@@ -77,7 +86,7 @@ with their confidence intervals). Morgan fingerprints on their own (ECFP4, \Morg
 \begin{figure}[htbp]
 	\centering
 	\includegraphics[width=0.8\textwidth]{figures/01_nested_cv_stability_boxplot.png}
-	\caption{Nested cross-validation $R^2$ across four molecular representations (each point is one of the 25 outer folds). Horizontal lines mark the three values reported in the original study \citep{karimova2025}; the dotted line and band show the mean $\pm$ SD of the D-MPNN benchmarked in Section~\ref{sec:gnn_results}. The three representations that contain fingerprints---Morgan, RDKit 2D+FP and RDKit 2D+3D+FP---are equivalent in $R^2$ within the $\pm\EquivMarginRTwo$ margin, while RDKit 2D descriptors alone are significantly worse.}
+	\caption{Nested cross-validation $R^2$ across four molecular representations (each point is one of the 25 outer folds). Horizontal lines mark the three values reported in the original study \citep{karimova2025}; the dotted line and band show the mean $\pm$ SD of the D-MPNN benchmarked in Section~\ref{sec:gnn_results}. The three representations that contain fingerprints---Morgan, RDKit 2D+FP and RDKit 2D+3D+FP---are equivalent in $R^2$ within the $\pm\EquivMarginRTwo$ margin, while RDKit 2D descriptors alone are worse than the two hybrid spaces once the comparisons are adjusted.}
 	\label{fig:nested_cv_boxplot}
 \end{figure}
 
@@ -86,12 +95,14 @@ folds (Table~\ref{S-tab:pairwise} gives the six comparisons in both metrics). Th
 could not be separated in $R^2$ (Morgan versus 2D+FP, $p = \NBpRTwoMorganVsTwoDFp$; Morgan versus 2D+3D+FP, $p =
 \NBpRTwoMorganVsTwoDThreeDFp$; 2D+FP versus 2D+3D+FP, $p = \NBpRTwoTwoDFpVsTwoDThreeDFp$), and all three pairs are
 equivalent within the $\pm\EquivMarginRTwo$ margin, so the absence of a difference here is a demonstrated equivalence
-and not an underpowered comparison. In MAE, Morgan trailed the two hybrids by \NBdiffMAEMorganVsTwoDFp\ and
-\NBdiffMAEMorganVsTwoDThreeDFp\ $pIC_{50}$ units ($p = \NBpMAEMorganVsTwoDFp$ and $p =
-\NBpMAEMorganVsTwoDThreeDFp$), a gap that does not survive Holm adjustment for the six comparisons
-($p_{\mathrm{Holm}} = \NBpHolmMAEMorganVsTwoDFp$ for both). The 2D descriptors alone, by contrast, were worse than
-every space that includes fingerprints (versus 2D+FP, $p = \NBpRTwoTwoDVsTwoDFp$; versus 2D+3D+FP, $p =
-\NBpRTwoTwoDVsTwoDThreeDFp$; versus Morgan, $p = \NBpRTwoMorganVsTwoD$). Topological fingerprints therefore carry the
+and not an underpowered comparison. In MAE the same three spaces are equivalent within the margin as well
+(Morgan versus 2D+FP, difference \NBdiffMAEMorganVsTwoDFp\ $pIC_{50}$ units, $p_{\mathrm{equiv}} =
+\NBequivPMAEMorganVsTwoDFp$; versus 2D+3D+FP, \NBdiffMAEMorganVsTwoDThreeDFp, $p_{\mathrm{equiv}} =
+\NBequivPMAEMorganVsTwoDThreeDFp$), so no ordering among them can be read from this metric either. The 2D descriptors alone, by contrast, were worse than
+the two hybrid spaces once the six comparisons are adjusted (versus 2D+FP, $p_{\mathrm{Holm}} =
+\NBpHolmRTwoTwoDVsTwoDFp$; versus 2D+3D+FP, $p_{\mathrm{Holm}} = \NBpHolmRTwoTwoDVsTwoDThreeDFp$), while against
+Morgan the adjusted comparison is unresolved and equivalence is not established either ($p_{\mathrm{Holm}} =
+\NBpHolmRTwoMorganVsTwoD$, $p_{\mathrm{equiv}} = \NBequivPRTwoMorganVsTwoD$). Topological fingerprints therefore carry the
 predictive signal, and the ten 3D shape descriptors added nothing measurable to it.
 
 That the three fingerprint spaces are equivalent, rather than merely indistinguishable, makes the choice among them
@@ -154,9 +165,10 @@ The same interventions were then applied to a classical learner under the origin
 \ExpNDev\ for development; Figure~\ref{fig:augmentation_ablation}). The unselected baseline reached $R^2 =
 \ExpARTwoMean$ (MAE = \ExpAMae), permutation-importance selection \ExpBRTwoMean\ (MAE = \ExpBMae) with
 \ExpBNFeaturesSelected\ of \ExpBNFeaturesTotal\ bits retained, and Gaussian-noise augmentation \ExpCRTwoMean\ (MAE =
-\ExpCMae). Neither intervention had a detectable effect: selection changed $R^2$ by $\ExpBvsADeltaRTwo$ (95\% CI
-$[\ExpBvsADeltaCILow, \ExpBvsADeltaCIHigh]$) and augmentation by $\ExpCvsADeltaRTwo$ ($[\ExpCvsADeltaCILow,
-\ExpCvsADeltaCIHigh]$), both intervals including zero. Those intervals span roughly 0.2 $R^2$ units and contain the
+\ExpCMae). Neither intervention improved the model: selection changed $R^2$ by $\ExpBvsADeltaRTwo$ (95\% CI
+$[\ExpBvsADeltaCILow, \ExpBvsADeltaCIHigh]$, which includes zero) and augmentation by $\ExpCvsADeltaRTwo$
+($[\ExpCvsADeltaCILow, \ExpCvsADeltaCIHigh]$, $p_{\mathrm{boot}} = \ExpCvsADeltaPBoot$), a loss whose interval only
+just excludes it. The hold-out intervals of the variants span roughly 0.2 $R^2$ units and contain the
 original baseline of \PaperBaselineRTwo, while the reported \PaperSelectedRTwo\ and \PaperFinalRTwo\ lie above their
 upper limits ($p_{\mathrm{boot}} = \ExpBVsPaperSelectedPBoot$ and $\ExpCVsPaperFinalPBoot$). The reported gains
 therefore do not reproduce on a classical learner, which leaves two possibilities open: that they depend on the neural
@@ -183,7 +195,7 @@ copies are almost identical to the originals.
 
 Graph neural networks learn molecular representations directly from the atom--bond graph, but their advantage is expected to shrink when labeled data are scarce. To test whether representation learning helps on the TgDHFR dataset (\NCompounds\ compounds), a Directed Message Passing Neural Network (D-MPNN, Chemprop) was evaluated on exactly the same \TotalOuterFolds\ outer folds as the classical ensembles, in two variants described in the Methods: default hyperparameters, and a hyperparameter search nested inside each outer fold.
 
-The default D-MPNN reached a mean fold $R^2$ of $\ChemPropDMPNNFoldRTwoMean \pm \ChemPropDMPNNFoldRTwoStd$ and a mean absolute error of \ChemPropDMPNNFoldMae, compared with $R^2 = \MorganRTwoMean \pm \MorganRTwoStd$ for the Morgan-fingerprint stacking ensemble (Figure~\ref{fig:gnn_comparison}). Because the folds are shared, the models can be compared with the same Nadeau--Bengio corrected paired $t$-test used for the classical representations. The network was numerically below the Morgan ensemble ($\Delta R^2 = \GnnVsMorganDiffRTwo$) and the fingerprint-based hybrid ensembles ($\Delta R^2 = \GnnVsRdkitTwoDFpDiffRTwo$ and $\GnnVsRdkitTwoDThreeDFpDiffRTwo$ against 2D+FP and 2D+3D+FP), and on par with the 2D descriptors alone ($\Delta R^2 = \GnnVsRdkitTwoDDiffRTwo$, Holm-adjusted $p = \GnnVsRdkitTwoDPRTwo$). Holm adjustment leaves those deficits unresolved in $R^2$: the smallest adjusted $p$ was \GnnVsMinPRTwo, above the conventional threshold. In MAE the smallest was \GnnVsMinPMae\ and does clear it. The shortfall is therefore consistent in direction across the fingerprint-based ensembles and in MAE it is significant, but in $R^2$ this protocol does not establish it as a difference.
+The default D-MPNN reached a mean fold $R^2$ of $\ChemPropDMPNNFoldRTwoMean \pm \ChemPropDMPNNFoldRTwoStd$ and a mean absolute error of \ChemPropDMPNNFoldMae, compared with $R^2 = \MorganRTwoMean \pm \MorganRTwoStd$ for the Morgan-fingerprint stacking ensemble (Figure~\ref{fig:gnn_comparison}). Because the folds are shared, the models can be compared with the same Nadeau--Bengio corrected paired $t$-test used for the classical representations. The network was numerically below the Morgan ensemble ($\Delta R^2 = \GnnVsMorganDiffRTwo$) and the fingerprint-based hybrid ensembles ($\Delta R^2 = \GnnVsRdkitTwoDFpDiffRTwo$ and $\GnnVsRdkitTwoDThreeDFpDiffRTwo$ against 2D+FP and 2D+3D+FP), and on par with the 2D descriptors alone ($\Delta R^2 = \GnnVsRdkitTwoDDiffRTwo$, Holm-adjusted $p = \GnnVsRdkitTwoDPRTwo$). Holm adjustment leaves those deficits unresolved in $R^2$: the smallest adjusted $p$ was \GnnVsMinPRTwo, above the conventional threshold. In MAE the smallest was \GnnVsMinPMae, which clears it, but only within the family inside which it is adjusted: these values are corrected within the four comparisons of each model against the classical representations, and over the eight comparisons that Table~\ref{S-tab:gnn_pairwise} holds for the metric none of them clears the threshold. The shortfall is therefore consistent in direction across the fingerprint-based ensembles, and this protocol does not establish it as a difference in either metric.
 
 Tuning did not change this picture. In the nested search, the selected configuration varied across folds (\GnnTunedNChosen\ of the \GnnTunedNConfigs\ configurations were chosen at least once, and the default one in only \GnnTunedDefaultChosenPct\% of the folds; Table~\ref{S-tab:gnn_tuned_config} gives the configuration selected in each fold with its inner error), but the tuned network reached $R^2 = \GnnTunedRTwoMean \pm \GnnTunedRTwoStd$ and MAE = \GnnTunedMae, indistinguishable from the default one ($\Delta R^2 = \GnnTunedVsUntunedDiffRTwo$, $p = \GnnTunedVsUntunedPRTwo$; $\Delta$MAE $= \GnnTunedVsUntunedDiffMae$, $p = \GnnTunedVsUntunedPMae$). Against the classical ensembles the tuned network was again numerically lower than Morgan ($\Delta R^2 = \GnnTunedVsMorganDiffRTwo$, Holm-adjusted $p = \GnnTunedVsMorganPRTwo$) and the two fingerprint-based hybrids ($\Delta R^2 = \GnnTunedVsRdkitTwoDFpDiffRTwo$ and $\GnnTunedVsRdkitTwoDThreeDFpDiffRTwo$), and on par with the 2D descriptors ($\Delta R^2 = \GnnTunedVsRdkitTwoDDiffRTwo$, $p = \GnnTunedVsRdkitTwoDPRTwo$). For the tuned network none of the deficits against the fingerprint-based ensembles reaches significance after adjustment (smallest adjusted $p$: \GnnTunedVsMinPRTwo\ for $R^2$ and \GnnTunedVsMinPMae\ for MAE), and neither does the comparison with the 2D descriptors alone.
 
@@ -226,8 +238,8 @@ model fits use many. Finally, every model here ran on CPU. A graph-processing un
 would not shorten the classical ones, so the neural figures reported here are upper bounds, and the comparison of
 accuracy on which this study rests does not depend on any of them. For the study as a whole, a complete execution
 from scratch takes on the order of eight days on this workstation, dominated by the three nested cross-validation runs
-(main, sensitivity and scaffold-grouped, between 46 and 57 hours each) and the y-randomization test (about 19 hours);
-the repository documents the measured cost of every step.
+(main, sensitivity and scaffold-grouped, each of more than two days) and the y-randomization test; the repository
+documents the measured cost of every step.
 
 The gap to the fingerprint ensembles is a property of this training budget rather than of the graph architecture
 (Table~\ref{tab:strong}). Averaging five D-MPNN over their seeds recovers part of it, to $R^2 =
@@ -309,14 +321,16 @@ $R^2$, with the Morgan ensemble falling from $\RandomMorganRTwoMean$ to $\Scaffo
 because the difficulty of a fold now depends on which scaffolds it contains. The random-split estimates of the main
 benchmark therefore overstate the performance expected on new chemotypes.
 
-The size of the drop is not random across models. The two representations that carry the least information beyond the
-training set lose the most (\ScaffoldRdkitTwoDDropRTwo\ for the 2D descriptors), and the two that carry the most lose
-the least: the Morgan ensemble (\ScaffoldMorganDropRTwo) and the pretrained network (\ScaffoldChemeleonDropRTwo). The
-pretrained network ends as the highest-scoring model of the scaffold protocol ($\ScaffoldChemeleonRTwoMean \pm
-\ScaffoldChemeleonRTwoStd$), though it cannot be separated from the Morgan ensemble there either ($\Delta R^2 =
-\ScaffoldChemeleonVsMorganDiffRTwo$, Holm-adjusted $p = \ScaffoldChemeleonVsMorganPRTwo$; equivalent in MAE, $p =
-\ScaffoldChemeleonVsMorganEquivPMae$). Pretraining on an external corpus thus buys resilience to a change of chemotype
-rather than accuracy within one, and that is the one advantage of representation learning this benchmark does show.
+The size of the drop is not random across models. The 2D descriptors and the default D-MPNN lose the most
+(\ScaffoldRdkitTwoDDropRTwo\ and \ScaffoldGnnDropRTwo), while the smallest drops are those of the pretrained network
+and of the original selected and augmented network (\ScaffoldChemeleonDropRTwo\ and \ScaffoldDnnFullDropRTwo), with
+the Morgan ensemble next (\ScaffoldMorganDropRTwo). The pretrained network ends level with the Morgan ensemble at the
+top of the scaffold protocol ($\ScaffoldChemeleonRTwoMean \pm \ScaffoldChemeleonRTwoStd$ against
+$\ScaffoldMorganRTwoMean \pm \ScaffoldMorganRTwoStd$; $\Delta R^2 = \ScaffoldChemeleonVsMorganDiffRTwo$,
+Holm-adjusted $p = \ScaffoldChemeleonVsMorganPRTwo$; equivalent in MAE, $p =
+\ScaffoldChemeleonVsMorganEquivPMae$). Measured against the same architecture without it, which loses
+\ScaffoldGnnDropRTwo, pretraining on an external corpus thus buys resilience to a change of chemotype rather than
+accuracy within one, and that is the one advantage of representation learning this benchmark does show.
 
 
 The comparison between families kept its direction but not its resolution. Under scaffold splits the D-MPNN was lower than the Morgan ensemble by $\Delta R^2 = \ScaffoldGnnVsMorganDiffRTwo$ (corrected $p = \ScaffoldGnnVsMorganPRTwo$, Holm-adjusted; $\Delta$MAE $= \ScaffoldGnnVsMorganDiffMae$, $p = \ScaffoldGnnVsMorganPMae$). The 90\% confidence interval of the $R^2$ difference, $[\ScaffoldGnnVsMorganCILowRTwo, \ScaffoldGnnVsMorganCIHighRTwo]$, excludes zero only barely, and its lower limit extends far beyond the $\pm\EquivMarginRTwo$ equivalence margin; the equivalence test was accordingly not significant ($p = \ScaffoldGnnVsMorganEquivPRTwo$). The interval carries no multiplicity adjustment while the $p$ values do, which is why the two do not point the same way; Table~\ref{S-tab:scaffold_pairwise} gives both the unadjusted and the adjusted values for every comparison under this protocol. With the present data we can thus neither claim a difference nor equivalence between the two families on new scaffolds; the sample (\NCompounds\ compounds) is too small to separate them given the larger variance of this protocol.
