@@ -7,9 +7,10 @@ external targets, and applied the best classical model to a library of approved 
 First, a classical stacking ensemble on 2D Morgan fingerprints performed at least as well as every alternative tested
 here. It reached $R^2 = \MorganRTwoMean \pm \MorganRTwoStd$, against $\ChemPropDMPNNFoldRTwoMean \pm
 \ChemPropDMPNNFoldRTwoStd$ for a default D-MPNN and $\GnnTunedRTwoMean \pm \GnnTunedRTwoStd$ for one tuned in a nested
-search. The difference is small ($\Delta R^2 = \GnnTunedVsMorganDiffRTwo$ for the tuned network) but it survived
-multiple-comparison correction, and equivalence could not be established in either metric. The network as usually
-trained is therefore behind the fingerprint ensembles rather than interchangeable with them. The gap is one of
+search. The difference is small ($\Delta R^2 = \GnnTunedVsMorganDiffRTwo$ for the tuned network), multiple-comparison
+correction does not resolve it, and equivalence could not be established in either metric either. On this data set
+the network as usually trained is therefore neither shown to match the fingerprint ensembles nor shown to fall behind
+them, and the sample is too small to separate the two. The gap is one of
 training budget and not of architecture: averaging five networks narrows it, and a D-MPNN initialized from a
 pretrained model reaches $\ChemeleonRTwoMean$ and is the only model equivalent to the Morgan ensemble in both metrics.
 Adding 3D descriptors to the fingerprint sets changed nothing detectable. Cost does not decide between the two

@@ -96,9 +96,11 @@ establish prevalence and correct a pipeline as a whole, reporting one difference
 asiaee2026}; benchmark audits characterize the data a method was trained on, not the procedure the method applies to
 it \citep{schuh2026}. The closest existing decomposition comes from the validation study of a leakage-auditing
 package, which splits a performance gap into the contributions of feature selection, split design and leakage
-features \citep{korkmaz2026}. It establishes that such an attribution can be made, but not for a published result:
-the leaks it separates were introduced on purpose, the arms it compares differ in their own split design and so share
-no evaluation samples, and the shares it reports carry no interval. None of this answers the question an author or a
+features \citep{korkmaz2026}. That package pairs a leaky pipeline against a guarded one on shared folds and
+brackets their total difference with a bootstrap interval, but its per-mechanism shares are not obtained that way:
+the arms that produce them differ in their own split design, so they share no evaluation samples, and each share is a
+point estimate. The leaks they separate were also introduced on purpose, which is what validating a tool requires and
+what an audit of a published result cannot do. None of this answers the question an author or a
 reviewer faces about a specific published number, which is whether it measures the intervention it credits or the
 protocol that produced it. Answering that requires closing one path at a time, on fixed test molecules, and reading
 the share of the reported score that each closure removes together with its uncertainty.
