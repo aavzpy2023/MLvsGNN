@@ -1,0 +1,141 @@
+=== START LOG: 05_virtual_screening.py [2026-11-15 05:47:45] ===
+
+====================================================================================================
+VIRTUAL SCREENING PIPELINE — TgDHFR Inhibitor Search
+Timestamp: 2026-11-15 05:47:46
+====================================================================================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Uses the trained model from step 04 to predict how strongly each FDA-approved drug would inhibit
+  the parasite enzyme         TgDHFR (Toxoplasma gondii dihydrofolate reductase), without doing
+  any lab work (virtual screening).
+  1) Load the model. 2) Measure how similar each drug is to the training molecules (Applicability
+  Domain: the model is         only trustworthy for molecules similar to those it was trained on);
+  drugs far from them are still scored, but flagged.         3) Drop drugs that are very large (MW
+  above the limit) or contain atoms outside the allowed set (H, C, N, O, F, P, S,         Cl, Br,
+  I). 4) Predict pIC50. 5) Report and export the ranking with each drug's similarity to the
+  training set.
+  pIC50 = -log10(IC50 in molar). Higher means more potent: 6 is IC50 = 1 uM, 7 is 100 nM, 8 is 10
+  nM.         Candidates are later confirmed by docking (step 07) and filtered for drug-
+  likeness/safety (step 08).
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[1/5] ML ARCHITECTURE LOADING
+  [-] Model path: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/04_best_model.joblib
+  [+] Ensembled model loaded successfully (0.12s)
+  [-] Mask path: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/04_selected_features_mask.npy
+  [+] Mask applied: 744 / 2048 features (36.33% retention)
+
+[2/5] APPLICABILITY DOMAIN CONFIGURATION (SIMILARITY TO THE TRAINING SET)
+  [-] Training source: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/data/V2-combined_bd_chmbl_unique_dedup.csv
+  [+] Training fingerprints generated: (827, 2048)
+  [+] Similarity domain fitted (k=5, z=0.5) in 0.87s: minimum mean similarity to the 5 nearest training molecules = 0.635 (training molecules, one against the others: median 0.692)
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] Applicability Domain
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Prediction error grows as a molecule becomes less similar to the training set (Sheridan et al.,
+  2004). Each FDA drug         is given its mean Tanimoto similarity to its 5 most similar
+  training molecules. A drug is flagged as inside the         domain when that value is at least
+  0.635, which is 1 - (mean + 0.5 standard deviations) of the         same distance measured for
+  the 827 training molecules against each other (Sahigara et al., 2012). The         multiplier is
+  arbitrary: the literature gives no rule for it. No drug is excluded on this flag; it is reported
+  with         every candidate, because predictions outside the domain are extrapolations.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[3/5] FDA LIBRARY PROCESSING
+  [-] Screening source: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/data/PubChem_FDA-approved_NoInorganics.csv
+  [+] Raw compounds imported: 3378
+  [+] Physical/Structural Filtering (MW < 1000.0, Allowed Atoms): 3056 candidates retained (90.5%)
+  [+] Similarity to the training set of the 3056 candidates: median 0.170 (5th-95th percentile 0.105-0.257)
+  [+] Inside the applicability domain: 14 compounds (0.5%); all are scored, none is excluded
+  [+] Total filtering time: 5.80s
+  [+] Threshold sensitivity (5 rules) saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/05_ad_sensitivity.csv:
+      mean               similarity >= 0.683 ->    13 compounds (0.4%)
+      mean + 0.5 SD      similarity >= 0.635 ->    14 compounds (0.5%)
+      mean + 1 SD        similarity >= 0.586 ->    18 compounds (0.6%)
+      95th percentile    similarity >= 0.505 ->    19 compounds (0.6%)
+      twice the mean     similarity >= 0.367 ->    31 compounds (1.0%)
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] Reading the filter counts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  3378 drugs in the library -> 3056 after size/atom filters, all scored -> 14         of them
+  inside the model's domain. Drugs lost at the first stage were never scored. A low share inside
+  the domain         means the FDA library is chemically far from the training set: the
+  predictions are then extrapolations and are         less reliable, however high they rank.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[4/5] ML INFERENCE - BIOACTIVITY PREDICTION (pIC50)
+  [+] Inferences completed in 0.994s
+  [-] Prediction Statistics -> Mean: 5.0204 | Max: 7.9606 | Min: 3.4654
+  [+] Conformal calibration on the 128-compound hold-out of step 04 in 0.68s: +/-1.10 log units at 90% coverage (mean absolute residual 0.48)
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] Reading the interval
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Every predicted potency is reported as pIC50 +/- 1.10. The interval comes from the absolute
+  errors this same model made on the 128 compounds held out in step 04, and covers the true value
+  of a new compound 90% of the time provided that compound resembles the held-out ones. For a drug
+  outside the applicability domain the coverage is not guaranteed, and the interval should be read
+  as a lower bound on the         uncertainty, not as its measure.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[5/5] PERFORMANCE REPORTS AND EXPORT
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] Report A: sanity check against known drugs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Pyrimethamine and trimethoprim are classic DHFR inhibitors with known experimental pIC50. If the
+  model predicts them         close to the lab value it is behaving sensibly. Status: absolute
+  error < 0.5 = EXCELLENT, < 1.0 = ACCEPTABLE, else ALERT.         Caution: if these drugs (or
+  close analogues) are in the training set, a good match is partly memorisation and not a
+  true test of generalisation.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+--------------------------------------------------------------------------------
+REPORT A: Internal Validation vs Known TgDHFR Controls
+--------------------------------------------------------------------------------
+Drug               |   pIC50 Exp. |  pIC50 Pred. |  Abs Error | Status
+--------------------------------------------------------------------------------
+Pyrimethamine      |         6.56 |       6.4938 |     0.0662 | EXCELLENT
+Trimethoprim       |         5.57 |       5.6766 |     0.1066 | EXCELLENT
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] Report B: ranking and efficiency metrics
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Besides predicted potency (pIC50), the table gives metrics that judge whether the potency is
+  'earned' efficiently:         LE (ligand efficiency) = potency per heavy atom, >= 0.3 is
+  generally considered good; BEI = potency per kDa of mass;         LLE = pIC50 minus logP, >= 5
+  suggests potency is not just coming from greasiness (lipophilicity); SEI = potency per
+  polar surface area. A high pIC50 with poor LE/LLE usually means a big or greasy molecule that is
+  a weaker lead.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+----------------------------------------------------------------------------------------------------
+REPORT B: Top 10 FDA Candidates (One Row per Ligand, Sorted by Predicted Affinity)
+----------------------------------------------------------------------------------------------------
+Rank  Compound Name                    pIC50     LE     BEI    LLE    SEI
+----------------------------------------------------------------------------------------------------
+1     Trimetrexate Glucuronate        7.9606   0.40   21.55   5.22   6.77
+2     Methotrexate                    7.4684   0.31   16.43   7.20   3.55
+3     Triamterene                     6.7680   0.49   26.72   5.93   5.22
+4     Pralatrexate                    6.5433   0.26   13.70   5.56   3.16
+5     Pyrimethamine                   6.4938   0.52   26.11   3.97   8.34
+6     Bendamustine Hydrochloride      6.4794   0.39   18.09   3.21  11.10
+7     Iloperidone                     6.4782   0.29   15.19   1.65  10.00
+8     Canditral                       6.3044   0.18    8.93   0.73   6.02
+9     Itraconazole                    6.3044   0.18    8.93   0.73   6.02
+10    Itraconazole, (R)-(+)-          6.3044   0.18    8.93   0.73   6.02
+
+====================================================================================================
+[SUCCESS] 17 candidates safely exported to:
+        -> /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/05_FDA_Candidates_For_Docking.csv
+        Logs saved in: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/logs/05_virtual_screening.log
+        Total execution time: 15.16s
+====================================================================================================
+
+=== END LOG: 05_virtual_screening.py [EXIT CODE: 0] ===
+

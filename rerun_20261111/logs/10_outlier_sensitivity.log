@@ -1,0 +1,29 @@
+=== START LOG: 10_outlier_sensitivity.py [2026-11-19 01:38:56] ===
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Two extreme potencies were removed from the main dataset (outside the Tukey fences of the pIC50
+  distribution). Here the         nested-CV benchmark run WITH them (sensitivity/) is compared
+  with the main run, representation by representation, and a         Morgan/Random Forest model
+  trained without them is asked to predict them. If the scores barely move and the model
+  predicts the extremes badly, they are unrepresentative of the series (outliers) but harmless to
+  the conclusions; if the         scores change materially, the exclusion is a modelling choice
+  that must be reported.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Mode  n_folds_main  n_folds_sens  R2_main  R2_main_sd  R2_sens  R2_sens_sd  R2_delta  R2_p_NB  MAE_main  MAE_main_sd  MAE_sens  MAE_sens_sd  MAE_delta  MAE_p_NB
+      morgan            25            25   0.7485      0.0453   0.7331      0.0460   -0.0154   0.6597    0.4589       0.0358    0.4660       0.0286     0.0071    0.7757
+     rdkit2d            25            25   0.7068      0.0525   0.6875      0.0538   -0.0193   0.6358    0.4914       0.0401    0.5018       0.0361     0.0104    0.7209
+  rdkit2d_fp            25            25   0.7473      0.0494   0.7297      0.0471   -0.0176   0.6348    0.4551       0.0361    0.4661       0.0319     0.0109    0.6750
+rdkit2d3d_fp            25            25   0.7477      0.0483   0.7301      0.0457   -0.0177   0.6242    0.4557       0.0339    0.4676       0.0310     0.0119    0.6343
+[RANK] by mean R2 without extremes: ['morgan', 'rdkit2d3d_fp', 'rdkit2d_fp', 'rdkit2d']
+[RANK] by mean R2 with extremes:    ['morgan', 'rdkit2d3d_fp', 'rdkit2d_fp', 'rdkit2d']
+[DIAG] Morgan+RF 5-fold OOF RMSE on the main set: 0.641 pIC50
+       cid  pIC50 Value fence_violated  predicted  abs_error  error_over_oof_rmse  error_percentile_in_main
+  269323.0       11.678           high      6.533      5.145                8.023                     100.0
+44424991.0        1.559            low      4.962      3.403                5.307                     100.0
+[LATEX] /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/outlier_variables.tex
+
+=== END LOG: 10_outlier_sensitivity.py [EXIT CODE: 0] ===
+

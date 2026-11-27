@@ -1,0 +1,300 @@
+=== START LOG: 07_molecular_docking.py [2026-11-15 05:48:09] ===
+
+==========================================================================================
+07_molecular_docking.py — Fully Agnostic Docking Pipeline
+Receptor: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/receptor/receptor.pdbqt
+Active site center: [3.689, 39.992, -62.818]
+Box: 20.0A | Exhaustiveness: 32
+Log file: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/logs/07_molecular_docking.log
+==========================================================================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Second, independent opinion on the drugs ranked by the machine-learning model. The top 15
+  candidates         from step 05, plus the reference/control drugs, are physically docked into
+  the TgDHFR active site with AutoDock Vina:         each molecule is converted to 3D, many
+  positions/orientations are tried inside the search box, and the best-scoring         poses are
+  kept (3 per drug). ML looks at chemical similarity to known inhibitors; docking looks at 3D
+  shape/chemical fit to the real protein pocket, so agreement between the two is stronger evidence
+  than either alone.
+  Docking score (kcal/mol): more negative = predicted tighter binding. Rule of thumb used here:
+  below -8.0         = binding confirmed. Scores are approximate (errors of 1-2 kcal/mol are
+  normal) and rank-ordering is more reliable         than absolute values. LE here is score per
+  heavy atom (more negative = more efficient binder).
+  'Agreement' column: VALIDATED (+) = ML says active (pIC50 > 6.5) AND docking confirms; VALIDATED
+  (-) =         both say inactive; ML FALSE POSITIVE = ML active but docking does not confirm; ML
+  FALSE NEGATIVE = the reverse;         Neutral = in between. Energy_Gap_P1_Pn is how much worse
+  the 3rd pose is than the 1st (small gap = several similar         alternative poses, i.e. a less
+  defined binding mode). Max_RMSD_UB is how different the extra poses are (Å).         Limitation:
+  the receptor is rigid and water/protonation states are not modelled.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[INFO] 17 candidates selected for docking
+Computing Vina grid ... done.
+
+Compound                  |     LE | Dock (kcal/mol) | Time (s)
+-----------------------------------------------------------------
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -8.763          0          0
+   2       -8.698     0.2496       2.48
+   3       -8.543      1.404      3.176
+Trimetrexate Glucuronate  | -0.325 |           -8.76 |    12.46s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -8.659          0          0
+   2       -8.595      4.051      7.984
+   3       -8.545      3.975      8.081
+Methotrexate              | -0.262 |           -8.66 |    32.75s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -8.075          0          0
+   2       -7.899      1.538      2.873
+   3       -7.785      2.192      3.325
+Triamterene               | -0.425 |           -8.07 |     4.57s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -8.678          0          0
+   2        -8.48      4.021      7.605
+   3       -8.384      1.503      2.288
+Pralatrexate              | -0.248 |           -8.68 |    40.69s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -7.619          0          0
+   2       -7.208      4.082      6.241
+   3       -7.098       2.51       3.78
+Pyrimethamine             | -0.448 |           -7.62 |     4.13s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1        -6.72          0          0
+   2       -6.697     0.5395      2.292
+   3       -6.535      2.453      3.859
+Bendamustine Hydrochlori  | -0.292 |           -6.72 |    11.70s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -8.582          0          0
+   2       -8.528      2.468      3.782
+   3        -8.49      2.477      4.083
+Iloperidone               | -0.277 |           -8.58 |    20.86s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -7.727          0          0
+   2       -7.356      1.696      2.315
+   3       -6.719       4.06      15.15
+Itraconazole, (R)-(+)-    | -0.158 |           -7.73 |   106.60s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -7.872          0          0
+   2       -5.833      4.305      13.64
+   3       -5.557      1.916      3.093
+Itraconazole              | -0.161 |           -7.87 |   110.28s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -7.486          0          0
+   2       -6.748      4.025      13.58
+   3       -5.389      2.733      4.079
+Canditral                 | -0.153 |           -7.49 |   106.81s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -7.559          0          0
+   2        -7.54     0.2917      2.784
+   3       -7.118      1.871      2.508
+Trimethoprim              | -0.360 |           -7.56 |     7.89s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -7.559          0          0
+   2        -7.54     0.2917      2.784
+   3       -7.118      1.871      2.508
+Trimethoprim sulfate      | -0.360 |           -7.56 |     7.92s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -7.559          0          0
+   2        -7.54     0.2917      2.784
+   3       -7.118      1.871      2.508
+Trimethoprim Hydrochlori  | -0.360 |           -7.56 |     7.73s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -7.559          0          0
+   2        -7.54     0.2917      2.784
+   3       -7.118      1.871      2.508
+Sulfamethoxazole; Trimet  | -0.360 |           -7.56 |     7.84s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -8.051          0          0
+   2        -7.71      2.665      6.462
+   3       -7.684      2.024      5.231
+Finerenone                | -0.288 |           -8.05 |    12.56s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1        -7.77          0          0
+   2       -7.613      2.844       5.01
+   3        -7.47       2.66      4.199
+Etodolac                  | -0.370 |           -7.77 |     5.64s
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -8.824          0          0
+   2        -8.33      1.039      7.034
+   3         -8.2      3.797      6.807
+Bisacodyl                 | -0.327 |           -8.82 |    12.08s
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] Reading the final table
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Sorted from best (most negative) docking score. Look for compounds that are strong in BOTH
+  columns (high ML pIC50         and very negative Vina score): those are the best candidates for
+  experimental testing. Reference drugs (e.g.         pyrimethamine, methotrexate) give the
+  benchmark: a new candidate scoring close to or better than them is interesting;         one far
+  worse is probably not worth pursuing even if the ML score is high.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+====================================================================================================
+FINAL RESULTS ENRICHED — ML Prediction vs. Physics (AutoDock Vina)
+====================================================================================================
+Compound                  |  ML pIC50 |     Vina |      LE | Agreement
+--------------------------------------------------------------------------------
+Bisacodyl                 |    4.8417 |    -8.82 |  -0.327 | ML FALSE NEGATIVE
+Trimetrexate Glucuronate  |    7.9606 |    -8.76 |  -0.325 | VALIDATED (+)
+Pralatrexate              |    6.5433 |    -8.68 |  -0.248 | VALIDATED (+)
+Methotrexate              |    7.4684 |    -8.66 |  -0.262 | VALIDATED (+)
+Iloperidone               |    6.4782 |    -8.58 |  -0.277 | Neutral
+Triamterene               |    6.7680 |    -8.07 |  -0.425 | VALIDATED (+)
+Finerenone                |    5.5545 |    -8.05 |  -0.287 | ML FALSE NEGATIVE
+Itraconazole              |    6.3044 |    -7.87 |  -0.161 | Neutral
+Etodolac                  |    5.2006 |    -7.77 |  -0.370 | Neutral
+Itraconazole, (R)-(+)-    |    6.3044 |    -7.73 |  -0.158 | Neutral
+Pyrimethamine             |    6.4938 |    -7.62 |  -0.448 | Neutral
+Trimethoprim              |    5.6766 |    -7.56 |  -0.360 | Neutral
+Trimethoprim sulfate      |    5.6766 |    -7.56 |  -0.360 | Neutral
+Trimethoprim Hydrochlori  |    5.6766 |    -7.56 |  -0.360 | Neutral
+Sulfamethoxazole; Trimet  |    5.6766 |    -7.56 |  -0.360 | Neutral
+Canditral                 |    6.3044 |    -7.49 |  -0.153 | Neutral
+Bendamustine Hydrochlori  |    6.4794 |    -6.72 |  -0.292 | Neutral
+
+[EXPORT] Enriched dataset saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/07_Final_Validation_Hybrid.csv
+
+[LATEX] Attempting to write file to: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/docking_variables.tex
+[LATEX] SUCCESS! Variables exported to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/docking_variables.tex
+[DONE] 07_molecular_docking.py complete.
+
+=== END LOG: 07_molecular_docking.py [EXIT CODE: 0] ===
+

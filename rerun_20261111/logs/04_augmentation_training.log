@@ -1,0 +1,120 @@
+=== START LOG: 04_augmentation_training.py [2026-11-15 04:41:58] ===
+
+2026-11-15 04:42:01,161 | INFO | ================================================================================
+2026-11-15 04:42:01,161 | INFO | 04_augmentation_training.py — Feature Selection & Gaussian Augmentation Benchmark
+2026-11-15 04:42:01,161 | INFO | Evaluates classical ML pipeline parity against reported DNN benchmarks
+2026-11-15 04:42:01,161 | INFO | ================================================================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Trains the final predictive model and tests variants on compounds the model never saw (15% of
+  the data is set         aside before anything else happens, so the test is honest):
+  Exp A - baseline: a stacking ensemble (several different algorithms whose predictions are
+  combined by a final model).         Exp B - A plus feature selection: keeps only the fingerprint
+  bits that actually help prediction (permutation         importance: a bit is useful if randomly
+  scrambling it makes predictions worse). The importance is computed out-of-fold         inside
+  the development set: each model is scored on molecules it was not fitted on, so a bit is kept
+  only if it helps         predict unseen molecules, not if the trees merely memorised it.
+  Exp C - B plus data augmentation: adds slightly noisy copies of the training molecules'
+  potencies (Gaussian noise) to         see whether this makes the model more robust.         Exp
+  Bleaky / Exp Cleaky - diagnostics only: the same as B and C, but the bits are selected by
+  permuting on the TEST         set, as the original study did. The test molecules then influence
+  the model, so these scores are optimistically         biased; comparing them with B and C
+  measures how much of a reported gain can come from that leak. They never feed         the saved
+  mask or models.
+  Metrics: R2 (1 = perfect, 0 = no better than predicting the mean potency) and MAE (average error
+  in pIC50 units;         0.5 means a typical error of ~3-fold in IC50). The 95% CI comes from
+  bootstrap resampling of the test set: it shows how         much the score would move if a
+  different sample of test molecules had been drawn. With so few test molecules the CI is
+  wide, so small R2 differences between experiments are often not meaningful.
+  Outputs used downstream: results/04_best_model.joblib (the un-augmented model used for the
+  virtual screening in step 05)         and results/04_selected_features_mask.npy (which
+  fingerprint bits are kept).
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-11-15 04:42:01,169 | INFO | Data Loaded: 827 compounds successfully loaded.
+2026-11-15 04:42:01,994 | INFO | Data Split: Dev=699 | Test held-out=128 (isolated from tuning/augmentation)
+2026-11-15 04:42:01,994 | INFO | --------------------------------------------------------------------------------
+2026-11-15 04:42:01,994 | INFO | EXPERIMENT A: ML Stacking Baseline (all fingerprint bits, original data only)
+2026-11-15 04:42:01,994 | INFO | --------------------------------------------------------------------------------
+2026-11-15 04:43:07,959 | INFO | Results Exp A -> R2=0.7035 | MAE=0.4660 | 95% CI [0.5835, 0.8051] | Time: 66.0s
+2026-11-15 04:43:07,959 | INFO | --------------------------------------------------------------------------------
+2026-11-15 04:43:07,959 | INFO | EXPERIMENT B: + Permutation Importance Feature Selection
+2026-11-15 04:43:07,959 | INFO | --------------------------------------------------------------------------------
+2026-11-15 04:43:07,961 | INFO | Computing out-of-fold Permutation Importance (folds=5, n_repeats=5, n_jobs=46)...
+2026-11-15 04:50:11,392 | INFO | [out-of-fold] Features selected (importance > 1e-09): 744/2048 (752 features have a numerically zero importance)
+2026-11-15 04:50:42,328 | INFO | Results Exp B -> R2=0.6901 | MAE=0.4759 | 95% CI [0.5657, 0.7936] | Time: 454.4s
+2026-11-15 04:50:42,329 | INFO | Feature mask saved to: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/04_selected_features_mask.npy
+2026-11-15 04:50:42,329 | INFO | --------------------------------------------------------------------------------
+2026-11-15 04:50:42,329 | INFO | EXPERIMENT C: + Gaussian Data Augmentation
+2026-11-15 04:50:42,329 | INFO | --------------------------------------------------------------------------------
+2026-11-15 04:50:42,396 | INFO | Dataset expansion: 699 -> 2097 (noise levels: [0.01, 0.001])
+2026-11-15 05:13:34,050 | INFO | Results Exp C -> R2=0.6794 | MAE=0.4927 | 95% CI [0.5529, 0.7843] | Time: 1371.7s
+2026-11-15 05:13:34,050 | INFO | --------------------------------------------------------------------------------
+2026-11-15 05:13:34,050 | INFO | DIAGNOSTIC EXPERIMENTS Bleaky / Cleaky: feature selection on the test set (LEAKY, not for use)
+2026-11-15 05:13:34,050 | INFO | --------------------------------------------------------------------------------
+2026-11-15 05:13:34,052 | INFO | Computing LEAKY Permutation Importance (fit on dev, permute on test) — diagnostic only...
+2026-11-15 05:15:06,873 | INFO | [leaky] Features selected (importance > 1e-09): 365/2048 (1326 features have a numerically zero importance)
+2026-11-15 05:15:06,873 | INFO | Jaccard index between leaky and out-of-fold masks: 0.2419
+2026-11-15 05:15:06,874 | INFO | The leaky mask is NOT saved to MASK_FILE and does NOT feed any persisted model: MASK_FILE, MODEL_FILE and the augmented model are built from the out-of-fold mask (Exp B).
+2026-11-15 05:15:24,129 | INFO | Results Exp Bleaky -> R2=0.7688 | MAE=0.4069 | 95% CI [0.6707, 0.8511] | Time: 110.1s
+2026-11-15 05:15:24,150 | INFO | Dataset expansion: 699 -> 2097 (noise levels: [0.01, 0.001])
+2026-11-15 05:26:20,792 | INFO | Results Exp Cleaky -> R2=0.7639 | MAE=0.4178 | 95% CI [0.6639, 0.8453] | Time: 656.7s
+2026-11-15 05:26:20,792 | INFO | ================================================================================
+2026-11-15 05:26:20,792 | INFO | EXECUTIVE SUMMARY — RIGOROUS STATISTICAL AUDIT
+2026-11-15 05:26:20,792 | INFO | ================================================================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] How to read the summary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Each experiment (including the leaky diagnostics Bleaky / Cleaky) is compared with R2 values
+  reported in the         original paper (PAPER_R2). 'NOT significantly different'         means
+  the published value lies inside our 95% CI, i.e. we reproduce it within sampling uncertainty.
+  p_boot is the         fraction of bootstrap resamples that fall on the other side of the
+  reference value (small = real difference).
+  The paired delta R2 lines then ask whether adding feature selection (B vs A) or augmentation (C
+  vs B / C vs A) truly         improved the model. If the CI of a delta includes 0, the
+  improvement cannot be distinguished from noise.         The leaky deltas (Bleaky vs A / B,
+  Cleaky vs C) show how much selecting bits on the test set inflates the score.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-11-15 05:26:20,792 | INFO | Exp A (baseline): R2=0.7035 | MAE=0.4660 | 95% CI [0.5835, 0.8051]
+2026-11-15 05:26:20,793 | INFO |   vs 2D/3D/FP, no feature selection (R2=0.75): below by 0.0465 | p_boot=0.4230 -> NOT significantly different (within 95% CI)
+2026-11-15 05:26:20,793 | INFO |   vs After Permutation Importance selection (R2=0.82): below by 0.1165 | p_boot=0.0200 -> SIGNIFICANTLY different
+2026-11-15 05:26:20,793 | INFO |   vs Data augmentation + DNN ensemble (R2=0.85): below by 0.1465 | p_boot=0.0010 -> SIGNIFICANTLY different
+2026-11-15 05:26:20,793 | INFO | Exp B (+feat.sel.): R2=0.6901 | MAE=0.4759 | 95% CI [0.5657, 0.7936]
+2026-11-15 05:26:20,793 | INFO |   vs 2D/3D/FP, no feature selection (R2=0.75): below by 0.0599 | p_boot=0.3120 -> NOT significantly different (within 95% CI)
+2026-11-15 05:26:20,794 | INFO |   vs After Permutation Importance selection (R2=0.82): below by 0.1299 | p_boot=0.0100 -> SIGNIFICANTLY different
+2026-11-15 05:26:20,794 | INFO |   vs Data augmentation + DNN ensemble (R2=0.85): below by 0.1599 | p_boot=0.0010 -> SIGNIFICANTLY different
+2026-11-15 05:26:20,794 | INFO | Exp C (+augment.): R2=0.6794 | MAE=0.4927 | 95% CI [0.5529, 0.7843]
+2026-11-15 05:26:20,794 | INFO |   vs 2D/3D/FP, no feature selection (R2=0.75): below by 0.0706 | p_boot=0.2270 -> NOT significantly different (within 95% CI)
+2026-11-15 05:26:20,794 | INFO |   vs After Permutation Importance selection (R2=0.82): below by 0.1406 | p_boot=0.0050 -> SIGNIFICANTLY different
+2026-11-15 05:26:20,794 | INFO |   vs Data augmentation + DNN ensemble (R2=0.85): below by 0.1706 | p_boot=0.0000 -> SIGNIFICANTLY different
+2026-11-15 05:26:20,794 | INFO | Exp Bleaky (leaky, diagnostic): R2=0.7688 | MAE=0.4069 | 95% CI [0.6707, 0.8511]
+2026-11-15 05:26:20,795 | INFO |   vs 2D/3D/FP, no feature selection (R2=0.75): above by 0.0188 | p_boot=0.6840 -> NOT significantly different (within 95% CI)
+2026-11-15 05:26:20,795 | INFO |   vs After Permutation Importance selection (R2=0.82): below by 0.0512 | p_boot=0.2600 -> NOT significantly different (within 95% CI)
+2026-11-15 05:26:20,795 | INFO |   vs Data augmentation + DNN ensemble (R2=0.85): below by 0.0812 | p_boot=0.0550 -> NOT significantly different (within 95% CI)
+2026-11-15 05:26:20,795 | INFO | Exp Cleaky (leaky, diagnostic): R2=0.7639 | MAE=0.4178 | 95% CI [0.6639, 0.8453]
+2026-11-15 05:26:20,795 | INFO |   vs 2D/3D/FP, no feature selection (R2=0.75): above by 0.0139 | p_boot=0.7650 -> NOT significantly different (within 95% CI)
+2026-11-15 05:26:20,795 | INFO |   vs After Permutation Importance selection (R2=0.82): below by 0.0561 | p_boot=0.2180 -> NOT significantly different (within 95% CI)
+2026-11-15 05:26:20,796 | INFO |   vs Data augmentation + DNN ensemble (R2=0.85): below by 0.0861 | p_boot=0.0400 -> SIGNIFICANTLY different
+2026-11-15 05:26:20,796 | INFO | --------------------------------------------------------------------------------
+2026-11-15 05:26:20,796 | INFO | PAIRED BOOTSTRAP DIFFERENCES (delta R2):
+2026-11-15 05:26:20,796 | INFO | Delta R2 (Exp C - Exp A): point=-0.0241 | boot mean=-0.0236 (95% CI [-0.0475, -0.0007], p_boot=0.0410)
+2026-11-15 05:26:20,797 | INFO | Delta R2 (Exp B - Exp A): point=-0.0134 | boot mean=-0.0129 (95% CI [-0.0293, +0.0033], p_boot=0.1120)
+2026-11-15 05:26:20,797 | INFO | Delta R2 (Exp C - Exp B): point=-0.0107 | boot mean=-0.0106 (95% CI [-0.0261, +0.0034], p_boot=0.1590)
+2026-11-15 05:26:20,798 | INFO | Delta R2 (Exp Bleaky - Exp A): point=+0.0652 | boot mean=+0.0654 (95% CI [+0.0279, +0.1088], p_boot=0.0000)
+2026-11-15 05:26:20,798 | INFO | Delta R2 (Exp Bleaky - Exp B): point=+0.0787 | boot mean=+0.0783 (95% CI [+0.0345, +0.1265], p_boot=0.0000)
+2026-11-15 05:26:20,799 | INFO | Delta R2 (Exp Cleaky - Exp C): point=+0.0845 | boot mean=+0.0839 (95% CI [+0.0342, +0.1434], p_boot=0.0000)
+2026-11-15 05:26:20,799 | INFO | --------------------------------------------------------------------------------
+2026-11-15 05:26:20,799 | INFO | PERSISTENCE AUDIT — Matching Section 2.5 Protocol
+2026-11-15 05:26:20,799 | INFO | --------------------------------------------------------------------------------
+2026-11-15 05:26:20,799 | INFO | Fitting clean baseline model (NO augmentation) on dev set for Virtual Screening...
+2026-11-15 05:26:46,409 | INFO | Saved unaugmented clean baseline model to: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/04_best_model.joblib
+2026-11-15 05:47:45,184 | INFO | Saved augmented model separately to: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/04_best_model_augmented.joblib
+2026-11-15 05:47:45,189 | INFO | Results summary saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/04_augmentation_summary.csv
+2026-11-15 05:47:45,209 | INFO | Delta R2, bootstrap distributions and test predictions saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results
+2026-11-15 05:47:45,211 | INFO | Variables successfully exported to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/augment_variables.tex
+2026-11-15 05:47:45,211 | INFO | 04_augmentation_training.py execution complete with Q1 statistical rigor.
+
+=== END LOG: 04_augmentation_training.py [EXIT CODE: 0] ===
+

@@ -1,0 +1,20 @@
+=== START LOG: 09.1_build_figures.py [2026-11-23 13:47:39] ===
+
+[-] Reading GNN benchmark results from: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/09_gnn_results.csv
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this figure shows
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  (A) Mean R2 of the classical models (step 01) and of the GNN (ChemProp) over the same 25 cross-
+  validation folds;         error bars are the standard deviation across folds; horizontal lines
+  are the values from the original paper. (B) Out-of-fold predicted vs. experimental         pIC50
+  for the best GNN: points on the diagonal are perfect; scatter around it is the prediction error.
+  Interpretation: if the GNN bar is not clearly higher than the classical ones, extra model
+  complexity is not justified.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[+] Enhanced GNN benchmark figure saved at: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/figures/09_gnn_benchmark_comparison.png
+[EXPORT] Cost table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/cost_table.tex
+[EXPORT] Reproducibility variables (1 executions) saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/gnn_reproducibility_variables.tex
+
+=== END LOG: 09.1_build_figures.py [EXIT CODE: 0] ===
+

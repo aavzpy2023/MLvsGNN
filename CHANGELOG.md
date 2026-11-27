@@ -26,8 +26,18 @@ metadata of the archive comes from [`.zenodo.json`](.zenodo.json) and the citati
 - The stronger neural baselines (pretrained CheMeleon, five-seed ensemble) on every target of the cohort, so that the
   comparison is against the models that reached parity on TgDHFR and not only against the untuned graph network.
 - The title and the closing claim of the abstract, which change together with the scope of the paper.
-- The four measured durations still written by hand, replaced by macros derived from the master logs (tracked as
-  `KNOWN GAP` in `tests/test_no_new_literals.py`).
+- Three of the four measured durations written by hand are gone from the prose instead of becoming macros: they had
+  drifted from the promoted run, the text now says what it can say without them, and the repository is where the cost
+  of each step is documented. One `KNOWN GAP` is left in `tests/test_no_new_literals.py`, the approximate width of
+  the hold-out intervals.
+- The hypothesis family of every block of comparisons, declared in Methods and in the caption of Table S7, with what
+  a wider family would give, so that the one adjusted $p$ below the threshold can be checked against the family it
+  was computed in.
+- The end point of the ladder read against the reference that differs from it in the selection alone. The two control
+  arms the ladder already fitted without the augmentation are reported, which is what separates the contribution of
+  the selection from that of the augmentation.
+- The record of the re-run that produced the promoted outputs: its provenance and per-step logs, under
+  `rerun_20261111/`. Its own copy of `results/` is not included, being the same data already versioned.
 - A sensitivity table for the equivalence margin (±0.025, ±0.05, ±0.10).
 - The journal, and the data-availability statement with the version DOI of the submission release.
 

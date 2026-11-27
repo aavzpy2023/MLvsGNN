@@ -1,0 +1,27 @@
+ M README.md
+ M data/V2-combined_bd_chmbl_unique_dedup.csv
+ M data/V2-combined_bd_chmbl_unique_dedup_with_outliers.csv
+ M data/V2-combined_bd_chmbl_unique_duplicates.csv
+ M latex/data_variables.tex
+ M logs/00_prepare_dataset.log
+ M scripts/00_prepare_dataset.py
+ M scripts/01_nested_cv_stacking.py
+ M scripts/03_y_randomization.py
+ M scripts/04_augmentation_training.py
+ M scripts/05_virtual_screening.py
+ M scripts/11_check_manuscript.py
+ M scripts/14_export_folds.py
+ M scripts/19_gnn_strong_baselines.py
+ M scripts/paths_config.py
+ M scripts/qsartools/REFERENCES.md
+ M scripts/qsartools/splits.py
+ M sections/00abstract.tex
+ M sections/03Results.tex
+ M sections/04Discussion.tex
+ M sections/05Conclusions.tex
+ M tests/qsartools/test_splits.py
+?? peer_review_myself/
+?? rerun_20261111/
+?? scripts/qsartools/standardize.py
+?? tests/qsartools/test_standardize.py
+?? tests/test_duplicate_leak.py

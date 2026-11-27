@@ -1,0 +1,78 @@
+diff --git a/scripts/21_generalization_holdout.py b/scripts/21_generalization_holdout.py
+index a92cfc4..834fd7e 100644
+--- a/scripts/21_generalization_holdout.py
++++ b/scripts/21_generalization_holdout.py
+@@ -96,8 +96,12 @@ def run_target(dataset, n_jobs):
+     pred_classical, _ = clip_predictions(estimator.predict(X_test), lower, upper)
+ 
+     smiles = df["Smiles"].to_numpy()
+-    pred_gnn = gnn_utils.train_predict(smiles[is_train].tolist(), y_train, smiles[~is_train].tolist(),
+-                                       seed=RANDOM_STATE, cfg=gnn_utils.DEFAULT_CONFIG, threads=n_jobs)
++    # Only the graph network trains in a child process; see _train_gnn_task for why the rest stays here.
++    # The illegal instruction hits in the first seconds of chemprop's startup and often twice in a row, while a failed
++    # attempt costs about 9 s, so attempts are cheap and worth having many: 3 of them abort roughly four cohorts in five.
++    [pred_gnn] = run_tasks(_train_gnn_task,
++                           [(smiles[is_train].tolist(), y_train, smiles[~is_train].tolist(), n_jobs)],
++                           n_workers=1, max_attempts=8)
+     pred_gnn, _ = clip_predictions(np.asarray(pred_gnn, dtype=float).ravel(), lower, upper)
+ 
+     rows = (rows_for(dataset, f"Classical ({combination_id(combo)})", y_test, pred_classical, cliff_test)
+@@ -107,20 +111,22 @@ def run_target(dataset, n_jobs):
+     return rows, predictions, combination_id(combo)
+ 
+ 
+-def run_target_task(task):
+-    """One target in its own process, for qsartools.parallel.run_tasks.
++def _train_gnn_task(task):
++    """Train the default D-MPNN for one target in its own process, for qsartools.parallel.run_tasks.
+ 
+     The native libraries under chemprop occasionally die with an illegal instruction in the middle of a training, which
+-    takes the whole process down without raising. Run in a child process, such a death costs one target instead of the
+-    rest of the cohort, and the task is retried.
++    takes the whole process down without raising. Run in a child process, such a death costs a retry of this training
++    instead of the rest of the cohort. Only this part is isolated: the classical selection needs a joblib pool, and a
++    joblib pool cannot be created inside a process started with "spawn" — its workers either fail to unpickle their
++    task or hang forever, which is what aborted this step on 2026-11-21.
+ 
+     Args:
+-        task: (dataset, n_jobs) as passed to run_target.
++        task: (smiles_train, y_train, smiles_test, threads) — the training SMILES, their pIC50 values, the SMILES to
++            predict, and the number of threads chemprop may use.
+     """
+-    dataset, n_jobs = task
+-    started = time.time()
+-    rows, predictions, combo_id = run_target(dataset, n_jobs)
+-    return rows, predictions, combo_id, time.time() - started
++    smiles_train, y_train, smiles_test, threads = task
++    return gnn_utils.train_predict(smiles_train, y_train, smiles_test, seed=RANDOM_STATE,
++                                   cfg=gnn_utils.DEFAULT_CONFIG, threads=threads)
+ 
+ 
+ def main():
+@@ -177,7 +183,10 @@ def main():
+     if tasks:
+         # One target at a time: each one already uses every worker it is given
+         os.environ.update(SAFE_CPU_ENV)
+-        run_tasks(run_target_task, tasks, n_workers=1, on_result=save)
++        for task in tasks:
++            started = time.time()
++            target_rows, target_predictions, combo_id = run_target(*task)
++            save(task, (target_rows, target_predictions, combo_id, time.time() - started))
+ 
+     print(f"\n[EXPORT] {OUT_CSV}")
+     print(f"[EXPORT] {PRED_CSV}")
+diff --git a/scripts/qsartools/parallel.py b/scripts/qsartools/parallel.py
+index 28f29df..cb630e6 100644
+--- a/scripts/qsartools/parallel.py
++++ b/scripts/qsartools/parallel.py
+@@ -33,6 +33,10 @@ def run_tasks(function, tasks, n_workers, on_result=None, max_attempts=3, log=pr
+     A task whose function raises an ordinary exception is not retried: the remaining processes are killed and the
+     exception propagates.
+ 
++    A task must not create a joblib/loky pool of its own: inside a process started with "spawn", loky's workers either
++    fail to unpickle their task (BrokenProcessPool) or hang forever holding the pool open. Keep the part that needs
++    joblib in the parent and send only the part that needs process isolation through this function.
++
+     Args:
+         function: callable taking one task and returning its result. It must be importable by name (a module-level
+             function, not a lambda or closure), because the "spawn" start method pickles it by reference.

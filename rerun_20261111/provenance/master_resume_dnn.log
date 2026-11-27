@@ -1,0 +1,776 @@
+================================================================================
+INITIATING Q1-STANDARDIZED COMPUTATIONAL PIPELINE
+Master execution log: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/logs/master_pipeline_20261123_111208.log
+================================================================================
+Python 3.11.16 | Linux 7.0.0-38-generic | 48 CPU threads | profile=workstation
+  numpy==1.26.4
+  pandas==2.3.3
+  scipy==1.16.3
+  scikit-learn==1.6.0
+  xgboost==3.1.2
+  lightgbm==4.6.0
+  rdkit==2025.9.3
+  meeko==0.8.0
+  vina==1.2.7
+  torch==2.5.1
+  lightning==2.6.5
+  chemprop==2.2.4
+  PyTDC==0.4.1
+  seaborn==0.13.2
+  adjustText==1.4.0
+  matplotlib==3.10.8
+  joblib==1.5.2
+  setuptools==69.5.1
+
+[>>>] Executing 17: scripts/tf/17_dnn_nested_cv.py...
+=========================================================================================================
+17_dnn_nested_cv.py — Original deep network on the shared outer folds (split: random, TensorFlow environment)
+=========================================================================================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  The original study scored its network once, on one random 15% test set. Here the same network,
+  with the same         descriptors, preprocessing and training settings, is scored on the 25
+  outer folds used for every other model of this         study, so that its accuracy can be
+  compared with theirs fold by fold. Two versions are run: the baseline network on         all
+  descriptors, and the complete original pipeline (descriptor selection by importance plus noisy
+  copies of the         training molecules). In both, nothing about a test fold is used before
+  that fold is scored.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Original repository: /home/andrey/Projects/__GITHUB__aavzpy2023/karimova_pIC50_paper (commit 70e944619d0eb964bc8b4ef831bb27f12160d33c)
+  50 fold x model tasks to run (0 already in the checkpoint)
+  12 workers x 4 threads
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:87: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(upper=self.right_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:87: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(upper=self.right_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:87: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(upper=self.right_tail_caps_[feature])
+  fold  9 dnn_full     R2=0.4754 MAE=0.5516 features=959 clipped=1 (1419s)
+  fold  8 dnn_full     R2=0.8190 MAE=0.3811 features=943 clipped=0 (1471s)
+  fold 11 dnn_full     R2=0.7637 MAE=0.4373 features=864 clipped=0 (1480s)
+  fold  3 dnn_full     R2=0.6925 MAE=0.4985 features=832 clipped=0 (1496s)
+  fold  7 dnn_full     R2=0.7881 MAE=0.4313 features=851 clipped=0 (1507s)
+  fold  0 dnn_full     R2=0.6932 MAE=0.4982 features=1026 clipped=0 (1520s)
+  fold  4 dnn_full     R2=0.7299 MAE=0.4847 features=959 clipped=0 (1540s)
+  fold  1 dnn_full     R2=0.8094 MAE=0.3835 features=844 clipped=0 (1581s)
+  fold  2 dnn_full     R2=0.5712 MAE=0.4910 features=935 clipped=1 (1599s)
+  fold  5 dnn_full     R2=0.7717 MAE=0.4650 features=997 clipped=0 (1620s)
+  fold 10 dnn_full     R2=0.6184 MAE=0.5181 features=949 clipped=0 (1632s)
+  fold  6 dnn_full     R2=0.6839 MAE=0.4842 features=984 clipped=0 (1684s)
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+  fold 12 dnn_full     R2=0.6580 MAE=0.5087 features=864 clipped=0 (1493s)
+  fold 13 dnn_full     R2=0.6401 MAE=0.4442 features=914 clipped=1 (1486s)
+  fold 14 dnn_full     R2=0.7736 MAE=0.4377 features=272 clipped=0 (1486s)
+  fold 15 dnn_full     R2=0.7952 MAE=0.4388 features=986 clipped=0 (1514s)
+  fold 17 dnn_full     R2=0.7473 MAE=0.4543 features=873 clipped=0 (1551s)
+  fold  2 dnn_baseline R2=0.7723 MAE=0.4555 features=1835 clipped=0 (231s)
+  fold  1 dnn_baseline R2=0.8162 MAE=0.3893 features=1840 clipped=0 (281s)
+  fold 18 dnn_full     R2=0.7668 MAE=0.4323 features=981 clipped=0 (1712s)
+  fold 20 dnn_full     R2=0.7040 MAE=0.5068 features=897 clipped=0 (1657s)
+  fold 23 dnn_full     R2=0.5788 MAE=0.4461 features=880 clipped=1 (1586s)
+  fold 16 dnn_full     R2=0.7061 MAE=0.4597 features=542 clipped=0 (1764s)
+  fold 19 dnn_full     R2=0.6968 MAE=0.5071 features=902 clipped=0 (1693s)
+  fold  0 dnn_baseline R2=0.6653 MAE=0.5016 features=1833 clipped=0 (317s)
+  fold 21 dnn_full     R2=0.7474 MAE=0.5078 features=993 clipped=0 (1663s)
+  fold 22 dnn_full     R2=0.6626 MAE=0.5140 features=879 clipped=0 (1705s)
+  fold  3 dnn_baseline R2=0.7064 MAE=0.4954 features=1840 clipped=0 (333s)
+  fold  4 dnn_baseline R2=0.5080 MAE=0.5397 features=1837 clipped=1 (252s)
+  fold  6 dnn_baseline R2=0.6357 MAE=0.5154 features=1837 clipped=0 (253s)
+  fold  5 dnn_baseline R2=0.7365 MAE=0.4959 features=1844 clipped=0 (264s)
+  fold 10 dnn_baseline R2=0.5986 MAE=0.5494 features=1845 clipped=0 (243s)
+  fold 11 dnn_baseline R2=0.5261 MAE=0.4937 features=1844 clipped=1 (252s)
+  fold  7 dnn_baseline R2=0.8191 MAE=0.4270 features=1840 clipped=0 (287s)
+  fold  8 dnn_baseline R2=0.7734 MAE=0.4189 features=1831 clipped=0 (277s)
+  fold 12 dnn_baseline R2=0.6722 MAE=0.5134 features=1838 clipped=0 (279s)
+  fold  9 dnn_baseline R2=0.4584 MAE=0.5783 features=1841 clipped=1 (293s)
+  fold 13 dnn_baseline R2=0.6033 MAE=0.4685 features=1831 clipped=1 (266s)
+  fold 14 dnn_baseline R2=0.7265 MAE=0.4917 features=1837 clipped=0 (272s)
+  fold 15 dnn_baseline R2=0.5833 MAE=0.4976 features=1835 clipped=1 (247s)
+  fold 19 dnn_baseline R2=0.6728 MAE=0.5235 features=1836 clipped=0 (243s)
+  fold 21 dnn_baseline R2=0.6965 MAE=0.5636 features=1846 clipped=0 (224s)
+  fold 20 dnn_baseline R2=0.6862 MAE=0.5097 features=1843 clipped=0 (231s)
+  fold 18 dnn_baseline R2=0.7495 MAE=0.4488 features=1838 clipped=0 (268s)
+  fold 16 dnn_baseline R2=0.7289 MAE=0.4551 features=1853 clipped=0 (283s)
+  fold 23 dnn_baseline R2=0.6499 MAE=0.4675 features=1839 clipped=0 (252s)
+  fold 17 dnn_baseline R2=0.7360 MAE=0.4628 features=1840 clipped=0 (317s)
+  fold 22 dnn_baseline R2=0.6550 MAE=0.5328 features=1832 clipped=0 (287s)
+  fold 24 dnn_baseline R2=0.5507 MAE=0.4666 features=1842 clipped=1 (267s)
+  fold 24 dnn_full     R2=0.5701 MAE=0.4352 features=891 clipped=1 (1724s)
+  dnn_baseline 25 folds | R2 = 0.6691 ± 0.0944 | MAE = 0.4905 | clipped predictions: 6 -> /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/17_dnn_baseline_fold_scores.csv
+  dnn_full     25 folds | R2 = 0.6985 ± 0.0865 | MAE = 0.4687 | clipped predictions: 5 -> /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/17_dnn_full_fold_scores.csv
+  4641s
+
+=== END LOG: 17_dnn_nested_cv.py [EXIT CODE: 0] ===
+
+[OK] scripts/tf/17_dnn_nested_cv.py completed successfully (4647s).
+
+[>>>] Executing 18: scripts/18_karimova_audit.py...
+=========================================================================================================
+18_karimova_audit.py — Audit of the original deep network: reproduction, leakage ladder and shared-fold comparison
+=========================================================================================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Collects the results of steps 15-17, which ran in the TensorFlow environment, and turns them
+  into the numbers used by         the manuscript: (1) how well the original notebooks and their
+  re-implementation reproduce the published R2 values,         (2) how much R2 is lost each time
+  one information leak is removed from the final model, with paired differences         over seeds
+  and a bootstrap over test molecules, and (3) how the leak-free original network compares, fold
+  by fold,         with the classical ensembles and the D-MPNN under the same corrected tests used
+  everywhere else in the study.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Reproduction over seeds (step 15b):
+                          m       s      lo      hi   n
+stage     pi_source                                    
+aug_G123  fresh      0.8533  0.0070  0.8449  0.8625  10
+          published  0.8570  0.0040  0.8513  0.8616  10
+baseline  -          0.7627  0.0097  0.7519  0.7831  10
+sel_G123  fresh      0.7975  0.0113  0.7808  0.8151  10
+          published  0.8116  0.0065  0.8024  0.8230  10
+sel_G1234 fresh      0.7994  0.0110  0.7827  0.8188  10
+          published  0.8119  0.0082  0.7921  0.8208  10
+
+Leakage ladder (step 16):
+                                                  m       s     mae  n_test  n_feat
+rung                       eval_set                                                
+R0_published               own_resplit_test  0.8533  0.0070  0.3570     131   941.5
+R1_no_resplit              common_test       0.8269  0.0070  0.3790     125   941.5
+                           original_test     0.8264  0.0051  0.3769     131   941.5
+R2_internal_early_stopping common_test       0.8030  0.0126  0.4057     125   945.5
+                           original_test     0.8009  0.0134  0.4055     131   945.5
+R3_oof_importance          common_test       0.7546  0.0189  0.4442     125   385.0
+                           original_test     0.7536  0.0187  0.4427     131   385.0
+R4_no_duplicates           common_test       0.7771  0.0108  0.4242     125   942.0
+clean_baseline             common_test       0.7511  0.0115  0.4521     125  1849.0
+clean_sel_G123             common_test       0.7559  0.0122  0.4480     125   942.0
+clean_sel_G1234            common_test       0.7483  0.0158  0.4534     125   953.0
+[EXPORT] Leakage ladder table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/leakage_ladder_table.tex
+[EXPORT] Per-seed ladder table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/leakage_ladder_seeds_table.tex
+
+Ladder differences:
+                       new                        old  paired  n_seeds  delta_r2_mean  delta_r2_sd  delta_mae_mean  frac_seeds_negative  boot_ci_low  boot_ci_high
+             R1_no_resplit               R0_published   False       10        -0.0264       0.0075          0.0220                  1.0          NaN           NaN
+R2_internal_early_stopping              R1_no_resplit    True       10        -0.0240       0.0141          0.0267                  1.0      -0.0392       -0.0105
+         R3_oof_importance R2_internal_early_stopping    True       10        -0.0483       0.0198          0.0385                  1.0      -0.0777       -0.0130
+          R4_no_duplicates          R3_oof_importance    True       10         0.0225       0.0187         -0.0200                  0.1      -0.0070        0.0384
+          R4_no_duplicates               R0_published   False       10        -0.0762       0.0090          0.0672                  1.0          NaN           NaN
+          R4_no_duplicates             clean_baseline    True       10         0.0260       0.0195         -0.0279                  0.1       0.0059        0.0550
+
+Leak-free original network on the shared folds:
+  dnn_baseline R2 = 0.6691 ± 0.0944 | MAE = 0.4905
+  dnn_full     R2 = 0.6985 ± 0.0865 | MAE = 0.4687
+  model      other Metric  mean_diff  p_raw  ci90_low  ci90_high  p_equiv
+DnnFull GnnDefault   RTwo    -0.0049 0.9216   -0.0896     0.0798   0.1858
+DnnFull GnnDefault    Mae    -0.0256 0.1965   -0.0585     0.0074   0.1081
+DnnFull   GnnTuned   RTwo    -0.0082 0.8632   -0.0887     0.0723   0.1914
+DnnFull   GnnTuned    Mae    -0.0243 0.2800   -0.0619     0.0133   0.1265
+DnnFull    DnnBase   RTwo     0.0295 0.5459   -0.0528     0.1117   0.3365
+DnnFull    DnnBase    Mae    -0.0218 0.0981   -0.0434    -0.0001   0.0177
+DnnBase GnnDefault   RTwo    -0.0344 0.5456   -0.1303     0.0616   0.3915
+DnnBase GnnDefault    Mae    -0.0038 0.8569   -0.0392     0.0316   0.0176
+DnnBase   GnnTuned   RTwo    -0.0377 0.4446   -0.1205     0.0452   0.4005
+DnnBase   GnnTuned    Mae    -0.0025 0.9020   -0.0367     0.0317   0.0130
+
+[EXPORT] 215 LaTeX variables saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/karimova_audit_variables.tex
+
+=== END LOG: 18_karimova_audit.py [EXIT CODE: 0] ===
+
+[OK] scripts/18_karimova_audit.py completed successfully (2s).
+
+[>>>] Executing SC17: scripts/tf/17_dnn_nested_cv.py...
+=========================================================================================================
+17_dnn_nested_cv.py — Original deep network on the shared outer folds (split: scaffold, TensorFlow environment)
+=========================================================================================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  The original study scored its network once, on one random 15% test set. Here the same network,
+  with the same         descriptors, preprocessing and training settings, is scored on the 25
+  outer folds used for every other model of this         study, so that its accuracy can be
+  compared with theirs fold by fold. Two versions are run: the baseline network on         all
+  descriptors, and the complete original pipeline (descriptor selection by importance plus noisy
+  copies of the         training molecules). In both, nothing about a test fold is used before
+  that fold is scored.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Original repository: /home/andrey/Projects/__GITHUB__aavzpy2023/karimova_pIC50_paper (commit 70e944619d0eb964bc8b4ef831bb27f12160d33c)
+  50 fold x model tasks to run (0 already in the checkpoint)
+  12 workers x 4 threads
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+  fold 10 dnn_full     R2=0.3606 MAE=0.6550 features=915 clipped=0 (1393s)
+  fold  1 dnn_full     R2=0.6450 MAE=0.4898 features=911 clipped=0 (1402s)
+  fold  8 dnn_full     R2=0.6804 MAE=0.5127 features=918 clipped=0 (1425s)
+  fold  6 dnn_full     R2=0.5220 MAE=0.6263 features=989 clipped=0 (1437s)
+  fold  4 dnn_full     R2=0.3363 MAE=0.6880 features=850 clipped=2 (1441s)
+  fold 11 dnn_full     R2=0.7468 MAE=0.6059 features=992 clipped=0 (1461s)
+  fold  7 dnn_full     R2=0.4671 MAE=0.4858 features=835 clipped=1 (1470s)
+  fold  9 dnn_full     R2=0.6386 MAE=0.6269 features=994 clipped=0 (1474s)
+  fold  2 dnn_full     R2=0.7070 MAE=0.4889 features=960 clipped=0 (1488s)
+  fold  5 dnn_full     R2=0.6293 MAE=0.7055 features=939 clipped=0 (1489s)
+  fold  3 dnn_full     R2=0.4375 MAE=0.6059 features=977 clipped=0 (1491s)
+  fold  0 dnn_full     R2=0.5763 MAE=0.7188 features=927 clipped=0 (1587s)
+  fold 13 dnn_full     R2=0.5907 MAE=0.5436 features=1088 clipped=0 (1450s)
+  fold 12 dnn_full     R2=0.6604 MAE=0.5659 features=929 clipped=0 (1460s)
+  fold 14 dnn_full     R2=0.5345 MAE=0.6088 features=851 clipped=0 (1454s)
+  fold 16 dnn_full     R2=0.5880 MAE=0.5936 features=922 clipped=0 (1448s)
+  fold 15 dnn_full     R2=0.5329 MAE=0.6033 features=1016 clipped=0 (1458s)
+  fold 19 dnn_full     R2=0.3018 MAE=0.8109 features=925 clipped=0 (1430s)
+  fold 18 dnn_full     R2=0.4352 MAE=0.6068 features=1087 clipped=0 (1434s)
+  fold 17 dnn_full     R2=0.7052 MAE=0.5578 features=943 clipped=0 (1451s)
+  fold 21 dnn_full     R2=0.4181 MAE=0.7314 features=999 clipped=1 (1477s)
+  fold 20 dnn_full     R2=0.7278 MAE=0.5123 features=870 clipped=0 (1542s)
+  fold 23 dnn_full     R2=0.5815 MAE=0.5567 features=831 clipped=0 (1496s)
+  fold 22 dnn_full     R2=0.5845 MAE=0.5519 features=975 clipped=0 (1601s)
+  fold  2 dnn_baseline R2=0.7185 MAE=0.4990 features=1838 clipped=0 (240s)
+  fold  5 dnn_baseline R2=0.4123 MAE=0.7860 features=1833 clipped=0 (225s)
+  fold  1 dnn_baseline R2=0.6304 MAE=0.5042 features=1850 clipped=0 (273s)
+  fold  6 dnn_baseline R2=0.4955 MAE=0.6435 features=1842 clipped=0 (251s)
+  fold  0 dnn_baseline R2=0.5661 MAE=0.7383 features=1847 clipped=0 (320s)
+  fold  4 dnn_baseline R2=0.3210 MAE=0.6862 features=1805 clipped=2 (279s)
+  fold  3 dnn_baseline R2=0.4042 MAE=0.6242 features=1844 clipped=0 (307s)
+  fold  8 dnn_baseline R2=0.7180 MAE=0.4950 features=1836 clipped=0 (241s)
+  fold  7 dnn_baseline R2=0.4642 MAE=0.4818 features=1843 clipped=1 (317s)
+  fold 10 dnn_baseline R2=0.3577 MAE=0.6686 features=1843 clipped=0 (208s)
+  fold  9 dnn_baseline R2=0.5755 MAE=0.6716 features=1833 clipped=0 (248s)
+  fold 11 dnn_baseline R2=0.7005 MAE=0.6616 features=1841 clipped=0 (223s)
+  fold 12 dnn_baseline R2=0.6215 MAE=0.6133 features=1835 clipped=0 (236s)
+  fold 17 dnn_baseline R2=0.6620 MAE=0.6267 features=1838 clipped=0 (182s)
+  fold 15 dnn_baseline R2=0.2833 MAE=0.7160 features=1832 clipped=0 (229s)
+  fold 13 dnn_baseline R2=0.4309 MAE=0.5811 features=1844 clipped=0 (261s)
+  fold 16 dnn_baseline R2=0.4988 MAE=0.6639 features=1847 clipped=0 (250s)
+  fold 14 dnn_baseline R2=0.3875 MAE=0.6041 features=1823 clipped=1 (274s)
+  fold 19 dnn_baseline R2=0.3091 MAE=0.7612 features=1841 clipped=1 (242s)
+  fold 18 dnn_baseline R2=0.3903 MAE=0.6122 features=1826 clipped=0 (274s)
+  fold 20 dnn_baseline R2=0.6766 MAE=0.5665 features=1844 clipped=0 (248s)
+  fold 22 dnn_baseline R2=0.5098 MAE=0.6038 features=1839 clipped=0 (236s)
+  fold 24 dnn_baseline R2=0.2802 MAE=0.6501 features=1841 clipped=1 (204s)
+  fold 23 dnn_baseline R2=0.5738 MAE=0.5635 features=1843 clipped=0 (238s)
+  fold 21 dnn_baseline R2=0.5074 MAE=0.7118 features=1825 clipped=0 (303s)
+  fold 24 dnn_full     R2=0.3573 MAE=0.5814 features=937 clipped=1 (1738s)
+  dnn_baseline 25 folds | R2 = 0.4998 ± 0.1402 | MAE = 0.6294 | clipped predictions: 6 -> /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/scaffold/results/17_dnn_baseline_fold_scores.csv
+  dnn_full     25 folds | R2 = 0.5506 ± 0.1306 | MAE = 0.6014 | clipped predictions: 5 -> /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/scaffold/results/17_dnn_full_fold_scores.csv
+  4596s
+
+=== END LOG: 17_dnn_nested_cv.py [EXIT CODE: 0] ===
+
+[OK] scripts/tf/17_dnn_nested_cv.py completed successfully (4600s).
+
+[>>>] Executing 13: scripts/13_scaffold_split.py...
+=========================================================================================================
+13_scaffold_split.py — Performance under scaffold-grouped outer folds
+=========================================================================================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Random folds put close analogs of the same chemical series in both the training and the test
+  part, which can make a         model look better than it would be on a new series. The scaffold
+  runs (SC01, SC09, SC17, SC19) repeated the benchmark         with folds that keep every Bemis-
+  Murcko scaffold in a single fold, for the four classical representations and for the
+  neural models. This step puts every scaffold result next to its random-fold result, compares the
+  classical         representations with each other on the scaffold folds, and tests each neural
+  model against them. The scaffold results         are expected to be lower; the question is
+  whether the comparisons change.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPORT] Scaffold table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/scaffold_table.tex
+                   random_R2_mean  random_R2_std  random_MAE_mean  scaffold_R2_mean  scaffold_R2_std  scaffold_MAE_mean  drop_R2
+Morgan                     0.7485         0.0453           0.4589            0.5949           0.0747             0.6083   0.1536
+RdkitTwoD                  0.7068         0.0525           0.4914            0.5032           0.1142             0.6744   0.2036
+RdkitTwoDFp                0.7473         0.0494           0.4551            0.5661           0.0873             0.6315   0.1812
+RdkitTwoDThreeDFp          0.7477         0.0483           0.4557            0.5695           0.0858             0.6293   0.1782
+Gnn                        0.7034         0.0495           0.4942            0.5009           0.1089             0.6629   0.2025
+DnnBase                    0.6691         0.0944           0.4905            0.4998           0.1402             0.6294   0.1693
+DnnFull                    0.6985         0.0865           0.4687            0.5506           0.1306             0.6014   0.1479
+DmpnnEns                   0.7208         0.0495           0.4795            0.5374           0.0987             0.6402   0.1834
+Chemeleon                  0.7406         0.0431           0.4650            0.5925           0.0789             0.6061   0.1480
+
+Classical representations against each other on the scaffold folds:
+Metric          A            B  mean_diff_a_minus_b       t  p_raw  p_holm
+  RTwo     morgan      rdkit2d               0.0916  2.3457 0.0276  0.1420
+  RTwo     morgan   rdkit2d_fp               0.0288  1.3419 0.1922  0.5766
+  RTwo     morgan rdkit2d3d_fp               0.0254  1.2703 0.2162  0.5766
+  RTwo    rdkit2d   rdkit2d_fp              -0.0628 -2.3071 0.0300  0.1420
+  RTwo    rdkit2d rdkit2d3d_fp              -0.0663 -2.4159 0.0237  0.1420
+  RTwo rdkit2d_fp rdkit2d3d_fp              -0.0034 -0.5056 0.6177  0.6177
+   Mae     morgan      rdkit2d              -0.0661 -2.3035 0.0302  0.1813
+   Mae     morgan   rdkit2d_fp              -0.0232 -1.3381 0.1934  0.5802
+   Mae     morgan rdkit2d3d_fp              -0.0210 -1.2997 0.2061  0.5802
+   Mae    rdkit2d   rdkit2d_fp               0.0429  2.0694 0.0494  0.2200
+   Mae    rdkit2d rdkit2d3d_fp               0.0451  2.1258 0.0440  0.2200
+   Mae rdkit2d_fp rdkit2d3d_fp               0.0022  0.3781 0.7087  0.7087
+
+Neural models against the classical representations on the scaffold folds (Holm within metric):
+    model Metric    Classical  mean_diff_model_minus_classical  p_holm  p_equiv
+      Gnn   RTwo       morgan                          -0.0939  0.1098   0.8584
+      Gnn   RTwo      rdkit2d                          -0.0023  0.9638   0.1750
+      Gnn   RTwo   rdkit2d_fp                          -0.0651  0.4070   0.6272
+      Gnn   RTwo rdkit2d3d_fp                          -0.0686  0.4070   0.6601
+      Gnn    Mae       morgan                           0.0546  0.2209   0.5664
+      Gnn    Mae      rdkit2d                          -0.0115  0.9518   0.1428
+      Gnn    Mae   rdkit2d_fp                           0.0314  0.9518   0.2961
+      Gnn    Mae rdkit2d3d_fp                           0.0336  0.9518   0.3112
+  DnnBase   RTwo       morgan                          -0.0950  0.3532   0.7960
+  DnnBase   RTwo      rdkit2d                          -0.0034  0.9539   0.2171
+  DnnBase   RTwo   rdkit2d_fp                          -0.0662  0.6058   0.6180
+  DnnBase   RTwo rdkit2d3d_fp                          -0.0697  0.6058   0.6429
+  DnnBase    Mae       morgan                           0.0210  1.0000   0.1572
+  DnnBase    Mae      rdkit2d                          -0.0451  0.2795   0.4186
+  DnnBase    Mae   rdkit2d_fp                          -0.0022  1.0000   0.0301
+  DnnBase    Mae rdkit2d3d_fp                           0.0001  1.0000   0.0255
+  DnnFull   RTwo       morgan                          -0.0443  1.0000   0.4564
+  DnnFull   RTwo      rdkit2d                           0.0474  1.0000   0.4812
+  DnnFull   RTwo   rdkit2d_fp                          -0.0155  1.0000   0.2483
+  DnnFull   RTwo rdkit2d3d_fp                          -0.0189  1.0000   0.2683
+  DnnFull    Mae       morgan                          -0.0070  0.7818   0.0482
+  DnnFull    Mae      rdkit2d                          -0.0731  0.0316   0.8154
+  DnnFull    Mae   rdkit2d_fp                          -0.0302  0.5655   0.1912
+  DnnFull    Mae rdkit2d3d_fp                          -0.0279  0.5655   0.1678
+ DmpnnEns   RTwo       morgan                          -0.0574  0.3337   0.5914
+ DmpnnEns   RTwo      rdkit2d                           0.0342  0.9698   0.3292
+ DmpnnEns   RTwo   rdkit2d_fp                          -0.0286  0.9698   0.2674
+ DmpnnEns   RTwo rdkit2d3d_fp                          -0.0321  0.9698   0.2890
+ DmpnnEns    Mae       morgan                           0.0318  0.7624   0.2249
+ DmpnnEns    Mae      rdkit2d                          -0.0343  0.7624   0.2760
+ DmpnnEns    Mae   rdkit2d_fp                           0.0086  1.0000   0.0745
+ DmpnnEns    Mae rdkit2d3d_fp                           0.0109  1.0000   0.0771
+Chemeleon   RTwo       morgan                          -0.0023  1.0000   0.0560
+Chemeleon   RTwo      rdkit2d                           0.0893  0.1355   0.8340
+Chemeleon   RTwo   rdkit2d_fp                           0.0265  1.0000   0.2186
+Chemeleon   RTwo rdkit2d3d_fp                           0.0230  1.0000   0.1862
+Chemeleon    Mae       morgan                          -0.0023  0.9239   0.0262
+Chemeleon    Mae      rdkit2d                          -0.0684  0.0773   0.7466
+Chemeleon    Mae   rdkit2d_fp                          -0.0255  0.8942   0.1577
+Chemeleon    Mae rdkit2d3d_fp                          -0.0232  0.8942   0.1418
+[EXPORT] Scaffold pairwise table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/scaffold_pairwise_table.tex
+[13:46:24] Can't kekulize mol.  Unkekulized atoms: 8 12
+[13:46:24] Can't kekulize mol.  Unkekulized atoms: 16 20
+[13:46:24] Can't kekulize mol.  Unkekulized atoms: 16 20
+[13:46:24] Can't kekulize mol.  Unkekulized atoms: 5 9
+[13:46:24] Can't kekulize mol.  Unkekulized atoms: 16 20
+[13:46:24] Can't kekulize mol.  Unkekulized atoms: 16 20
+[13:46:27] Tautomer enumeration stopped at 162 tautomers: max transforms reached
+[13:46:29] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:29] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:46:29] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 5 10
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 5 10
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 5 10
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 5 10
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 5 10
+[13:46:31] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:31] Can't kekulize mol.  Unkekulized atoms: 5 10
+[13:46:31] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:31] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:31] Can't kekulize mol.  Unkekulized atoms: 1 5
+[13:46:34] Can't kekulize mol.  Unkekulized atoms: 1 2 5 20 22 23
+[13:46:34] Can't kekulize mol.  Unkekulized atoms: 5 20 22 23
+[13:46:34] Can't kekulize mol.  Unkekulized atoms: 2 3 5 20 22 23
+[13:46:34] Can't kekulize mol.  Unkekulized atoms: 12 14 15 18 19 21
+[13:46:34] Can't kekulize mol.  Unkekulized atoms: 12 14 15 16 18 21
+[13:46:34] Can't kekulize mol.  Unkekulized atoms: 12 14 15 21
+[13:46:40] Tautomer enumeration stopped at 165 tautomers: max transforms reached
+[13:46:45] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:45] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:45] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:45] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:45] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:45] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:46] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:46] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:46] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:46] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:50] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:50] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:50] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:50] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:50] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:50] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 24 28
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 24 28
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:57] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:57] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:57] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:57] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:58] Can't kekulize mol.  Unkekulized atoms: 1 2 5 17 19 20
+[13:46:58] Can't kekulize mol.  Unkekulized atoms: 5 17 19 20
+[13:46:58] Can't kekulize mol.  Unkekulized atoms: 2 3 5 17 19 20
+[13:46:59] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:47:00] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:47:00] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:47:00] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:47:00] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:47:00] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:47:03] Tautomer enumeration stopped at 166 tautomers: max transforms reached
+[13:47:07] Tautomer enumeration stopped at 164 tautomers: max transforms reached
+[13:47:08] Tautomer enumeration stopped at 188 tautomers: max transforms reached
+[13:47:10] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:47:10] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:47:13] Tautomer enumeration stopped at 210 tautomers: max transforms reached
+[13:47:14] Tautomer enumeration stopped at 166 tautomers: max transforms reached
+
+Scaffold fold composition: sizes 155-183, mean pIC50 5.92-6.91 across 25 folds
+[EXPORT] 306 LaTeX variables saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/scaffold_variables.tex
+[DONE] 13_scaffold_split.py complete.
+
+=== END LOG: 13_scaffold_split.py [EXIT CODE: 0] ===
+
+[OK] scripts/13_scaffold_split.py completed successfully (57s).
+
+[>>>] Executing 00.1: scripts/00.1_export_config.py...
+[EXPORT] 19 configuration variables saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/config_variables.tex
+  RandomSeed             42
+  InnerEvaluationsPerOuterFold 1025
+  NoiseLevelHigh         0.01
+  NoiseLevelLow          0.001
+  NTrees                 200
+  HoldoutPct             15
+  IqrFactor              1.5
+  ClipMargin             3
+  MorganRadius           2
+  GnnEpochs              100
+  GnnHiddenSize          300
+  GnnDepth               3
+  GnnDropoutWord         no dropout
+  GnnGridHiddenSizes     300 or 600
+  GnnGridDepths          3 or 5
+  GnnGridDropouts        0 or 0.2
+  GnnInnerValPct         20
+  GnnInnerTrainPct       80
+  DmpnnEnsembleSeeds     5
+
+=== END LOG: 00.1_export_config.py [EXIT CODE: 0] ===
+
+[OK] scripts/00.1_export_config.py completed successfully (2s).
+
+[>>>] Executing 01.1: scripts/01.1_build_figures.py...
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] Figure saved: 01_nested_cv_stability_boxplot
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Fig 1. One box per molecular description; each point is the R2 of one outer test fold. The box
+  shows the middle 50%         of folds and the line the median. A tall box means unstable results
+  (depends on which molecules were in the test         fold). Dashed lines are the R2 values
+  reported in the original paper: boxes above them mean we match or beat it.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] Figure saved: 01_nested_cv_benchmark_comparison
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Fig 2. Mean R2 of this study next to the successive stages of the reference (original paper)
+  pipeline. Stars mark a         statistically significant difference after the Nadeau-Bengio
+  correction (n.s. = not significant = equivalent).
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] Figure saved: 01_nested_cv_algorithm_selection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Fig 3. Which algorithm families were chosen by the inner selection (A) and how many algorithms
+  the winning stack had         (B). Frequent winners are the ones the data supports; if simple
+  ensembles win as often as large stacks, the extra         complexity is not buying accuracy.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] Figure saved: 01_nested_cv_performance_summary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Fig 4. Per-description mean R2 (A) and MAE (B) with 95% confidence intervals. Overlapping
+  intervals mean the         descriptions cannot be told apart. MAE is in pIC50 units (0.5 = about
+  a 3-fold error in IC50).
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] Figure saved: 01_nested_cv_time_vs_performance
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Fig 5. Accuracy against compute time per fold. Points far to the right with no gain in R2 are
+  expensive without         benefit (e.g. 3D descriptors); the best trade-off is up and to the
+  left.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] Figure saved: S1_nested_cv_selection_full_heatmap
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Fig S1. The exact algorithm combination selected in every outer fold, for every description.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+All figures generated in: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/figures
+[EXPORT] Selection table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/selection_table.tex
+
+=== END LOG: 01.1_build_figures.py [EXIT CODE: 0] ===
+
+[OK] scripts/01.1_build_figures.py completed successfully (9s).
+
+[>>>] Executing 04.1: scripts/04.1_build_figures.py...
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this figure shows
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  R2 on the held-out test molecules for the experiments of step 04 (A baseline, B + feature
+  selection, C +         augmentation), each with its 95% bootstrap confidence interval, next to
+  the values reported in the original paper         (dashed lines). Intervals that overlap are not
+  statistically distinguishable: with a small test set, apparent         gains from feature
+  selection or augmentation are often within noise. The two hollow points on the right are
+  diagnostics: the same B and C, but with the bits selected using the test set (as in the original
+  study). They are         optimistically biased, and the gap to B and C shows how much that leak
+  can inflate the score.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Figure saved to: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/figures/04_augment_r2_comparison.png / .pdf
+[EXPORT] Ablation table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/ablation_table.tex
+
+=== END LOG: 04.1_build_figures.py [EXIT CODE: 0] ===
+
+[OK] scripts/04.1_build_figures.py completed successfully (2s).
+
+[>>>] Executing 05.1: scripts/05.1_build_figures.py...
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What these figures show
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Three views of the virtual-screening candidates from step 05 (top ML predictions plus reference
+  drugs):         (1) predicted pIC50 per compound - longer bar = more potent; reference drugs
+  show where a real, known inhibitor         lands. (2) predicted pIC50 against ligand efficiency
+  (LE, potency per heavy atom): the top-right corner is both         potent and efficient, the
+  best place for a lead. (3) a multi-metric profile (LE, BEI, LLE, SEI) per compound, to see
+  whether high potency is accompanied by good efficiency or comes only from molecular
+  size/lipophilicity.         All values are model predictions, not measurements.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Generating plots...
+[SUCCESS] Saved: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/figures/05_pIC50_candidates_comparison.png
+[SUCCESS] Saved: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/figures/05_pIC50_vs_LE_scatter.png
+[SUCCESS] Saved: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/figures/05_candidates_metrics_heatmap.png
+[SUCCESS] Saved: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/fda_candidates_table.tex
+[SUCCESS] Saved: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/ad_sensitivity_table.tex
+
+=== END LOG: 05.1_build_figures.py [EXIT CODE: 0] ===
+
+[OK] scripts/05.1_build_figures.py completed successfully (5s).
+
+[>>>] Executing 07.1: scripts/07.1_build_figures.py...
+[-] Reading data from: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/07_Final_Validation_Hybrid.csv
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this figure shows
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Each dot is a drug: horizontal = AutoDock Vina docking score (further right = better predicted
+  binding), vertical =         ML-predicted pIC50 (higher = more potent). Dots in the top-right
+  corner are supported by both methods. Colours         follow the 'Agreement' categories of step
+  07 (validated, false positive, false negative, neutral). The dotted         lines are drawn at
+  ML pIC50 = 6.5 and docking = -8.0 kcal/mol.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Looks like you are using a tranform that doesn't support FancyArrowPatch, using ax.annotate instead. The arrows might strike through texts. Increasing shrinkA in arrowprops might help.
+[+] Enhanced figure saved successfully at: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/figures/07_docking_scatter.png
+
+=== END LOG: 07.1_build_figures.py [EXIT CODE: 0] ===
+
+[OK] scripts/07.1_build_figures.py completed successfully (3s).
+
+[>>>] Executing 08.1: scripts/08.1_build_figures.py...
+[-] Reading full ADMET dataset from: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/08_ADMET_CANDIDATES_For_Docking_FULL_PRE_FILTER.csv
+[+] ADMET table saved at: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/admet_table.tex
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this figure shows
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Safety/absorption map of the candidates that passed Lipinski. Horizontal = hERG blocker
+  probability (heart toxicity         risk; left is safer), vertical = predicted Caco-2 intestinal
+  permeability (higher is better absorbed orally). The         best region is the top-left
+  quadrant (low heart risk and good oral absorption). Colours are the ADMET profile
+  assigned in step 08. Predictions come from simple models trained on public data, so treat them
+  as a coarse filter.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Looks like you are using a tranform that doesn't support FancyArrowPatch, using ax.annotate instead. The arrows might strike through texts. Increasing shrinkA in arrowprops might help.
+[+] ADMET figure saved successfully at: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/figures/08_admet_quadrants.png
+
+=== END LOG: 08.1_build_figures.py [EXIT CODE: 0] ===
+
+[OK] scripts/08.1_build_figures.py completed successfully (3s).
+
+[>>>] Executing 09.1: scripts/09.1_build_figures.py...
+[-] Reading GNN benchmark results from: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/09_gnn_results.csv
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this figure shows
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  (A) Mean R2 of the classical models (step 01) and of the GNN (ChemProp) over the same 25 cross-
+  validation folds;         error bars are the standard deviation across folds; horizontal lines
+  are the values from the original paper. (B) Out-of-fold predicted vs. experimental         pIC50
+  for the best GNN: points on the diagonal are perfect; scatter around it is the prediction error.
+  Interpretation: if the GNN bar is not clearly higher than the classical ones, extra model
+  complexity is not justified.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[+] Enhanced GNN benchmark figure saved at: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/figures/09_gnn_benchmark_comparison.png
+[EXPORT] Cost table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/cost_table.tex
+[EXPORT] Reproducibility variables (1 executions) saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/gnn_reproducibility_variables.tex
+
+=== END LOG: 09.1_build_figures.py [EXIT CODE: 0] ===
+
+[OK] scripts/09.1_build_figures.py completed successfully (4s).
+
+[>>>] Executing 11: scripts/11_check_manuscript.py...
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Final consistency check of the paper against the pipeline outputs. It lists every figure and
+  every included file the         manuscript refers to and confirms they exist, and it confirms
+  that each result variable used in the text was generated.         A failure here means the text
+  refers to something the pipeline did not produce (or no longer produces).
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPORT] Macro catalogue saved to rerun_20261111/MACROS.md
+
+[DOC] paper_ML_GNN.tex
+[OK] figure figures/01_nested_cv_algorithm_selection.png
+[OK] figure figures/01_nested_cv_stability_boxplot.png
+[OK] figure figures/01_nested_cv_time_vs_performance.png
+[OK] figure figures/04_augment_r2_comparison.png
+[OK] figure figures/07_docking_scatter.png
+[OK] figure figures/09_gnn_benchmark_comparison.png
+[CHECK] 45 files followed, 6 figures, 1617 project variables used, 0 undefined
+
+[DOC] paper_reading.tex
+[OK] figure figures/01_nested_cv_algorithm_selection.png
+[OK] figure figures/01_nested_cv_stability_boxplot.png
+[OK] figure figures/01_nested_cv_time_vs_performance.png
+[OK] figure figures/04_augment_r2_comparison.png
+[OK] figure figures/07_docking_scatter.png
+[OK] figure figures/09_gnn_benchmark_comparison.png
+[CHECK] 45 files followed, 6 figures, 1615 project variables used, 0 undefined
+
+[DOC] paper_springer.tex
+[OK] figure figures/01_nested_cv_algorithm_selection.png
+[OK] figure figures/01_nested_cv_stability_boxplot.png
+[OK] figure figures/01_nested_cv_time_vs_performance.png
+[OK] figure figures/04_augment_r2_comparison.png
+[OK] figure figures/07_docking_scatter.png
+[OK] figure figures/09_gnn_benchmark_comparison.png
+[CHECK] 45 files followed, 6 figures, 1615 project variables used, 0 undefined
+
+[DOC] supplementary_ML_GNN.tex
+[OK] figure figures/01_nested_cv_performance_summary.png
+[OK] figure figures/05_candidates_metrics_heatmap.png
+[OK] figure figures/05_pIC50_candidates_comparison.png
+[OK] figure figures/05_pIC50_vs_LE_scatter.png
+[OK] figure figures/S1_nested_cv_selection_full_heatmap.png
+[CHECK] 33 files followed, 5 figures, 1615 project variables used, 0 undefined
+[OK] Every figure, included file, and variable used by the 4 document(s) is produced by the pipeline.
+
+=== END LOG: 11_check_manuscript.py [EXIT CODE: 0] ===
+
+[OK] scripts/11_check_manuscript.py completed successfully (0s).
+
+Step timings:
+  17 17_dnn_nested_cv.py                      77.4 min
+  18 18_karimova_audit.py                      0.0 min
+  SC17 17_dnn_nested_cv.py                    76.7 min
+  13 13_scaffold_split.py                      1.0 min
+  00.1 00.1_export_config.py                   0.0 min
+  01.1 01.1_build_figures.py                   0.2 min
+  04.1 04.1_build_figures.py                   0.0 min
+  05.1 05.1_build_figures.py                   0.1 min
+  07.1 07.1_build_figures.py                   0.0 min
+  08.1 08.1_build_figures.py                   0.1 min
+  09.1 09.1_build_figures.py                   0.1 min
+  11 11_check_manuscript.py                    0.0 min
+  TOTAL                                      155.6 min
+
+[SUCCESS] Entire pipeline executed flawlessly.

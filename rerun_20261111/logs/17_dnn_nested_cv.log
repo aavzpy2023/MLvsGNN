@@ -1,0 +1,106 @@
+=== START LOG: 17_dnn_nested_cv.py [2026-11-23 11:12:08] ===
+
+=========================================================================================================
+17_dnn_nested_cv.py — Original deep network on the shared outer folds (split: random, TensorFlow environment)
+=========================================================================================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  The original study scored its network once, on one random 15% test set. Here the same network,
+  with the same         descriptors, preprocessing and training settings, is scored on the 25
+  outer folds used for every other model of this         study, so that its accuracy can be
+  compared with theirs fold by fold. Two versions are run: the baseline network on         all
+  descriptors, and the complete original pipeline (descriptor selection by importance plus noisy
+  copies of the         training molecules). In both, nothing about a test fold is used before
+  that fold is scored.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Original repository: /home/andrey/Projects/__GITHUB__aavzpy2023/karimova_pIC50_paper (commit 70e944619d0eb964bc8b4ef831bb27f12160d33c)
+  50 fold x model tasks to run (0 already in the checkpoint)
+  12 workers x 4 threads
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:87: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(upper=self.right_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:87: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(upper=self.right_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:87: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(upper=self.right_tail_caps_[feature])
+  fold  9 dnn_full     R2=0.4754 MAE=0.5516 features=959 clipped=1 (1419s)
+  fold  8 dnn_full     R2=0.8190 MAE=0.3811 features=943 clipped=0 (1471s)
+  fold 11 dnn_full     R2=0.7637 MAE=0.4373 features=864 clipped=0 (1480s)
+  fold  3 dnn_full     R2=0.6925 MAE=0.4985 features=832 clipped=0 (1496s)
+  fold  7 dnn_full     R2=0.7881 MAE=0.4313 features=851 clipped=0 (1507s)
+  fold  0 dnn_full     R2=0.6932 MAE=0.4982 features=1026 clipped=0 (1520s)
+  fold  4 dnn_full     R2=0.7299 MAE=0.4847 features=959 clipped=0 (1540s)
+  fold  1 dnn_full     R2=0.8094 MAE=0.3835 features=844 clipped=0 (1581s)
+  fold  2 dnn_full     R2=0.5712 MAE=0.4910 features=935 clipped=1 (1599s)
+  fold  5 dnn_full     R2=0.7717 MAE=0.4650 features=997 clipped=0 (1620s)
+  fold 10 dnn_full     R2=0.6184 MAE=0.5181 features=949 clipped=0 (1632s)
+  fold  6 dnn_full     R2=0.6839 MAE=0.4842 features=984 clipped=0 (1684s)
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+/home/andrey/anaconda3/envs/karimova_repro/lib/python3.12/site-packages/feature_engine/outliers/base_outlier.py:90: FutureWarning: Downcasting behavior in Series and DataFrame methods 'where', 'mask', and 'clip' is deprecated. In a future version this will not infer object dtypes or cast all-round floats to integers. Instead call result.infer_objects(copy=False) for object inference, or cast round floats explicitly. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X[feature] = X[feature].clip(lower=self.left_tail_caps_[feature])
+  fold 12 dnn_full     R2=0.6580 MAE=0.5087 features=864 clipped=0 (1493s)
+  fold 13 dnn_full     R2=0.6401 MAE=0.4442 features=914 clipped=1 (1486s)
+  fold 14 dnn_full     R2=0.7736 MAE=0.4377 features=272 clipped=0 (1486s)
+  fold 15 dnn_full     R2=0.7952 MAE=0.4388 features=986 clipped=0 (1514s)
+  fold 17 dnn_full     R2=0.7473 MAE=0.4543 features=873 clipped=0 (1551s)
+  fold  2 dnn_baseline R2=0.7723 MAE=0.4555 features=1835 clipped=0 (231s)
+  fold  1 dnn_baseline R2=0.8162 MAE=0.3893 features=1840 clipped=0 (281s)
+  fold 18 dnn_full     R2=0.7668 MAE=0.4323 features=981 clipped=0 (1712s)
+  fold 20 dnn_full     R2=0.7040 MAE=0.5068 features=897 clipped=0 (1657s)
+  fold 23 dnn_full     R2=0.5788 MAE=0.4461 features=880 clipped=1 (1586s)
+  fold 16 dnn_full     R2=0.7061 MAE=0.4597 features=542 clipped=0 (1764s)
+  fold 19 dnn_full     R2=0.6968 MAE=0.5071 features=902 clipped=0 (1693s)
+  fold  0 dnn_baseline R2=0.6653 MAE=0.5016 features=1833 clipped=0 (317s)
+  fold 21 dnn_full     R2=0.7474 MAE=0.5078 features=993 clipped=0 (1663s)
+  fold 22 dnn_full     R2=0.6626 MAE=0.5140 features=879 clipped=0 (1705s)
+  fold  3 dnn_baseline R2=0.7064 MAE=0.4954 features=1840 clipped=0 (333s)
+  fold  4 dnn_baseline R2=0.5080 MAE=0.5397 features=1837 clipped=1 (252s)
+  fold  6 dnn_baseline R2=0.6357 MAE=0.5154 features=1837 clipped=0 (253s)
+  fold  5 dnn_baseline R2=0.7365 MAE=0.4959 features=1844 clipped=0 (264s)
+  fold 10 dnn_baseline R2=0.5986 MAE=0.5494 features=1845 clipped=0 (243s)
+  fold 11 dnn_baseline R2=0.5261 MAE=0.4937 features=1844 clipped=1 (252s)
+  fold  7 dnn_baseline R2=0.8191 MAE=0.4270 features=1840 clipped=0 (287s)
+  fold  8 dnn_baseline R2=0.7734 MAE=0.4189 features=1831 clipped=0 (277s)
+  fold 12 dnn_baseline R2=0.6722 MAE=0.5134 features=1838 clipped=0 (279s)
+  fold  9 dnn_baseline R2=0.4584 MAE=0.5783 features=1841 clipped=1 (293s)
+  fold 13 dnn_baseline R2=0.6033 MAE=0.4685 features=1831 clipped=1 (266s)
+  fold 14 dnn_baseline R2=0.7265 MAE=0.4917 features=1837 clipped=0 (272s)
+  fold 15 dnn_baseline R2=0.5833 MAE=0.4976 features=1835 clipped=1 (247s)
+  fold 19 dnn_baseline R2=0.6728 MAE=0.5235 features=1836 clipped=0 (243s)
+  fold 21 dnn_baseline R2=0.6965 MAE=0.5636 features=1846 clipped=0 (224s)
+  fold 20 dnn_baseline R2=0.6862 MAE=0.5097 features=1843 clipped=0 (231s)
+  fold 18 dnn_baseline R2=0.7495 MAE=0.4488 features=1838 clipped=0 (268s)
+  fold 16 dnn_baseline R2=0.7289 MAE=0.4551 features=1853 clipped=0 (283s)
+  fold 23 dnn_baseline R2=0.6499 MAE=0.4675 features=1839 clipped=0 (252s)
+  fold 17 dnn_baseline R2=0.7360 MAE=0.4628 features=1840 clipped=0 (317s)
+  fold 22 dnn_baseline R2=0.6550 MAE=0.5328 features=1832 clipped=0 (287s)
+  fold 24 dnn_baseline R2=0.5507 MAE=0.4666 features=1842 clipped=1 (267s)
+  fold 24 dnn_full     R2=0.5701 MAE=0.4352 features=891 clipped=1 (1724s)
+  dnn_baseline 25 folds | R2 = 0.6691 ± 0.0944 | MAE = 0.4905 | clipped predictions: 6 -> /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/17_dnn_baseline_fold_scores.csv
+  dnn_full     25 folds | R2 = 0.6985 ± 0.0865 | MAE = 0.4687 | clipped predictions: 5 -> /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/17_dnn_full_fold_scores.csv
+  4641s
+
+=== END LOG: 17_dnn_nested_cv.py [EXIT CODE: 0] ===
+

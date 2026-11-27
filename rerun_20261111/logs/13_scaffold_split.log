@@ -1,0 +1,231 @@
+=== START LOG: 13_scaffold_split.py [2026-11-23 13:46:17] ===
+
+=========================================================================================================
+13_scaffold_split.py — Performance under scaffold-grouped outer folds
+=========================================================================================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Random folds put close analogs of the same chemical series in both the training and the test
+  part, which can make a         model look better than it would be on a new series. The scaffold
+  runs (SC01, SC09, SC17, SC19) repeated the benchmark         with folds that keep every Bemis-
+  Murcko scaffold in a single fold, for the four classical representations and for the
+  neural models. This step puts every scaffold result next to its random-fold result, compares the
+  classical         representations with each other on the scaffold folds, and tests each neural
+  model against them. The scaffold results         are expected to be lower; the question is
+  whether the comparisons change.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPORT] Scaffold table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/scaffold_table.tex
+                   random_R2_mean  random_R2_std  random_MAE_mean  scaffold_R2_mean  scaffold_R2_std  scaffold_MAE_mean  drop_R2
+Morgan                     0.7485         0.0453           0.4589            0.5949           0.0747             0.6083   0.1536
+RdkitTwoD                  0.7068         0.0525           0.4914            0.5032           0.1142             0.6744   0.2036
+RdkitTwoDFp                0.7473         0.0494           0.4551            0.5661           0.0873             0.6315   0.1812
+RdkitTwoDThreeDFp          0.7477         0.0483           0.4557            0.5695           0.0858             0.6293   0.1782
+Gnn                        0.7034         0.0495           0.4942            0.5009           0.1089             0.6629   0.2025
+DnnBase                    0.6691         0.0944           0.4905            0.4998           0.1402             0.6294   0.1693
+DnnFull                    0.6985         0.0865           0.4687            0.5506           0.1306             0.6014   0.1479
+DmpnnEns                   0.7208         0.0495           0.4795            0.5374           0.0987             0.6402   0.1834
+Chemeleon                  0.7406         0.0431           0.4650            0.5925           0.0789             0.6061   0.1480
+
+Classical representations against each other on the scaffold folds:
+Metric          A            B  mean_diff_a_minus_b       t  p_raw  p_holm
+  RTwo     morgan      rdkit2d               0.0916  2.3457 0.0276  0.1420
+  RTwo     morgan   rdkit2d_fp               0.0288  1.3419 0.1922  0.5766
+  RTwo     morgan rdkit2d3d_fp               0.0254  1.2703 0.2162  0.5766
+  RTwo    rdkit2d   rdkit2d_fp              -0.0628 -2.3071 0.0300  0.1420
+  RTwo    rdkit2d rdkit2d3d_fp              -0.0663 -2.4159 0.0237  0.1420
+  RTwo rdkit2d_fp rdkit2d3d_fp              -0.0034 -0.5056 0.6177  0.6177
+   Mae     morgan      rdkit2d              -0.0661 -2.3035 0.0302  0.1813
+   Mae     morgan   rdkit2d_fp              -0.0232 -1.3381 0.1934  0.5802
+   Mae     morgan rdkit2d3d_fp              -0.0210 -1.2997 0.2061  0.5802
+   Mae    rdkit2d   rdkit2d_fp               0.0429  2.0694 0.0494  0.2200
+   Mae    rdkit2d rdkit2d3d_fp               0.0451  2.1258 0.0440  0.2200
+   Mae rdkit2d_fp rdkit2d3d_fp               0.0022  0.3781 0.7087  0.7087
+
+Neural models against the classical representations on the scaffold folds (Holm within metric):
+    model Metric    Classical  mean_diff_model_minus_classical  p_holm  p_equiv
+      Gnn   RTwo       morgan                          -0.0939  0.1098   0.8584
+      Gnn   RTwo      rdkit2d                          -0.0023  0.9638   0.1750
+      Gnn   RTwo   rdkit2d_fp                          -0.0651  0.4070   0.6272
+      Gnn   RTwo rdkit2d3d_fp                          -0.0686  0.4070   0.6601
+      Gnn    Mae       morgan                           0.0546  0.2209   0.5664
+      Gnn    Mae      rdkit2d                          -0.0115  0.9518   0.1428
+      Gnn    Mae   rdkit2d_fp                           0.0314  0.9518   0.2961
+      Gnn    Mae rdkit2d3d_fp                           0.0336  0.9518   0.3112
+  DnnBase   RTwo       morgan                          -0.0950  0.3532   0.7960
+  DnnBase   RTwo      rdkit2d                          -0.0034  0.9539   0.2171
+  DnnBase   RTwo   rdkit2d_fp                          -0.0662  0.6058   0.6180
+  DnnBase   RTwo rdkit2d3d_fp                          -0.0697  0.6058   0.6429
+  DnnBase    Mae       morgan                           0.0210  1.0000   0.1572
+  DnnBase    Mae      rdkit2d                          -0.0451  0.2795   0.4186
+  DnnBase    Mae   rdkit2d_fp                          -0.0022  1.0000   0.0301
+  DnnBase    Mae rdkit2d3d_fp                           0.0001  1.0000   0.0255
+  DnnFull   RTwo       morgan                          -0.0443  1.0000   0.4564
+  DnnFull   RTwo      rdkit2d                           0.0474  1.0000   0.4812
+  DnnFull   RTwo   rdkit2d_fp                          -0.0155  1.0000   0.2483
+  DnnFull   RTwo rdkit2d3d_fp                          -0.0189  1.0000   0.2683
+  DnnFull    Mae       morgan                          -0.0070  0.7818   0.0482
+  DnnFull    Mae      rdkit2d                          -0.0731  0.0316   0.8154
+  DnnFull    Mae   rdkit2d_fp                          -0.0302  0.5655   0.1912
+  DnnFull    Mae rdkit2d3d_fp                          -0.0279  0.5655   0.1678
+ DmpnnEns   RTwo       morgan                          -0.0574  0.3337   0.5914
+ DmpnnEns   RTwo      rdkit2d                           0.0342  0.9698   0.3292
+ DmpnnEns   RTwo   rdkit2d_fp                          -0.0286  0.9698   0.2674
+ DmpnnEns   RTwo rdkit2d3d_fp                          -0.0321  0.9698   0.2890
+ DmpnnEns    Mae       morgan                           0.0318  0.7624   0.2249
+ DmpnnEns    Mae      rdkit2d                          -0.0343  0.7624   0.2760
+ DmpnnEns    Mae   rdkit2d_fp                           0.0086  1.0000   0.0745
+ DmpnnEns    Mae rdkit2d3d_fp                           0.0109  1.0000   0.0771
+Chemeleon   RTwo       morgan                          -0.0023  1.0000   0.0560
+Chemeleon   RTwo      rdkit2d                           0.0893  0.1355   0.8340
+Chemeleon   RTwo   rdkit2d_fp                           0.0265  1.0000   0.2186
+Chemeleon   RTwo rdkit2d3d_fp                           0.0230  1.0000   0.1862
+Chemeleon    Mae       morgan                          -0.0023  0.9239   0.0262
+Chemeleon    Mae      rdkit2d                          -0.0684  0.0773   0.7466
+Chemeleon    Mae   rdkit2d_fp                          -0.0255  0.8942   0.1577
+Chemeleon    Mae rdkit2d3d_fp                          -0.0232  0.8942   0.1418
+[EXPORT] Scaffold pairwise table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/scaffold_pairwise_table.tex
+[13:46:24] Can't kekulize mol.  Unkekulized atoms: 8 12
+[13:46:24] Can't kekulize mol.  Unkekulized atoms: 16 20
+[13:46:24] Can't kekulize mol.  Unkekulized atoms: 16 20
+[13:46:24] Can't kekulize mol.  Unkekulized atoms: 5 9
+[13:46:24] Can't kekulize mol.  Unkekulized atoms: 16 20
+[13:46:24] Can't kekulize mol.  Unkekulized atoms: 16 20
+[13:46:27] Tautomer enumeration stopped at 162 tautomers: max transforms reached
+[13:46:29] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:29] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:46:29] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 5 10
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 5 10
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 5 10
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 5 10
+[13:46:30] Can't kekulize mol.  Unkekulized atoms: 5 10
+[13:46:31] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:31] Can't kekulize mol.  Unkekulized atoms: 5 10
+[13:46:31] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:31] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:31] Can't kekulize mol.  Unkekulized atoms: 1 5
+[13:46:34] Can't kekulize mol.  Unkekulized atoms: 1 2 5 20 22 23
+[13:46:34] Can't kekulize mol.  Unkekulized atoms: 5 20 22 23
+[13:46:34] Can't kekulize mol.  Unkekulized atoms: 2 3 5 20 22 23
+[13:46:34] Can't kekulize mol.  Unkekulized atoms: 12 14 15 18 19 21
+[13:46:34] Can't kekulize mol.  Unkekulized atoms: 12 14 15 16 18 21
+[13:46:34] Can't kekulize mol.  Unkekulized atoms: 12 14 15 21
+[13:46:40] Tautomer enumeration stopped at 165 tautomers: max transforms reached
+[13:46:45] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:45] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:45] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:45] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:45] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:45] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:46] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:46] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:46] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:46] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:48] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:49] Can't kekulize mol.  Unkekulized atoms: 26 30
+[13:46:50] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:50] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:50] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:50] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:50] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:50] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 24 28
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 24 28
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:54] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:55] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:56] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:57] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:57] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:57] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:57] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:46:58] Can't kekulize mol.  Unkekulized atoms: 1 2 5 17 19 20
+[13:46:58] Can't kekulize mol.  Unkekulized atoms: 5 17 19 20
+[13:46:58] Can't kekulize mol.  Unkekulized atoms: 2 3 5 17 19 20
+[13:46:59] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:47:00] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:47:00] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:47:00] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:47:00] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:47:00] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:47:03] Tautomer enumeration stopped at 166 tautomers: max transforms reached
+[13:47:07] Tautomer enumeration stopped at 164 tautomers: max transforms reached
+[13:47:08] Tautomer enumeration stopped at 188 tautomers: max transforms reached
+[13:47:10] Can't kekulize mol.  Unkekulized atoms: 3 8
+[13:47:10] Can't kekulize mol.  Unkekulized atoms: 4 9
+[13:47:13] Tautomer enumeration stopped at 210 tautomers: max transforms reached
+[13:47:14] Tautomer enumeration stopped at 166 tautomers: max transforms reached
+
+Scaffold fold composition: sizes 155-183, mean pIC50 5.92-6.91 across 25 folds
+[EXPORT] 306 LaTeX variables saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/scaffold_variables.tex
+[DONE] 13_scaffold_split.py complete.
+
+=== END LOG: 13_scaffold_split.py [EXIT CODE: 0] ===
+

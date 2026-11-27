@@ -1,0 +1,42 @@
+=== START LOG: 19_gnn_strong_baselines.py [2026-11-16 14:30:33] ===
+
+=========================================================================================================
+19_gnn_strong_baselines.py — Stronger neural baselines on the shared outer folds
+=========================================================================================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  The graph network of steps 09 and 12 was trained from scratch, one network per fold. A fair
+  objection is that a         stronger neural model might have matched the classical ensembles.
+  This step tries four: an average of five graph         networks, a graph network that also
+  receives the RDKit descriptors, a graph network that starts from CheMeleon (a         model
+  pretrained on about a million PubChem molecules), and a plain neural network on the Morgan
+  fingerprints. All         are scored on the same 25 folds as every other model and compared with
+  the same corrected tests.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1 variant x fold tasks to run (99 already in the checkpoint)
+  1 workers x 4 threads
+Seed set to 60
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+/home/andrey/anaconda3/envs/mlvsgnn_repro/lib/python3.11/site-packages/lightning/pytorch/trainer/configuration_validator.py:70: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
+Loading `train_dataloader` to estimate number of stepping batches.
+/home/andrey/anaconda3/envs/mlvsgnn_repro/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'train_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=47` in the `DataLoader` to improve performance.
+Intel oneMKL WARNING: Support of Intel(R) Advanced Vector Extensions (Intel(R) AVX) enabled only processors has been deprecated. Intel oneAPI Math Kernel Library will use Intel(R) Streaming SIMD Extensions 4.2 (Intel(R) SSE4.2) instructions instead.
+`Trainer.fit` stopped: `max_epochs=100` reached.
+/home/andrey/anaconda3/envs/mlvsgnn_repro/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'predict_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=47` in the `DataLoader` to improve performance.
+  dmpnn_rdkit  fold 18 R2=0.7490 MAE=0.4580 (250s)
+  mlp_ecfp     R2 = 0.6845 ± 0.0427 | MAE = 0.5292 | vs default D-MPNN dR2 = -0.019 (p = 0.445)
+  dmpnn_ens5   R2 = 0.7208 ± 0.0495 | MAE = 0.4795 | vs default D-MPNN dR2 = +0.017 (p = 0.242)
+  dmpnn_rdkit  R2 = 0.7035 ± 0.0500 | MAE = 0.5056 | vs default D-MPNN dR2 = +0.000 (p = 0.999)
+  chemeleon    R2 = 0.7406 ± 0.0431 | MAE = 0.4650 | vs default D-MPNN dR2 = +0.037 (p = 0.028)
+[EXPORT] Strong-baseline table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/strong_baselines_table.tex
+[EXPORT] Strong pairwise table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/strong_pairwise_table.tex
+[EXPORT] D-MPNN pairwise table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/gnn_pairwise_table.tex
+[EXPORT] Tuned configuration table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/gnn_tuned_config_table.tex
+[EXPORT] 214 LaTeX variables saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/gnn_strong_variables.tex
+
+=== END LOG: 19_gnn_strong_baselines.py [EXIT CODE: 0] ===
+

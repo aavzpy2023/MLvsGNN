@@ -1,0 +1,87 @@
+=== START LOG: 06_redocking_validation.py [2026-11-15 05:48:02] ===
+
+================================================================================
+REDOCKING VALIDATION PIPELINE — Crystal Ligand Re-Docking
+Timestamp: 2026-11-15 05:48:02
+Receptor setup: Chain B (DHFR active site) of PDB 6AOG
+================================================================================
+Target Criterion: heavy-atom RMSD < 2.0 Å = Protocol Validated
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Before trusting docking scores for new drugs, we check that the docking software can reproduce a
+  known answer. The         crystal structure 6AOG contains the real inhibitor pyrimethamine (CP6)
+  bound to the TgDHFR active site. We         take that ligand out, place it back with AutoDock
+  Vina (a physics-based scoring program that searches positions and         orientations of a
+  molecule inside a search box), and compare where Vina puts it with where it sits in the crystal.
+  Pass criterion: the heavy-atom RMSD between the docked pose and the crystal ligand must be below
+  2.0 Å         (1 Å = 0.1 nm, about one bond length), which also checks the orientation of the
+  ligand. The distance between the two         geometric centres is reported as well, but note
+  that the search box is centred on the crystal ligand.
+  The same search box (centre and size in paths_config.py) is then reused for all FDA drugs in
+  step 07.         Binding affinity is in kcal/mol: more negative = predicted tighter binding.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[1/4] EXTRACTING CRYSTAL LIGAND (CP6)
+  [+] Chain B extracted: 17 heavy atoms detected.
+  [+] Centroid calculated (Active Site Center): [  3.689  39.992 -62.818]
+  [CHECK] Distance between this centroid and the screening box center in paths_config.py (used by step 07): 0.001 A
+
+  [NOTE] Active site center for chain B: [3.689, 39.992, -62.818]
+  [NOTE] (Original script used average of both chains: [17.394, 68.757, -68.051])
+  [NOTE] Re-running docking procedure with the corrected specific center.
+  [+] Extraction completed in 0.00s
+
+[2/4] LIGAND PREPARATION AND CONVERSION
+  [+] Crystal ligand PDB successfully written to: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/receptor/crystal_ligand.pdb
+[RDKit] WARNING:[05:48:02] WARNING: More than one matching pattern found - picking one
+[RDKit] WARNING:
+  [+] Ligand successfully converted to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/receptor/crystal_ligand.pdbqt via RDKit + Meeko.
+  [+] Preparation completed in 0.53s
+
+[3/4] AUTODOCK VINA REDOCKING
+  [-] Re-docking ligand 'CP6' into chain 'B'...
+  [-] Grid Center: [3.689, 39.992, -62.818] | Box Size: 20.0Å | Exhaustiveness: 32
+Computing Vina grid ... done.
+WARNING: At low exhaustiveness, it may be impossible to utilize all CPUs.
+Performing docking (random seed: 42) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -7.629          0          0
+  [+] Docking completed in 6.35s
+  [+] Best Pose Binding Affinity: -7.629 kcal/mol
+
+[4/4] VALIDATION RESULT
+--------------------------------------------------------------------------------
+  [-] Crystal Reference Centroid : [  3.689  39.992 -62.818]
+  [-] Docked Output Centroid     : [  3.932  39.737 -62.855]
+  [>] Calculated Centroid Distance: 0.354 Å
+  [>] Heavy-atom RMSD (symmetry-aware): 1.110 Å
+--------------------------------------------------------------------------------
+  [SUCCESS] ✓ PROTOCOL VALIDATED
+
+  [DRAFT] SUGGESTED METHODS SENTENCE FOR MANUSCRIPT:
+  "Docking protocol validation was performed by re-docking
+  pyrimethamine (CP6, PDB: 6AOG, chain B)
+  into the TgDHFR active site. The top-ranked pose reproduced
+  the crystallographic binding mode with a heavy-atom RMSD
+  of 1.11 Å (threshold: 2.0 Å)."
+
+  [IMPORTANT WARNING]: The corrected active site center
+  for the DHFR site (chain B) is [3.689, 39.992, -62.818].
+  Ensure CENTER_X/Y/Z in paths_config.py (used by 07_molecular_docking.py) match this center.
+
+  [+] LaTeX variable definitions saved to: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/redocking_variables.tex
+================================================================================
+[DONE] Redocking Validation Pipeline completed in 6.90s.
+       Logs saved in: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/logs/06_redocking_validation.log
+================================================================================
+
+=== END LOG: 06_redocking_validation.py [EXIT CODE: 0] ===
+

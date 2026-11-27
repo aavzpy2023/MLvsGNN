@@ -1,0 +1,65 @@
+=== START LOG: 02_statistical_tests.py [2026-11-14 11:03:25] ===
+
+2026-11-14 11:03:26,539 | INFO | ================================================================================
+2026-11-14 11:03:26,539 | INFO | 02_statistical_tests.py — Nadeau-Bengio Variance Correction Test
+2026-11-14 11:03:26,539 | INFO | ================================================================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Step 01 produced one error value (MAE, in pIC50 units) for every test fold, for each way of
+  describing the molecules         (Morgan fingerprints vs. RDKit 2D + 3D descriptors +
+  fingerprints). This step asks a single question: is the difference         between those two
+  descriptions real, or could it be just luck of how the compounds were split into folds?
+  The test used is a paired t-test with the Nadeau-Bengio correction. A plain t-test would be
+  over-confident here because         the folds share most of their training compounds (they are
+  not independent); the correction widens the uncertainty to         compensate.
+  How to read the result: p < 0.05 means the two descriptions truly differ in accuracy; p >= 0.05
+  means we cannot claim         one is better than the other, and the simpler/cheaper one (Morgan)
+  is then the reasonable choice.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-11-14 11:03:26,539 | INFO | Loading nested CV results from: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/01_nested_cv_checkpoint.csv
+2026-11-14 11:03:26,544 | INFO | Total records loaded: 100. Available modes: ['morgan', 'rdkit2d', 'rdkit2d_fp', 'rdkit2d3d_fp']
+2026-11-14 11:03:26,544 | INFO | Extracting performance metrics for 'morgan' and 'rdkit2d3d_fp' modes...
+2026-11-14 11:03:26,546 | INFO | Data points extracted: 25 outer folds per mode.
+2026-11-14 11:03:26,546 | INFO | Morgan MAE Distribution     -> Mean: 0.4589 | Std: 0.0351 | Min: 0.3958 | Max: 0.5312
+2026-11-14 11:03:26,546 | INFO | 2D/3D/FP MAE Distribution -> Mean: 0.4557 | Std: 0.0332 | Min: 0.3911 | Max: 0.5240
+2026-11-14 11:03:26,546 | INFO | Initializing Nadeau-Bengio variance correction calculations...
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] How to read the numbers below
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Mean difference in MAE (Morgan minus 2D/3D/FP) = +0.0032 pIC50 units. A negative value means
+  Morgan makes smaller         errors on average. For scale: 0.3 pIC50 units is roughly a 2-fold
+  change in potency (IC50).
+  The t-statistic is the mean difference divided by its corrected uncertainty; |t| around 2 or
+  more usually gives p < 0.05.         Only 25 folds are compared, so the test has limited power
+  to detect small differences.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-11-14 11:03:26,547 | INFO | --------------------------------------------------------------------------------
+2026-11-14 11:03:26,547 | INFO | Nadeau-Bengio Corrected Paired t-test Results:
+2026-11-14 11:03:26,547 | INFO |   t-statistic = 0.310
+2026-11-14 11:03:26,547 | INFO |   p-value     = 0.7593
+2026-11-14 11:03:26,547 | INFO | --------------------------------------------------------------------------------
+2026-11-14 11:03:26,547 | INFO | TEST CONCLUSION: No statistically significant difference between Morgan and 2D/3D/FP representations (p >= 0.05).
+[EXPORT] Pairwise table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/pairwise_nb_table.tex
+2026-11-14 11:03:26,580 | INFO | All-pairs Nadeau-Bengio tests (Holm-adjusted within each metric) saved to: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/results/02_pairwise_nb_tests.csv
+2026-11-14 11:03:26,587 | INFO | 
+Metric          A            B  mean_diff_A_minus_B       t      p  ci90_low  ci90_high  equiv_margin  p_equiv  p_holm
+  RTwo     morgan      rdkit2d               0.0417  2.5315 0.0183    0.0135     0.0699          0.05   0.3091  0.0733
+  RTwo     morgan   rdkit2d_fp               0.0012  0.1139 0.9102   -0.0173     0.0197          0.05   0.0001  1.0000
+  RTwo     morgan rdkit2d3d_fp               0.0008  0.0733 0.9421   -0.0169     0.0184          0.05   0.0000  1.0000
+  RTwo    rdkit2d   rdkit2d_fp              -0.0405 -3.7560 0.0010   -0.0589    -0.0220          0.05   0.1922  0.0058
+  RTwo    rdkit2d rdkit2d3d_fp              -0.0409 -3.5296 0.0017   -0.0608    -0.0211          0.05   0.2209  0.0086
+  RTwo rdkit2d_fp rdkit2d3d_fp              -0.0005 -0.1328 0.8955   -0.0066     0.0057          0.05   0.0000  1.0000
+   MAE     morgan      rdkit2d              -0.0324 -2.0815 0.0482   -0.0591    -0.0058          0.05   0.1352  0.1929
+   MAE     morgan   rdkit2d_fp               0.0038  0.3768 0.7096   -0.0135     0.0211          0.05   0.0001  1.0000
+   MAE     morgan rdkit2d3d_fp               0.0032  0.3136 0.7565   -0.0142     0.0206          0.05   0.0001  1.0000
+   MAE    rdkit2d   rdkit2d_fp               0.0362  4.1449 0.0004    0.0213     0.0512          0.05   0.0643  0.0022
+   MAE    rdkit2d rdkit2d3d_fp               0.0356  3.6530 0.0013    0.0189     0.0523          0.05   0.0765  0.0063
+   MAE rdkit2d_fp rdkit2d3d_fp              -0.0006 -0.1389 0.8907   -0.0083     0.0071          0.05   0.0000  1.0000
+2026-11-14 11:03:26,587 | INFO | Writing statistical variables to LaTeX file: /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111/latex/nadeau_bengio_variables.tex
+2026-11-14 11:03:26,589 | INFO | LaTeX variable export completed successfully.
+
+=== END LOG: 02_statistical_tests.py [EXIT CODE: 0] ===
+

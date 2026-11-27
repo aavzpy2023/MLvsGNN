@@ -1,0 +1,48 @@
+diff --git a/run_pipeline.py b/run_pipeline.py
+index f852922..2f36162 100644
+--- a/run_pipeline.py
++++ b/run_pipeline.py
+@@ -31,7 +31,8 @@ from importlib import metadata
+ ROOT = os.path.dirname(os.path.abspath(__file__))
+ # MLGNN_OUT_DIR redirects every output, as it does in paths_config, so that a reduced run (--quick) cannot overwrite
+ # the logs of the real one. A normal run never has it set: it is passed to the sensitivity and scaffold steps alone.
+-LOGS_DIR = os.path.join(os.environ.get("MLGNN_OUT_DIR") or ROOT, "logs")
++MAIN_OUT_DIR = os.environ.get("MLGNN_OUT_DIR") or ROOT
++LOGS_DIR = os.path.join(MAIN_OUT_DIR, "logs")
+ os.makedirs(LOGS_DIR, exist_ok=True)
+ 
+ PIPELINE = [
+@@ -92,8 +93,11 @@ SENSITIVITY = [
+ # Scaffold-split robustness: the classical ensembles of the four representations (01) and the default D-MPNN (09) are re-run on scaffold-grouped
+ # outer folds, writing to scaffold/; step 13 summarizes the comparison with the random folds.
+ SCAFFOLD_DIR = os.environ.get("MLGNN_SCAFFOLD_DIR") or os.path.join(ROOT, "scaffold")
++# MLGNN_MAIN_OUT_DIR: a variant step redirects its own outputs to a subfolder, but step 14's fold table, which holds
++# every split kind, is written once in the main folder of the run; SC17 reads the scaffold folds from there.
+ SCAFFOLD_ENV = {"MLGNN_OUT_DIR": SCAFFOLD_DIR, "MLGNN_SPLIT": "scaffold",
+-                "MLGNN_MODES": "morgan,rdkit2d,rdkit2d_fp,rdkit2d3d_fp"}
++                "MLGNN_MODES": "morgan,rdkit2d,rdkit2d_fp,rdkit2d3d_fp",
++                "MLGNN_MAIN_OUT_DIR": MAIN_OUT_DIR}
+ SCAFFOLD = [
+     ("SC01", "scripts/01_nested_cv_stacking.py", SCAFFOLD_ENV),
+     ("SC09", "scripts/09_gnn_baseline.py", SCAFFOLD_ENV),
+diff --git a/scripts/tf/17_dnn_nested_cv.py b/scripts/tf/17_dnn_nested_cv.py
+index 4008c92..52e73fe 100644
+--- a/scripts/tf/17_dnn_nested_cv.py
++++ b/scripts/tf/17_dnn_nested_cv.py
+@@ -19,11 +19,13 @@ import pandas as pd
+ 
+ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+-from paths_config import ROOT, RESULTS_DIR, LOGS_DIR, SPLIT_KIND, RANDOM_STATE
++from paths_config import OUT_ROOT, RESULTS_DIR, LOGS_DIR, SPLIT_KIND, RANDOM_STATE
+ from logger_utils import setup_logger, explain
+ 
+-# The fold table is always read from the main results folder (step 14 exports every split kind there)
+-FOLDS_CSV = os.path.join(ROOT, "results", "14_outer_folds.csv")
++# Step 14 exports every split kind to the main results folder of the run, so the scaffold variant, whose own outputs go
++# to a subfolder without a fold table, is told where that folder is through MLGNN_MAIN_OUT_DIR. Reading it from ROOT
++# instead made a run redirected with MLGNN_OUT_DIR score the published folds, not its own (fixed 2026-11-23).
++FOLDS_CSV = os.path.join(os.environ.get("MLGNN_MAIN_OUT_DIR") or OUT_ROOT, "results", "14_outer_folds.csv")
+ CHECKPOINT_CSV = os.path.join(RESULTS_DIR, "17_dnn_nested_cv_checkpoint.csv")
+ OOF_CSV = os.path.join(RESULTS_DIR, "17_dnn_oof_predictions.csv")
+ SCORES_CSV = {m: os.path.join(RESULTS_DIR, f"17_{m}_fold_scores.csv") for m in ("dnn_baseline", "dnn_full")}

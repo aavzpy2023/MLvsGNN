@@ -116,10 +116,6 @@ SKDEV_tree.txt
 /karimova2025.pdf
 /console_output.txt
 
-# Local-only files (third-party PDF, console dump)
-/karimova2025.pdf
-/console_output.txt
-
 # Local copies of the papers listed in scripts/qsartools/REFERENCES.md (publisher copyright; used to check the code)
 scripts/qsartools/references/
 
@@ -137,3 +133,21 @@ logs/*_build.log
 # tens of MB of them, and the next run supersedes it. The per-step logs in logs/*.log stay versioned, because those
 # are the record of what actually ran.
 logs/master_pipeline_*.log
+
+# Papers read while positioning this work: publisher copyright, not ours to redistribute (see papers_review in the
+# review notes). They are read, never cited from here.
+papers_review/
+
+# The internal peer review (reviewer seats, verification, referee report). Working material for the authors, not
+# part of the replication package, and it names defects of drafts that no longer exist.
+peer_review_myself/
+
+# The re-run of 2026-11-11, whose outputs were promoted into results/, latex/ and figures/. Its own results/ copy
+# would duplicate what is already versioned, so only the record of how the execution went is published: the
+# provenance (launch commit, dirty-tree diff, mid-run patches with their reason, master logs of each resumption)
+# and the per-step logs.
+rerun_20261111/*
+!rerun_20261111/provenance/
+!rerun_20261111/logs/
+# A snapshot of the outputs as they stood before promotion: superseded by what was promoted, and 20 MB.
+rerun_20261111/provenance/pre_promotion_*.tar.gz

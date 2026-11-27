@@ -1,0 +1,32 @@
+started           : 2026-11-11T23:38:28-03:00
+HEAD              : 21183ec94f312aa7bfef344ca64781691ce6db13
+working tree dirty: see working_tree.diff and untracked.txt
+profile           : workstation
+out dir           : /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/rerun_20261111
+tf python         : /home/andrey/anaconda3/envs/karimova_repro/bin/python
+
+amended 2026-11-12 (while step 01 was running, which reads the code of each step as it starts it):
+  - holdout_split now takes `groups`; steps 04, 05 and 14 pass fingerprint_groups(smiles), so the 15 % hold-out
+    groups molecules sharing a feature vector (was: 3 straddling pairs; now 0). Steps 04/05/14 of THIS run use it.
+  - the "8.2 times the cost" claim was removed from the abstract, Results, Discussion and Conclusions; the
+    ChemeleonCostFactor macro is still exported, now uncited, and the core-minutes macros arrive with this run.
+  working_tree.diff and untracked.txt were refreshed at this point.
+EXIT=1 finished 2026-11-16T01:38:31-03:00
+resumed           : 2026-11-16T14:30:33-03:00 --from 19 (HEAD 21183ec, tracked diff unchanged since launch)
+EXIT=1 finished 2026-11-21T21:18:21-03:00
+resumed           : 2026-11-22T21:10:45-03:00 --from 21 (HEAD 21183ec)
+  code change since launch: step 21 isolates only the chemprop training in a child process, and
+  qsartools/parallel.run_tasks documents why; diff in provenance/step21_fix.diff. No other step is touched,
+  and step 21 had produced no output before this change.
+  MACROS.md backed up to provenance/MACROS.md.before_resume21 (step 11 writes it to the project root even
+  when MLGNN_OUT_DIR is set).
+EXIT=143 finished 2026-11-22T21:33:32-03:00
+resumed           : 2026-11-22T21:34:11-03:00 --from 21, second leg (HEAD 21183ec)
+  step 21 now allows 8 attempts for the chemprop training (two SIGILLs in a row were observed on the first
+  target); CHEMBL2835_Ki is already in the checkpoint and is skipped. Diff in provenance/step21_fix.diff.
+EXIT=0 finished 2026-11-23T05:02:45-03:00
+resumed           : 2026-11-23T11:12:08-03:00 --only 17 18 SC17 13 figures 11 (HEAD 0e63ba7)
+  reason: steps 17 and SC17 had scored the published folds (859 cpds) because the fold table was read from
+  ROOT/results. Fixed by MLGNN_MAIN_OUT_DIR; stale outputs moved to provenance/stale_step17_prefix_folds/.
+  Diff in provenance/dnn_folds_fix.diff.
+EXIT=0 finished 2026-11-23T13:47:43-03:00

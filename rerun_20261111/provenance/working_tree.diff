@@ -1,0 +1,1321 @@
+diff --git a/README.md b/README.md
+index 1ccce2e..64ca15e 100644
+--- a/README.md
++++ b/README.md
+@@ -122,7 +122,7 @@ The pipeline is dominated by a handful of steps. Measured here, from scratch:
+ | 01 | Nested CV, 4 representations x 25 outer folds, 41 stacking candidates per inner loop | ~46 h |
+ | S01 | Step 01 re-run on the set that keeps the 2 extreme pIC50 values (`sensitivity/`) | ~57 h |
+ | SC01 | Step 01 on scaffold-grouped outer folds (`scaffold/`) | ~56 h |
+-| 03 | Y-randomization, 4 tests x 100 permutations, selection repeated inside every permutation | ~19 h |
++| 03 | Y-randomization, 4 tests x 100 permutations, bit selection repeated inside every permutation (the architecture is the deployed one and is not searched again) | ~19 h |
+ | 12 | D-MPNN with a hyperparameter search inside every outer fold | ~15 h of worker time |
+ | SC19 | Pretrained graph networks (CheMeleon, D-MPNN ensemble) on scaffold folds | ~12 h |
+ | 16, 17, SC17 | TensorFlow audit of the original network (leakage ladder, nested CV) | ~1.5 h each |
+@@ -159,8 +159,8 @@ If you reproduce this pipeline on different hardware, expect small variation in
+ | File | Description |
+ | :--- | :--- |
+ | `data/V2-combined_bd_chmbl_unique.csv` | Training set: SMILES + pIC50 (TgDHFR inhibition), without the min/max pIC50 outliers (873 compounds); full version in `..._full.csv` (875) |
+-| `data/V2-combined_bd_chmbl_unique_dedup.csv` | Training set actually used by the pipeline (`TRAIN_FILE`), written by step 00 from `..._full.csv`: the 2 pIC50 values outside the Tukey fences (Q1 - 1.5 IQR, Q3 + 1.5 IQR; listed in `..._outliers.csv`) removed, then 14 duplicate structures by canonical SMILES collapsed (859). Collapsed records, with the kept/removed flag, in `..._duplicates.csv` |
+-| `data/V2-combined_bd_chmbl_unique_dedup_with_outliers.csv` | Same as above but keeping the 2 extreme values (861); used only by the sensitivity steps S01/S02 |
++| `data/V2-combined_bd_chmbl_unique_dedup.csv` | Training set actually used by the pipeline (`TRAIN_FILE`), written by step 00 from `..._full.csv`: 1 record describing a mixture of two compounds dropped, the 2 pIC50 values outside the Tukey fences (Q1 - 1.5 IQR, Q3 + 1.5 IQR; listed in `..._outliers.csv`) removed, then the records that describe one compound after standardization collapsed to one row each — 42 groups, 45 rows, by the policy of `qsartools/standardize.py` rather than by the SMILES as supplied (827). Collapsed records, with the kept/removed flag and the averaged value, in `..._duplicates.csv` |
++| `data/V2-combined_bd_chmbl_unique_dedup_with_outliers.csv` | Same as above but keeping the 2 extreme values (829); used only by the sensitivity steps S01/S02 |
+ | `data/PubChem_FDA-approved_NoInorganics.csv` | FDA-approved compound library screened in step 05 |
+ | `data/herg.tab`, `data/caco2_wang.tab` | Local copies of the TDC hERG and Caco2-Wang datasets used in step 08 (PyTDC will use these local copies instead of downloading) |
+ 
+diff --git a/data/V2-combined_bd_chmbl_unique_dedup.csv b/data/V2-combined_bd_chmbl_unique_dedup.csv
+index 458a71a..5c9f213 100644
+--- a/data/V2-combined_bd_chmbl_unique_dedup.csv
++++ b/data/V2-combined_bd_chmbl_unique_dedup.csv
+@@ -56,11 +56,11 @@ cid,Smiles,Standard Value,pIC50 Value
+ 16110344.0,COc1cc(cc(OC)c1OC)[C@@H](C)C#Cc1c(C)nc(N)nc1N,1.4,8.853871964321762
+ 16110334.0,COc1cc(cc(OC)c1OC)[C@H](C)C#Cc1c(C)nc(N)nc1N,13.0,7.886056647693163
+ 10433577.0,Cc1c(Sc2ccc(cc2)C(=O)N[C@@H](CCC(O)=O)C(O)=O)[nH]c2nc(N)nc(N)c12,985.0,6.006563769502388
+-10433635.0,Cc1c(Sc2ccc(cc2)C(=O)N[C@@H](CCC(O)=O)C(O)=O)[nH]c2nc(N)[nH]c(=O)c12,2900.0,5.537602002101044
+-443388.0,Nc1nc2ccc(CN(CC#C)c3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)cc2c(=O)[nH]1,233.75,6.631248380455444
++10433635.0,Cc1c(Sc2ccc(cc2)C(=O)N[C@@H](CCC(O)=O)C(O)=O)[nH]c2nc(N)[nH]c(=O)c12,2900.0,5.537602002050522
++443388.0,Nc1nc2ccc(CN(CC#C)c3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)cc2c(=O)[nH]1,233.75,6.56598724442204
+ 126941.0,CN(Cc1cnc2nc(N)nc(N)c2n1)c1ccc(cc1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,29.625,7.528341640981839
+-104758.0,CN(Cc1ccc2nc(C)[nH]c(=O)c2c1)c1ccc(s1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,1376.0,5.861381566100508
+-45040187.0,Nc1nc2[nH]cc(CCc3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c2c(=O)[nH]1,1666.6666666666667,5.778151250383644
++104758.0,CN(Cc1ccc2nc(C)[nH]c(=O)c2c1)c1ccc(s1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,1376.0,5.861381566050254
++45040187.0,Nc1nc2[nH]cc(CCc3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c2c(=O)[nH]1,1666.6666666666667,5.779676626191822
+ 24742034.0,Cc1cc2nc(N)[nH]c(=O)c2n1Cc1ccc(cc1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,126.5,6.897909474488163
+ 24754609.0,Cc1cc2nc(N)[nH]c(=O)c2n1Cc1ccccc1,21450.0,4.668572703479257
+ 24754835.0,Cc1cc2nc(N)[nH]c(=O)c2n1Cc1ccncc1,17500.0,4.756961951313706
+@@ -90,12 +90,12 @@ cid,Smiles,Standard Value,pIC50 Value
+ 44221340.0,CCc1sc2nc(N)[nH]c(=O)c2c1Sc1ccccc1Cl,1263.5,5.898424753744067
+ 6477203.0,COc1ccccc1\C(C)=C\c1coc2nc(N)nc(N)c12,4000.0,5.3979400086720375
+ 11687971.0,COc1ccccc1\C(C)=C/c1coc2nc(N)nc(N)c12,3940.0,5.404503778174426
+-44246319.0,CCC\C(=C\c1coc2nc(N)nc(N)c12)c1ccccc1OC,11800.0,4.928117992693875
+-44246320.0,COc1ccccc1\C(=C/c1coc2nc(N)nc(N)c12)C(C)C,7500.0,5.1249387366083
+-44246321.0,COc1ccccc1\C(=C/c1coc2nc(N)nc(N)c12)C1CC1,4600.0,5.337242168318426
+-44246322.0,CCCC\C(=C\c1coc2nc(N)nc(N)c12)c1ccccc1OC,30300.0,4.518557371497695
+-44246323.0,COc1ccccc1\C(CC(C)C)=C/c1coc2nc(N)nc(N)c12,24900.0,4.603800652904264
+-44246324.0,CCC(C)C(=C\c1coc2nc(N)nc(N)c12)\c1ccccc1OC,5700.0,5.2441251443275085
++44246319.0,CCC\C(=C\c1coc2nc(N)nc(N)c12)c1ccccc1OC,11800.0,4.928117992846937
++44246320.0,COc1ccccc1\C(=C/c1coc2nc(N)nc(N)c12)C(C)C,7500.0,5.12493873680415
++44246321.0,COc1ccccc1\C(=C/c1coc2nc(N)nc(N)c12)C1CC1,4600.0,5.337242168159213
++44246322.0,CCCC\C(=C\c1coc2nc(N)nc(N)c12)c1ccccc1OC,30300.0,4.518557371248848
++44246323.0,COc1ccccc1\C(CC(C)C)=C/c1coc2nc(N)nc(N)c12,24900.0,4.603800652952132
++44246324.0,CCC(C)C(=C\c1coc2nc(N)nc(N)c12)\c1ccccc1OC,5700.0,5.244125144163754
+ 44246325.0,CCCC(Cc1coc2nc(N)nc(N)c12)c1ccccc1OC,30000.0,4.522878745280337
+ 44246326.0,COc1ccccc1C(Cc1coc2nc(N)nc(N)c12)C(C)C,7000.0,5.154901959985743
+ 44246327.0,COc1ccccc1C(Cc1coc2nc(N)nc(N)c12)C1CC1,4440.0,5.35261702988538
+@@ -260,10 +260,10 @@ cid,Smiles,Standard Value,pIC50 Value
+ 447022.0,COc1cc(CN(C)c2cnc3nc(N)nc(N)c3c2)cc(OC)c1,29.666666666666668,7.527731248074749
+ 479413.0,COc1ccc(OC)c(CNc2cnc3nc(N)nc(N)c3c2)c1,386.0,6.413412695328245
+ 10068729.0,COc1cc(cc(OC)c1OC)N1CCC2C(CNc3nc(N)nc(N)c23)C1,290.0,6.537602002101044
+-469603.0,COc1cc(cc(OC)c1OC)N1CCC2=c3c(N)nc(N)nc3=NC(=O)C2=C1,1120.0,5.950781977329818
+-91935442.0,COc1cc(cc(OC)c1OC)[NH+]1Cc2cnc3nc(N)nc(N)c3c2C=C1,760.0,6.119186407719209
+-469604.0,COc1c(Cl)c(c(Cl)c(OC)c1OC)-n1ccc2c(c1)c(=O)nc1nc(N)nc(N)c21,2300.0,5.638272163982407
+-469605.0,COc1cc(cc(OC)c1OC)-n1ccc2c(c1)c(=O)nc1nc(N)nc(N)c21,333.3333333333333,6.477121254719663
++469603.0,COc1cc(cc(OC)c1OC)N1CCC2=c3c(N)nc(N)nc3=NC(=O)C2=C1,1120.0,5.950781977164909
++91935442.0,COc1cc(cc(OC)c1OC)[NH+]1Cc2cnc3nc(N)nc(N)c3c2C=C1,760.0,6.119186407812806
++469604.0,COc1c(Cl)c(c(Cl)c(OC)c1OC)-n1ccc2c(c1)c(=O)nc1nc(N)nc(N)c21,2300.0,5.6382721639912035
++469605.0,COc1cc(cc(OC)c1OC)-n1ccc2c(c1)c(=O)nc1nc(N)nc(N)c21,333.3333333333333,6.566563059859831
+ 473737.0,COc1cc(cc(OC)c1OC)N(C)Cc1c(Br)sc2nc(N)nc(N)c12,127000.0,3.896196279044043
+ 473736.0,COc1ccc(OC)c(NCc2c(Br)sc3nc(N)nc(N)c23)c1,100000.0,4.0
+ 68760.0,COc1cc(Cc2cnc(N)nc2N)cc(OC)c1Br,17.0,7.769551078621726
+@@ -344,7 +344,7 @@ cid,Smiles,Standard Value,pIC50 Value
+ 478876.0,CN(Cc1coc2nc(N)nc(N)c12)c1ccc(Cl)c(Cl)c1,27000.0,4.568636235841013
+ 457764.0,Nc1nc(N)c2c(CNc3ccc(Oc4ccccc4)cc3)coc2n1,32400.0,4.489454989793388
+ 468710.0,Nc1nc(N)c2c(CNc3cc(Cl)c(Cl)c(Cl)c3)coc2n1,3900.0,5.4089353929735005
+-3439.0,CN(Cc1coc2nc(N)nc(N)c12)c1ccc(cc1)C(=O)NC(CCC(O)=O)C(O)=O,19800.0,4.703334809738469
++3439.0,CN(Cc1coc2nc(N)nc(N)c12)c1ccc(cc1)C(=O)NC(CCC(O)=O)C(O)=O,19800.0,4.703334809869235
+ 468709.0,COc1cc(NCc2coc3nc(N)nc(N)c23)cc(OC)c1OC,4000.0,5.3979400086720375
+ 468711.0,Nc1nc(N)c2c(CNc3ccc(Cl)c(Cl)c3)coc2n1,89300.0,4.049148541111453
+ 468712.0,COc1ccc(OC)c(NCc2coc3nc(N)nc(N)c23)c1,21000.0,4.6777807052660805
+@@ -362,14 +362,13 @@ cid,Smiles,Standard Value,pIC50 Value
+ 25107645.0,Cc1sc2nc(N)[nH]c(=O)c2c1Sc1ccc2ccccc2c1,622.0,6.206209615309181
+ 25107646.0,Cc1sc2nc(N)[nH]c(=O)c2c1Sc1ccc(F)cc1,2024.0,5.693789491832239
+ 44568860.0,Cc1sc2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)C(=O)N(CCC(O)=O)C(O)=O,22.0,7.657577319177793
+-44568875.0,COc1ccc(OC)c(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)c1,11528.0,4.938246032194067
+-1405.0,Nc1nc2ccc(CN(CC#C)c3ccc(cc3)C(=O)NC(CCC(O)=O)C(O)=O)cc2c(=O)[nH]1,360.0,6.443697499232713
++44568875.0,COc1ccc(OC)c(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)c1,11528.0,4.938246032097034
+ 10404647.0,Cc1sc2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)[N+]([O-])=O,628.0,6.202040356262804
+ 25107640.0,Cc1sc2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)cc1,1315.5,5.880909147578278
+ 25107577.0,Cc1sc2nc(N)[nH]c(=O)c2c1Sc1ccccc1,4260.0,5.370590400897281
+-72725330.0,Nc1nc2[nH]c3cccc(Sc4cccc5ccccc45)c3c2c(=O)[nH]1,36.0,7.443697499232713
+-72725265.0,Nc1nc2[nH]c3cccc(Sc4ccccc4)c3c2c(=O)[nH]1,23.0,7.638272163982407
+-72725264.0,Nc1nc2[nH]c3cccc(Sc4ccc5ccccc5c4)c3c2c(=O)[nH]1,21.0,7.67778070526608
++72725330.0,Nc1nc2[nH]c3cccc(Sc4cccc5ccccc45)c3c2c(=O)[nH]1,36.0,7.444907236116356
++72725265.0,Nc1nc2[nH]c3cccc(Sc4ccccc4)c3c2c(=O)[nH]1,23.0,7.6382721639912035
++72725264.0,Nc1nc2[nH]c3cccc(Sc4ccc5ccccc5c4)c3c2c(=O)[nH]1,21.0,7.67778070513304
+ 457748.0,COc1cccc(NCc2ccc3nc(N)nc(N)c3n2)c1,100.0,7.0
+ 466051.0,Nc1nc(N)c2nc(CNc3ccc(Cl)cc3Cl)ccc2n1,50.0,7.301029995663981
+ 462107.0,CN(Cc1ccc2nc(N)nc(N)c2n1)c1cc(Cl)ccc1Cl,25.0,7.602059991327962
+@@ -447,7 +446,7 @@ cid,Smiles,Standard Value,pIC50 Value
+ 72438.0,CCc1nc(N)nc(N)c1-c1ccc(N(C)Cc2ccccc2)c(c1)[N+]([O-])=O,91.0,7.040958607678906
+ 457258.0,CCc1nc(N)nc(N)c1-c1ccc(Cl)c(c1)\N=N\N(CCOC)CCOC,8800.0,5.055517327849831
+ 1987.0,CCc1nc(N)nc(N)c1-c1ccc(Cl)c(c1)\N=N\N(CCOC(C)=O)Cc1ccccc1,690.0,6.161150909262744
+-3331411.0,CCc1nc(N)nc(N)c1-c1ccc(Cl)c(c1)[N+]#N,23.0,7.638272163982407
++3331411.0,CCc1nc(N)nc(N)c1-c1ccc(Cl)c(c1)[N+]#N,23.0,7.6382721639912035
+ 327404.0,CCc1nc(N)nc(N)c1-c1ccc(Cl)c(c1)[N+]([O-])=O,13.0,7.886056647693163
+ 473567.0,COc1ccc(-c2nc3nc(N)nc(N)c3[nH]2)c(OC)c1OC,1800.0,5.7447274948966935
+ 473569.0,COc1cc(OC)c(cc1OC)-c1nc2nc(N)nc(N)c2[nH]1,1500.0,5.823908740944319
+@@ -478,7 +477,6 @@ cid,Smiles,Standard Value,pIC50 Value
+ 5479797.0,CCc1nc(N)nc(N)c1-c1ccc(NCc2ccc(cc2)C(N)=O)c(c1)[N+]([O-])=O,3.7,8.431798275933005
+ 457757.0,CCc1nc(N)nc(N)c1-c1ccc(N(C)Cc2ccc(cc2)C(=O)NC)c(c1)[N+]([O-])=O,7.4,8.130768280269024
+ 5479802.0,CCOC(=O)CCC(NC(=O)c1ccc(CNc2ccc(cc2[N+]([O-])=O)-c2c(N)nc(N)nc2CC)cc1)C(=O)OCC,7.1,8.148741651280925
+-44333886.0,Cc1cn(CCC2CC(O)C(COP(O)(O)=O)O2)c(=O)[nH]c1=O,2700.0,5.568636235841013
+ 5479796.0,CCc1nc(N)nc(N)c1-c1ccc(NCc2ccc(cc2)C(O)=O)c(c1)[N+]([O-])=O,1.8,8.744727494896694
+ 5481386.0,CCc1nc(N)nc(N)c1-c1ccc(NCc2ccccc2)c(c1)[N+]([O-])=O,19.0,7.721246399047171
+ 5481387.0,CCc1nc(N)nc(N)c1-c1ccc(NCc2ccc(cc2)S(N)(=O)=O)c(c1)[N+]([O-])=O,5.8,8.236572006437063
+@@ -633,7 +631,6 @@ cid,Smiles,Standard Value,pIC50 Value
+ 44388480.0,CN(Cc1cnc2nc(N)nc(N)c2c1C)c1ccccc1,6.3,8.200659450546418
+ 44388464.0,Cc1c(C)c(c(C)c(C)c1NNCc1cnc2nc(N)nc(N)c2c1C)-n1cccc1,75.0,7.1249387366083
+ 44388463.0,COc1cc(OC)c(CN(C)c2ccc3nc(N)nc(N)c3c2)c(OC)c1,950.0,6.022276394711152
+-469609.0,COc1cc(cc(OC)c1OC)N1Cc2cnc3nc(N)nc(N)c3c2C=C1,760.0,6.119186407719209
+ 44388478.0,COCc1cc(cc(COC)c1COC)N(C)CC1CCc2nc(N)nc(N)c2C1,330.0,6.481486060122113
+ 44388457.0,COc1cc(NNCc2cnc3nc(N)nc(N)c3c2C)c(cc1OC)-n1cccc1,600.0,6.221848749616356
+ 44388481.0,COc1cc(NCc2cnc3nc(N)nc(N)c3c2C)c(O)cc1-n1cccc1,33.0,7.481486060122113
+@@ -696,8 +693,8 @@ cid,Smiles,Standard Value,pIC50 Value
+ 11681560.0,Nc1nc(N)c2c(CCCc3cc(Cl)ccc3Cl)c[nH]c2n1,1240.0,5.906578314837765
+ 46233186.0,Nc1nc(N)c2c(CCCc3cccc4CCCCc34)c[nH]c2n1,1300.0,5.886056647693163
+ 11675166.0,Nc1nc(N)c2c(CCCc3ccc(OCc4ccccc4)cc3)c[nH]c2n1,1600.0,5.795880017344075
+-60863.0,Cc1nc2ccc3ccc(CNc4ccc5C(=O)N(Cc5c4)[C@@H](CCC(O)=O)C(O)=O)cc3c2c(=O)[nH]1,368.5,6.43356250780493
+-484980.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,160.0,6.795880017344075
++60863.0,Cc1nc2ccc3ccc(CNc4ccc5C(=O)N(Cc5c4)[C@@H](CCC(O)=O)C(O)=O)cc3c2c(=O)[nH]1,368.5,6.433562507902465
++484980.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,160.0,6.7958800171720375
+ 56666113.0,Cc1nc2sc3cccc(CNc4ccc(cc4)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c3c2c(=O)[nH]1,1550.0,5.809668301829708
+ 56676341.0,Cc1nc2sc3cccc(CNc4ccc5C(=O)N(Cc5c4)[C@@H](CCC(O)=O)C(O)=O)c3c2c(=O)[nH]1,2750.0,5.560667306169737
+ 52914860.0,Nc1nc2sc3cccc(CNc4ccc(cc4)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c3c2c(=O)[nH]1,80.0,7.096910013008056
+@@ -719,24 +716,23 @@ cid,Smiles,Standard Value,pIC50 Value
+ 490662.0,Nc1nc(N)c2c(CCc3ccccc3)cccc2n1,370.0,6.431798275933005
+ 490668.0,COc1cc(cc(OC)c1OC)N(C)Cc1cccc2nc(N)nc(N)c12,20000.0,4.698970004336019
+ 490664.0,COc1cc(CCc2cccc3nc(N)nc(N)c23)cc(OC)c1OC,930.0,6.031517051446065
+-10566619.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)cc1,3100.0,5.508638306165727
+-10782798.0,COc1ccc(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)cc1OC,20000.0,4.698970004336019
+-10471067.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)[N+]([O-])=O,244000.0,3.612610173661271
+-10065888.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)c(Cl)c1,11700.0,4.931814138253839
+-158351.0,Nc1nc(N)c2c(CNc3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)coc2n1,700.0,6.154901959985743
+-9948789.0,COc1ccc(OC)c(NCc2c[nH]c3nc(N)[nH]c(=O)c23)c1,2200.0,5.657577319177793
+-9840204.0,Nc1nc2[nH]cc(CNc3ccc(Cl)cc3Cl)c2c(=O)[nH]1,2200.0,5.657577319177793
+-9796929.0,COc1cc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)cc(OC)c1,2600.0,5.585026652029182
+-9819553.0,COc1cc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)cc(OC)c1OC,9300.0,5.031517051446065
++10566619.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)cc1,3100.0,5.508638306082863
++10782798.0,COc1ccc(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)cc1OC,20000.0,4.698970004168009
++10471067.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)[N+]([O-])=O,244000.0,3.6126101738306353
++10065888.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)c(Cl)c1,11700.0,4.931814138126919
++9948789.0,COc1ccc(OC)c(NCc2c[nH]c3nc(N)[nH]c(=O)c23)c1,2200.0,5.6575773190888965
++9840204.0,Nc1nc2[nH]cc(CNc3ccc(Cl)cc3Cl)c2c(=O)[nH]1,2200.0,5.6575773190888965
++9796929.0,COc1cc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)cc(OC)c1,2600.0,5.585026652014591
++9819553.0,COc1cc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)cc(OC)c1OC,9300.0,5.031517051223032
+ 44303114.0,Cc1cn(C2CC(O)C(OP(O)(O)=O)O2)c(=O)[nH]c1=O,2700.0,5.568636235841013
+-10806235.0,COc1ccc(OC)c(c1)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,10300.0,4.987162775294828
+-10687788.0,COc1cc(OC)cc(c1)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,4200.0,5.376750709602099
+-9818659.0,Nc1nc2[nH]cc(CNc3cc(Cl)ccc3Cl)c2c(=O)[nH]1,660.0,6.180456064458132
+-9926004.0,Nc1nc2[nH]cc(CNc3cccc(Cl)c3)c2c(=O)[nH]1,3500.0,5.455931955649724
+-9883365.0,COc1ccc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)c(OC)c1,7100.0,5.1487416512809245
+-11792794.0,COc1cc(cc(OC)c1OC)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,37000.0,4.431798275933005
+-10477651.0,Nc1nc2[nH]cc(CNc3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c2c(=O)[nH]1,8000.0,5.096910013008056
+-9883700.0,Nc1nc2[nH]cc(CNc3cc(Cl)cc(Cl)c3)c2c(=O)[nH]1,4100.0,5.3872161432802645
++10806235.0,COc1ccc(OC)c(c1)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,10300.0,4.987162775147414
++10687788.0,COc1cc(OC)cc(c1)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,4200.0,5.376750709801049
++9818659.0,Nc1nc2[nH]cc(CNc3cc(Cl)ccc3Cl)c2c(=O)[nH]1,660.0,6.180456064229066
++9926004.0,Nc1nc2[nH]cc(CNc3cccc(Cl)c3)c2c(=O)[nH]1,3500.0,5.4559319558248625
++9883365.0,COc1ccc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)c(OC)c1,7100.0,5.148741651140462
++11792794.0,COc1cc(cc(OC)c1OC)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,37000.0,4.431798275966503
++10477651.0,Nc1nc2[nH]cc(CNc3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c2c(=O)[nH]1,8000.0,5.0969100130040275
++9883700.0,Nc1nc2[nH]cc(CNc3cc(Cl)cc(Cl)c3)c2c(=O)[nH]1,4100.0,5.387216143140132
+ 10902858.0,Nc1nc(N)c2cc3CN(Cc4ccccc4)CCc3nc2n1,1400.0,5.853871964321762
+ 10883066.0,COc1cc(CN2CCc3nc4nc(N)nc(N)c4cc3C2)cc(OC)c1,2700.0,5.568636235841013
+ 10961831.0,Nc1nc(N)c2cc3CN(Cc4ccc(cc4)C(=O)N[C@@H](CCC(O)=O)C(O)=O)CCc3nc2n1,900.0,6.045757490560675
+@@ -806,37 +802,11 @@ cid,Smiles,Standard Value,pIC50 Value
+ 44398535.0,Nc1nc(N)c2nc(CN3c4ccccc4C=Cc4c(C#CCC(=O)O)cccc43)cnc2n1,100.0,7.0
+ 44398582.0,Nc1nc(N)c2nc(CN3c4ccccc4C=Cc4c(C#CCCCC(=O)O)cccc43)cnc2n1,21.0,7.677780705
+ 5271421.0,COc1ccc(C#Cc2ccccc2C(=O)O)cc1Cc1cnc(N)nc1N,1900.0,5.721246399
+-52943038.0,C/C(=C/c1coc2nc(N)nc(N)c12)c1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1.C/C(=C\c1coc2nc(N)nc(N)c12)c1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1,4400.0,5.356547324
+-11132208.0,CCc1nc(N)nc(N)c1-c1ccc(Cl)c([N+]#N)c1.F[B-](F)(F)F,23.0,7.638272164
+ 52943039.0,C/C(=C\c1coc2nc(N)nc(N)c12)c1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1,110000.0,3.958607315
+ 44398459.0,Nc1nc(N)c2nc(CN3c4ccccc4C=Cc4c(C#CCCC(=O)O)cccc43)cnc2n1,77.0,7.113509275
+ 5271422.0,COc1ccc(C#Cc2cccc(C(=O)O)c2)cc1Cc1cnc(N)nc1N,5.5,8.259637311
+ 11475250.0,COc1ccc(/C=C/COc2ccccc2C(=O)O)cc1Cc1cnc(N)nc1N,2500.0,5.602059991
+-135545795.0,Nc1nc(O)c2c(CNc3ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc3)c[nH]c2n1,8000.0,5.096910013
+-135529761.0,COc1ccc(OC)c(N(C)Cc2c[nH]c3nc(N)nc(O)c23)c1,10300.0,4.987162775
+-135528659.0,COc1cc(OC)cc(N(C)Cc2c[nH]c3nc(N)nc(O)c23)c1,4200.0,5.37675071
+-135513899.0,Nc1nc(O)c2c(CNc3ccc(Cl)cc3Cl)c[nH]c2n1,2200.0,5.657577319
+-135493459.0,COc1ccc(OC)c(NCc2c[nH]c3nc(N)nc(O)c23)c1,2200.0,5.657577319
+-135476159.0,COc1cc(N(C)Cc2c[nH]c3nc(N)nc(O)c23)cc(OC)c1OC,37000.0,4.431798276
+-135462247.0,COc1ccc(Sc2c(C)[nH]c3nc(N)nc(O)c23)cc1OC,20000.0,4.698970004
+-135461759.0,Cc1[nH]c2nc(N)nc(O)c2c1Sc1ccc(Cl)cc1,3100.0,5.508638306
+-135444570.0,COc1ccc(NCc2c[nH]c3nc(N)nc(O)c23)c(OC)c1,7100.0,5.148741651
+-135438608.0,C#CCN(Cc1ccc2[nH]c(N)nc(=O)c2c1)c1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1,245.5,6.609948504
+-135433714.0,Nc1nc(O)c2c(CNc3cc(Cl)cc(Cl)c3)c[nH]c2n1,4100.0,5.387216143
+-135422947.0,COc1cc(NCc2c[nH]c3nc(N)nc(O)c23)cc(OC)c1,2600.0,5.585026652
+-135409517.0,COc1cc(NCc2c[nH]c3nc(N)nc(O)c23)cc(OC)c1OC,9300.0,5.031517051
+-135409485.0,Nc1nc(O)c2c(CNc3cc(Cl)ccc3Cl)c[nH]c2n1,660.0,6.180456064
+-135407347.0,Nc1nc(O)c2c(CNc3cccc(Cl)c3)c[nH]c2n1,3500.0,5.455931956
+-135402053.0,C#CCN(Cc1ccc2[nH]c(N)nc(=O)c2c1)c1ccc(C(=O)NC(CCC(=O)O)C(=O)O)cc1,263.6,6.579054594
+-135400182.0,Cc1nc(=O)c2cc(CN(C)c3ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)s3)ccc2[nH]1,1376.0,5.861381566
+-90663161.0,Cc1cn(CC[C@H]2C[C@H](O)[C@@H](COP(=O)(O)O)O2)c(=O)[nH]c1=O,2700.0,5.568636236
+-52947802.0,COc1ccccc1C(=Cc1coc2nc(=N)[nH]c(N)c12)C1CC1,4600.0,5.337242168
+-52947801.0,CCCCC(=Cc1coc2nc(=N)[nH]c(N)c12)c1ccccc1OC,30300.0,4.518557371
+-52946619.0,COc1ccccc1C(=Cc1coc2nc(=N)[nH]c(N)c12)CC(C)C,24900.0,4.603800653
+-52945403.0,CCC(C)C(=Cc1coc2nc(=N)[nH]c(N)c12)c1ccccc1OC,5700.0,5.244125144
+-52944152.0,CCCC(=Cc1coc2nc(=N)[nH]c(N)c12)c1ccccc1OC,11800.0,4.928117993
+-52942956.0,COc1ccccc1C(=Cc1coc2nc(=N)[nH]c(N)c12)C(C)C,7500.0,5.124938737
+-49796224.0,COc1cc(N2C=Cc3c(cnc4nc(N)nc(N)c34)C2)cc(OC)c1OC.O=C(O)C(F)(F)F,760.0,6.119186408
++90663161.0,Cc1cn(CC[C@H]2C[C@H](O)[C@@H](COP(=O)(O)O)O2)c(=O)[nH]c1=O,2700.0,5.568636235920506
+ 25218337.0,Nc1nc2c(c(Nc3ccc(Cl)cc3)n1)-c1ccccc1C2,15000.0,4.823908741
+ 25218335.0,Nc1nc2c(c(Nc3cccc(Br)c3)n1)-c1ccccc1C2,13000.0,4.886056648
+ 25218332.0,CC(C)c1ccc(Nc2nc(N)nc3c2-c2ccccc2C3)cc1,15000.0,4.823908741
+@@ -856,5 +826,3 @@ cid,Smiles,Standard Value,pIC50 Value
+ 5271419.0,COc1ccc(CCCOc2ccccc2C(=O)O)cc1Cc1cnc(N)nc1N,710.0,6.148741651
+ 643976.0,Cc1cc2nc3c(=O)[nH]c(=O)nc-3n(C[C@H](O)[C@H](O)[C@H](O)COP(=O)(O)O)c2cc1C,500000.0,3.301029996
+ 481401.0,Cc1nc(N)nc2c1c(CCc1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1)cn2Cc1ccccc1,19000.0,4.721246399
+-457716.0,COc1cc(-c2nc3c(N)nc(N)nc3[nH]2)cc(OC)c1O,1000.0,6.0
+-158376.0,CN(Cc1coc2nc(N)nc(N)c12)c1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1,19800.0,4.70333481
+diff --git a/data/V2-combined_bd_chmbl_unique_dedup_with_outliers.csv b/data/V2-combined_bd_chmbl_unique_dedup_with_outliers.csv
+index fb5bf29..74eed45 100644
+--- a/data/V2-combined_bd_chmbl_unique_dedup_with_outliers.csv
++++ b/data/V2-combined_bd_chmbl_unique_dedup_with_outliers.csv
+@@ -56,11 +56,11 @@ cid,Smiles,Standard Value,pIC50 Value
+ 16110344.0,COc1cc(cc(OC)c1OC)[C@@H](C)C#Cc1c(C)nc(N)nc1N,1.4,8.853871964321762
+ 16110334.0,COc1cc(cc(OC)c1OC)[C@H](C)C#Cc1c(C)nc(N)nc1N,13.0,7.886056647693163
+ 10433577.0,Cc1c(Sc2ccc(cc2)C(=O)N[C@@H](CCC(O)=O)C(O)=O)[nH]c2nc(N)nc(N)c12,985.0,6.006563769502388
+-10433635.0,Cc1c(Sc2ccc(cc2)C(=O)N[C@@H](CCC(O)=O)C(O)=O)[nH]c2nc(N)[nH]c(=O)c12,2900.0,5.537602002101044
+-443388.0,Nc1nc2ccc(CN(CC#C)c3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)cc2c(=O)[nH]1,233.75,6.631248380455444
++10433635.0,Cc1c(Sc2ccc(cc2)C(=O)N[C@@H](CCC(O)=O)C(O)=O)[nH]c2nc(N)[nH]c(=O)c12,2900.0,5.537602002050522
++443388.0,Nc1nc2ccc(CN(CC#C)c3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)cc2c(=O)[nH]1,233.75,6.56598724442204
+ 126941.0,CN(Cc1cnc2nc(N)nc(N)c2n1)c1ccc(cc1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,29.625,7.528341640981839
+-104758.0,CN(Cc1ccc2nc(C)[nH]c(=O)c2c1)c1ccc(s1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,1376.0,5.861381566100508
+-45040187.0,Nc1nc2[nH]cc(CCc3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c2c(=O)[nH]1,1666.6666666666667,5.778151250383644
++104758.0,CN(Cc1ccc2nc(C)[nH]c(=O)c2c1)c1ccc(s1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,1376.0,5.861381566050254
++45040187.0,Nc1nc2[nH]cc(CCc3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c2c(=O)[nH]1,1666.6666666666667,5.779676626191822
+ 24742034.0,Cc1cc2nc(N)[nH]c(=O)c2n1Cc1ccc(cc1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,126.5,6.897909474488163
+ 24754609.0,Cc1cc2nc(N)[nH]c(=O)c2n1Cc1ccccc1,21450.0,4.668572703479257
+ 24754835.0,Cc1cc2nc(N)[nH]c(=O)c2n1Cc1ccncc1,17500.0,4.756961951313706
+@@ -90,12 +90,12 @@ cid,Smiles,Standard Value,pIC50 Value
+ 44221340.0,CCc1sc2nc(N)[nH]c(=O)c2c1Sc1ccccc1Cl,1263.5,5.898424753744067
+ 6477203.0,COc1ccccc1\C(C)=C\c1coc2nc(N)nc(N)c12,4000.0,5.3979400086720375
+ 11687971.0,COc1ccccc1\C(C)=C/c1coc2nc(N)nc(N)c12,3940.0,5.404503778174426
+-44246319.0,CCC\C(=C\c1coc2nc(N)nc(N)c12)c1ccccc1OC,11800.0,4.928117992693875
+-44246320.0,COc1ccccc1\C(=C/c1coc2nc(N)nc(N)c12)C(C)C,7500.0,5.1249387366083
+-44246321.0,COc1ccccc1\C(=C/c1coc2nc(N)nc(N)c12)C1CC1,4600.0,5.337242168318426
+-44246322.0,CCCC\C(=C\c1coc2nc(N)nc(N)c12)c1ccccc1OC,30300.0,4.518557371497695
+-44246323.0,COc1ccccc1\C(CC(C)C)=C/c1coc2nc(N)nc(N)c12,24900.0,4.603800652904264
+-44246324.0,CCC(C)C(=C\c1coc2nc(N)nc(N)c12)\c1ccccc1OC,5700.0,5.2441251443275085
++44246319.0,CCC\C(=C\c1coc2nc(N)nc(N)c12)c1ccccc1OC,11800.0,4.928117992846937
++44246320.0,COc1ccccc1\C(=C/c1coc2nc(N)nc(N)c12)C(C)C,7500.0,5.12493873680415
++44246321.0,COc1ccccc1\C(=C/c1coc2nc(N)nc(N)c12)C1CC1,4600.0,5.337242168159213
++44246322.0,CCCC\C(=C\c1coc2nc(N)nc(N)c12)c1ccccc1OC,30300.0,4.518557371248848
++44246323.0,COc1ccccc1\C(CC(C)C)=C/c1coc2nc(N)nc(N)c12,24900.0,4.603800652952132
++44246324.0,CCC(C)C(=C\c1coc2nc(N)nc(N)c12)\c1ccccc1OC,5700.0,5.244125144163754
+ 44246325.0,CCCC(Cc1coc2nc(N)nc(N)c12)c1ccccc1OC,30000.0,4.522878745280337
+ 44246326.0,COc1ccccc1C(Cc1coc2nc(N)nc(N)c12)C(C)C,7000.0,5.154901959985743
+ 44246327.0,COc1ccccc1C(Cc1coc2nc(N)nc(N)c12)C1CC1,4440.0,5.35261702988538
+@@ -260,10 +260,10 @@ cid,Smiles,Standard Value,pIC50 Value
+ 447022.0,COc1cc(CN(C)c2cnc3nc(N)nc(N)c3c2)cc(OC)c1,29.666666666666668,7.527731248074749
+ 479413.0,COc1ccc(OC)c(CNc2cnc3nc(N)nc(N)c3c2)c1,386.0,6.413412695328245
+ 10068729.0,COc1cc(cc(OC)c1OC)N1CCC2C(CNc3nc(N)nc(N)c23)C1,290.0,6.537602002101044
+-469603.0,COc1cc(cc(OC)c1OC)N1CCC2=c3c(N)nc(N)nc3=NC(=O)C2=C1,1120.0,5.950781977329818
+-91935442.0,COc1cc(cc(OC)c1OC)[NH+]1Cc2cnc3nc(N)nc(N)c3c2C=C1,760.0,6.119186407719209
+-469604.0,COc1c(Cl)c(c(Cl)c(OC)c1OC)-n1ccc2c(c1)c(=O)nc1nc(N)nc(N)c21,2300.0,5.638272163982407
+-469605.0,COc1cc(cc(OC)c1OC)-n1ccc2c(c1)c(=O)nc1nc(N)nc(N)c21,333.3333333333333,6.477121254719663
++469603.0,COc1cc(cc(OC)c1OC)N1CCC2=c3c(N)nc(N)nc3=NC(=O)C2=C1,1120.0,5.950781977164909
++91935442.0,COc1cc(cc(OC)c1OC)[NH+]1Cc2cnc3nc(N)nc(N)c3c2C=C1,760.0,6.119186407812806
++469604.0,COc1c(Cl)c(c(Cl)c(OC)c1OC)-n1ccc2c(c1)c(=O)nc1nc(N)nc(N)c21,2300.0,5.6382721639912035
++469605.0,COc1cc(cc(OC)c1OC)-n1ccc2c(c1)c(=O)nc1nc(N)nc(N)c21,333.3333333333333,6.566563059859831
+ 473737.0,COc1cc(cc(OC)c1OC)N(C)Cc1c(Br)sc2nc(N)nc(N)c12,127000.0,3.896196279044043
+ 473736.0,COc1ccc(OC)c(NCc2c(Br)sc3nc(N)nc(N)c23)c1,100000.0,4.0
+ 68760.0,COc1cc(Cc2cnc(N)nc2N)cc(OC)c1Br,17.0,7.769551078621726
+@@ -345,7 +345,7 @@ cid,Smiles,Standard Value,pIC50 Value
+ 457764.0,Nc1nc(N)c2c(CNc3ccc(Oc4ccccc4)cc3)coc2n1,32400.0,4.489454989793388
+ 269323.0,Nc1nc(N)c2cc(CNc3ccc(cc3)C(=O)NC(CCC(O)=O)C(O)=O)cnc2n1,0.0021,11.67778070526608
+ 468710.0,Nc1nc(N)c2c(CNc3cc(Cl)c(Cl)c(Cl)c3)coc2n1,3900.0,5.4089353929735005
+-3439.0,CN(Cc1coc2nc(N)nc(N)c12)c1ccc(cc1)C(=O)NC(CCC(O)=O)C(O)=O,19800.0,4.703334809738469
++3439.0,CN(Cc1coc2nc(N)nc(N)c12)c1ccc(cc1)C(=O)NC(CCC(O)=O)C(O)=O,19800.0,4.703334809869235
+ 468709.0,COc1cc(NCc2coc3nc(N)nc(N)c23)cc(OC)c1OC,4000.0,5.3979400086720375
+ 468711.0,Nc1nc(N)c2c(CNc3ccc(Cl)c(Cl)c3)coc2n1,89300.0,4.049148541111453
+ 468712.0,COc1ccc(OC)c(NCc2coc3nc(N)nc(N)c23)c1,21000.0,4.6777807052660805
+@@ -363,14 +363,13 @@ cid,Smiles,Standard Value,pIC50 Value
+ 25107645.0,Cc1sc2nc(N)[nH]c(=O)c2c1Sc1ccc2ccccc2c1,622.0,6.206209615309181
+ 25107646.0,Cc1sc2nc(N)[nH]c(=O)c2c1Sc1ccc(F)cc1,2024.0,5.693789491832239
+ 44568860.0,Cc1sc2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)C(=O)N(CCC(O)=O)C(O)=O,22.0,7.657577319177793
+-44568875.0,COc1ccc(OC)c(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)c1,11528.0,4.938246032194067
+-1405.0,Nc1nc2ccc(CN(CC#C)c3ccc(cc3)C(=O)NC(CCC(O)=O)C(O)=O)cc2c(=O)[nH]1,360.0,6.443697499232713
++44568875.0,COc1ccc(OC)c(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)c1,11528.0,4.938246032097034
+ 10404647.0,Cc1sc2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)[N+]([O-])=O,628.0,6.202040356262804
+ 25107640.0,Cc1sc2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)cc1,1315.5,5.880909147578278
+ 25107577.0,Cc1sc2nc(N)[nH]c(=O)c2c1Sc1ccccc1,4260.0,5.370590400897281
+-72725330.0,Nc1nc2[nH]c3cccc(Sc4cccc5ccccc45)c3c2c(=O)[nH]1,36.0,7.443697499232713
+-72725265.0,Nc1nc2[nH]c3cccc(Sc4ccccc4)c3c2c(=O)[nH]1,23.0,7.638272163982407
+-72725264.0,Nc1nc2[nH]c3cccc(Sc4ccc5ccccc5c4)c3c2c(=O)[nH]1,21.0,7.67778070526608
++72725330.0,Nc1nc2[nH]c3cccc(Sc4cccc5ccccc45)c3c2c(=O)[nH]1,36.0,7.444907236116356
++72725265.0,Nc1nc2[nH]c3cccc(Sc4ccccc4)c3c2c(=O)[nH]1,23.0,7.6382721639912035
++72725264.0,Nc1nc2[nH]c3cccc(Sc4ccc5ccccc5c4)c3c2c(=O)[nH]1,21.0,7.67778070513304
+ 457748.0,COc1cccc(NCc2ccc3nc(N)nc(N)c3n2)c1,100.0,7.0
+ 466051.0,Nc1nc(N)c2nc(CNc3ccc(Cl)cc3Cl)ccc2n1,50.0,7.301029995663981
+ 462107.0,CN(Cc1ccc2nc(N)nc(N)c2n1)c1cc(Cl)ccc1Cl,25.0,7.602059991327962
+@@ -448,7 +447,7 @@ cid,Smiles,Standard Value,pIC50 Value
+ 72438.0,CCc1nc(N)nc(N)c1-c1ccc(N(C)Cc2ccccc2)c(c1)[N+]([O-])=O,91.0,7.040958607678906
+ 457258.0,CCc1nc(N)nc(N)c1-c1ccc(Cl)c(c1)\N=N\N(CCOC)CCOC,8800.0,5.055517327849831
+ 1987.0,CCc1nc(N)nc(N)c1-c1ccc(Cl)c(c1)\N=N\N(CCOC(C)=O)Cc1ccccc1,690.0,6.161150909262744
+-3331411.0,CCc1nc(N)nc(N)c1-c1ccc(Cl)c(c1)[N+]#N,23.0,7.638272163982407
++3331411.0,CCc1nc(N)nc(N)c1-c1ccc(Cl)c(c1)[N+]#N,23.0,7.6382721639912035
+ 327404.0,CCc1nc(N)nc(N)c1-c1ccc(Cl)c(c1)[N+]([O-])=O,13.0,7.886056647693163
+ 473567.0,COc1ccc(-c2nc3nc(N)nc(N)c3[nH]2)c(OC)c1OC,1800.0,5.7447274948966935
+ 473569.0,COc1cc(OC)c(cc1OC)-c1nc2nc(N)nc(N)c2[nH]1,1500.0,5.823908740944319
+@@ -479,7 +478,6 @@ cid,Smiles,Standard Value,pIC50 Value
+ 5479797.0,CCc1nc(N)nc(N)c1-c1ccc(NCc2ccc(cc2)C(N)=O)c(c1)[N+]([O-])=O,3.7,8.431798275933005
+ 457757.0,CCc1nc(N)nc(N)c1-c1ccc(N(C)Cc2ccc(cc2)C(=O)NC)c(c1)[N+]([O-])=O,7.4,8.130768280269024
+ 5479802.0,CCOC(=O)CCC(NC(=O)c1ccc(CNc2ccc(cc2[N+]([O-])=O)-c2c(N)nc(N)nc2CC)cc1)C(=O)OCC,7.1,8.148741651280925
+-44333886.0,Cc1cn(CCC2CC(O)C(COP(O)(O)=O)O2)c(=O)[nH]c1=O,2700.0,5.568636235841013
+ 5479796.0,CCc1nc(N)nc(N)c1-c1ccc(NCc2ccc(cc2)C(O)=O)c(c1)[N+]([O-])=O,1.8,8.744727494896694
+ 5481386.0,CCc1nc(N)nc(N)c1-c1ccc(NCc2ccccc2)c(c1)[N+]([O-])=O,19.0,7.721246399047171
+ 5481387.0,CCc1nc(N)nc(N)c1-c1ccc(NCc2ccc(cc2)S(N)(=O)=O)c(c1)[N+]([O-])=O,5.8,8.236572006437063
+@@ -634,7 +632,6 @@ cid,Smiles,Standard Value,pIC50 Value
+ 44388480.0,CN(Cc1cnc2nc(N)nc(N)c2c1C)c1ccccc1,6.3,8.200659450546418
+ 44388464.0,Cc1c(C)c(c(C)c(C)c1NNCc1cnc2nc(N)nc(N)c2c1C)-n1cccc1,75.0,7.1249387366083
+ 44388463.0,COc1cc(OC)c(CN(C)c2ccc3nc(N)nc(N)c3c2)c(OC)c1,950.0,6.022276394711152
+-469609.0,COc1cc(cc(OC)c1OC)N1Cc2cnc3nc(N)nc(N)c3c2C=C1,760.0,6.119186407719209
+ 44388478.0,COCc1cc(cc(COC)c1COC)N(C)CC1CCc2nc(N)nc(N)c2C1,330.0,6.481486060122113
+ 44388457.0,COc1cc(NNCc2cnc3nc(N)nc(N)c3c2C)c(cc1OC)-n1cccc1,600.0,6.221848749616356
+ 44388481.0,COc1cc(NCc2cnc3nc(N)nc(N)c3c2C)c(O)cc1-n1cccc1,33.0,7.481486060122113
+@@ -697,8 +694,8 @@ cid,Smiles,Standard Value,pIC50 Value
+ 11681560.0,Nc1nc(N)c2c(CCCc3cc(Cl)ccc3Cl)c[nH]c2n1,1240.0,5.906578314837765
+ 46233186.0,Nc1nc(N)c2c(CCCc3cccc4CCCCc34)c[nH]c2n1,1300.0,5.886056647693163
+ 11675166.0,Nc1nc(N)c2c(CCCc3ccc(OCc4ccccc4)cc3)c[nH]c2n1,1600.0,5.795880017344075
+-60863.0,Cc1nc2ccc3ccc(CNc4ccc5C(=O)N(Cc5c4)[C@@H](CCC(O)=O)C(O)=O)cc3c2c(=O)[nH]1,368.5,6.43356250780493
+-484980.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,160.0,6.795880017344075
++60863.0,Cc1nc2ccc3ccc(CNc4ccc5C(=O)N(Cc5c4)[C@@H](CCC(O)=O)C(O)=O)cc3c2c(=O)[nH]1,368.5,6.433562507902465
++484980.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,160.0,6.7958800171720375
+ 56666113.0,Cc1nc2sc3cccc(CNc4ccc(cc4)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c3c2c(=O)[nH]1,1550.0,5.809668301829708
+ 56676341.0,Cc1nc2sc3cccc(CNc4ccc5C(=O)N(Cc5c4)[C@@H](CCC(O)=O)C(O)=O)c3c2c(=O)[nH]1,2750.0,5.560667306169737
+ 52914860.0,Nc1nc2sc3cccc(CNc4ccc(cc4)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c3c2c(=O)[nH]1,80.0,7.096910013008056
+@@ -720,24 +717,23 @@ cid,Smiles,Standard Value,pIC50 Value
+ 490662.0,Nc1nc(N)c2c(CCc3ccccc3)cccc2n1,370.0,6.431798275933005
+ 490668.0,COc1cc(cc(OC)c1OC)N(C)Cc1cccc2nc(N)nc(N)c12,20000.0,4.698970004336019
+ 490664.0,COc1cc(CCc2cccc3nc(N)nc(N)c23)cc(OC)c1OC,930.0,6.031517051446065
+-10566619.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)cc1,3100.0,5.508638306165727
+-10782798.0,COc1ccc(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)cc1OC,20000.0,4.698970004336019
+-10471067.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)[N+]([O-])=O,244000.0,3.612610173661271
+-10065888.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)c(Cl)c1,11700.0,4.931814138253839
+-158351.0,Nc1nc(N)c2c(CNc3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)coc2n1,700.0,6.154901959985743
+-9948789.0,COc1ccc(OC)c(NCc2c[nH]c3nc(N)[nH]c(=O)c23)c1,2200.0,5.657577319177793
+-9840204.0,Nc1nc2[nH]cc(CNc3ccc(Cl)cc3Cl)c2c(=O)[nH]1,2200.0,5.657577319177793
+-9796929.0,COc1cc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)cc(OC)c1,2600.0,5.585026652029182
+-9819553.0,COc1cc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)cc(OC)c1OC,9300.0,5.031517051446065
++10566619.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)cc1,3100.0,5.508638306082863
++10782798.0,COc1ccc(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)cc1OC,20000.0,4.698970004168009
++10471067.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)[N+]([O-])=O,244000.0,3.6126101738306353
++10065888.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)c(Cl)c1,11700.0,4.931814138126919
++9948789.0,COc1ccc(OC)c(NCc2c[nH]c3nc(N)[nH]c(=O)c23)c1,2200.0,5.6575773190888965
++9840204.0,Nc1nc2[nH]cc(CNc3ccc(Cl)cc3Cl)c2c(=O)[nH]1,2200.0,5.6575773190888965
++9796929.0,COc1cc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)cc(OC)c1,2600.0,5.585026652014591
++9819553.0,COc1cc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)cc(OC)c1OC,9300.0,5.031517051223032
+ 44303114.0,Cc1cn(C2CC(O)C(OP(O)(O)=O)O2)c(=O)[nH]c1=O,2700.0,5.568636235841013
+-10806235.0,COc1ccc(OC)c(c1)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,10300.0,4.987162775294828
+-10687788.0,COc1cc(OC)cc(c1)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,4200.0,5.376750709602099
+-9818659.0,Nc1nc2[nH]cc(CNc3cc(Cl)ccc3Cl)c2c(=O)[nH]1,660.0,6.180456064458132
+-9926004.0,Nc1nc2[nH]cc(CNc3cccc(Cl)c3)c2c(=O)[nH]1,3500.0,5.455931955649724
+-9883365.0,COc1ccc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)c(OC)c1,7100.0,5.1487416512809245
+-11792794.0,COc1cc(cc(OC)c1OC)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,37000.0,4.431798275933005
+-10477651.0,Nc1nc2[nH]cc(CNc3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c2c(=O)[nH]1,8000.0,5.096910013008056
+-9883700.0,Nc1nc2[nH]cc(CNc3cc(Cl)cc(Cl)c3)c2c(=O)[nH]1,4100.0,5.3872161432802645
++10806235.0,COc1ccc(OC)c(c1)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,10300.0,4.987162775147414
++10687788.0,COc1cc(OC)cc(c1)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,4200.0,5.376750709801049
++9818659.0,Nc1nc2[nH]cc(CNc3cc(Cl)ccc3Cl)c2c(=O)[nH]1,660.0,6.180456064229066
++9926004.0,Nc1nc2[nH]cc(CNc3cccc(Cl)c3)c2c(=O)[nH]1,3500.0,5.4559319558248625
++9883365.0,COc1ccc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)c(OC)c1,7100.0,5.148741651140462
++11792794.0,COc1cc(cc(OC)c1OC)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,37000.0,4.431798275966503
++10477651.0,Nc1nc2[nH]cc(CNc3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c2c(=O)[nH]1,8000.0,5.0969100130040275
++9883700.0,Nc1nc2[nH]cc(CNc3cc(Cl)cc(Cl)c3)c2c(=O)[nH]1,4100.0,5.387216143140132
+ 10902858.0,Nc1nc(N)c2cc3CN(Cc4ccccc4)CCc3nc2n1,1400.0,5.853871964321762
+ 10883066.0,COc1cc(CN2CCc3nc4nc(N)nc(N)c4cc3C2)cc(OC)c1,2700.0,5.568636235841013
+ 10961831.0,Nc1nc(N)c2cc3CN(Cc4ccc(cc4)C(=O)N[C@@H](CCC(O)=O)C(O)=O)CCc3nc2n1,900.0,6.045757490560675
+@@ -807,37 +803,11 @@ cid,Smiles,Standard Value,pIC50 Value
+ 44398535.0,Nc1nc(N)c2nc(CN3c4ccccc4C=Cc4c(C#CCC(=O)O)cccc43)cnc2n1,100.0,7.0
+ 44398582.0,Nc1nc(N)c2nc(CN3c4ccccc4C=Cc4c(C#CCCCC(=O)O)cccc43)cnc2n1,21.0,7.677780705
+ 5271421.0,COc1ccc(C#Cc2ccccc2C(=O)O)cc1Cc1cnc(N)nc1N,1900.0,5.721246399
+-52943038.0,C/C(=C/c1coc2nc(N)nc(N)c12)c1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1.C/C(=C\c1coc2nc(N)nc(N)c12)c1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1,4400.0,5.356547324
+-11132208.0,CCc1nc(N)nc(N)c1-c1ccc(Cl)c([N+]#N)c1.F[B-](F)(F)F,23.0,7.638272164
+ 52943039.0,C/C(=C\c1coc2nc(N)nc(N)c12)c1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1,110000.0,3.958607315
+ 44398459.0,Nc1nc(N)c2nc(CN3c4ccccc4C=Cc4c(C#CCCC(=O)O)cccc43)cnc2n1,77.0,7.113509275
+ 5271422.0,COc1ccc(C#Cc2cccc(C(=O)O)c2)cc1Cc1cnc(N)nc1N,5.5,8.259637311
+ 11475250.0,COc1ccc(/C=C/COc2ccccc2C(=O)O)cc1Cc1cnc(N)nc1N,2500.0,5.602059991
+-135545795.0,Nc1nc(O)c2c(CNc3ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc3)c[nH]c2n1,8000.0,5.096910013
+-135529761.0,COc1ccc(OC)c(N(C)Cc2c[nH]c3nc(N)nc(O)c23)c1,10300.0,4.987162775
+-135528659.0,COc1cc(OC)cc(N(C)Cc2c[nH]c3nc(N)nc(O)c23)c1,4200.0,5.37675071
+-135513899.0,Nc1nc(O)c2c(CNc3ccc(Cl)cc3Cl)c[nH]c2n1,2200.0,5.657577319
+-135493459.0,COc1ccc(OC)c(NCc2c[nH]c3nc(N)nc(O)c23)c1,2200.0,5.657577319
+-135476159.0,COc1cc(N(C)Cc2c[nH]c3nc(N)nc(O)c23)cc(OC)c1OC,37000.0,4.431798276
+-135462247.0,COc1ccc(Sc2c(C)[nH]c3nc(N)nc(O)c23)cc1OC,20000.0,4.698970004
+-135461759.0,Cc1[nH]c2nc(N)nc(O)c2c1Sc1ccc(Cl)cc1,3100.0,5.508638306
+-135444570.0,COc1ccc(NCc2c[nH]c3nc(N)nc(O)c23)c(OC)c1,7100.0,5.148741651
+-135438608.0,C#CCN(Cc1ccc2[nH]c(N)nc(=O)c2c1)c1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1,245.5,6.609948504
+-135433714.0,Nc1nc(O)c2c(CNc3cc(Cl)cc(Cl)c3)c[nH]c2n1,4100.0,5.387216143
+-135422947.0,COc1cc(NCc2c[nH]c3nc(N)nc(O)c23)cc(OC)c1,2600.0,5.585026652
+-135409517.0,COc1cc(NCc2c[nH]c3nc(N)nc(O)c23)cc(OC)c1OC,9300.0,5.031517051
+-135409485.0,Nc1nc(O)c2c(CNc3cc(Cl)ccc3Cl)c[nH]c2n1,660.0,6.180456064
+-135407347.0,Nc1nc(O)c2c(CNc3cccc(Cl)c3)c[nH]c2n1,3500.0,5.455931956
+-135402053.0,C#CCN(Cc1ccc2[nH]c(N)nc(=O)c2c1)c1ccc(C(=O)NC(CCC(=O)O)C(=O)O)cc1,263.6,6.579054594
+-135400182.0,Cc1nc(=O)c2cc(CN(C)c3ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)s3)ccc2[nH]1,1376.0,5.861381566
+-90663161.0,Cc1cn(CC[C@H]2C[C@H](O)[C@@H](COP(=O)(O)O)O2)c(=O)[nH]c1=O,2700.0,5.568636236
+-52947802.0,COc1ccccc1C(=Cc1coc2nc(=N)[nH]c(N)c12)C1CC1,4600.0,5.337242168
+-52947801.0,CCCCC(=Cc1coc2nc(=N)[nH]c(N)c12)c1ccccc1OC,30300.0,4.518557371
+-52946619.0,COc1ccccc1C(=Cc1coc2nc(=N)[nH]c(N)c12)CC(C)C,24900.0,4.603800653
+-52945403.0,CCC(C)C(=Cc1coc2nc(=N)[nH]c(N)c12)c1ccccc1OC,5700.0,5.244125144
+-52944152.0,CCCC(=Cc1coc2nc(=N)[nH]c(N)c12)c1ccccc1OC,11800.0,4.928117993
+-52942956.0,COc1ccccc1C(=Cc1coc2nc(=N)[nH]c(N)c12)C(C)C,7500.0,5.124938737
+-49796224.0,COc1cc(N2C=Cc3c(cnc4nc(N)nc(N)c34)C2)cc(OC)c1OC.O=C(O)C(F)(F)F,760.0,6.119186408
++90663161.0,Cc1cn(CC[C@H]2C[C@H](O)[C@@H](COP(=O)(O)O)O2)c(=O)[nH]c1=O,2700.0,5.568636235920506
+ 44424991.0,CCc1c(Sc2ccc(Cl)c(Cl)c2)[nH]c2nc(C)nc(N)c12,27600000.0,1.559090918
+ 25218337.0,Nc1nc2c(c(Nc3ccc(Cl)cc3)n1)-c1ccccc1C2,15000.0,4.823908741
+ 25218335.0,Nc1nc2c(c(Nc3cccc(Br)c3)n1)-c1ccccc1C2,13000.0,4.886056648
+@@ -858,5 +828,3 @@ cid,Smiles,Standard Value,pIC50 Value
+ 5271419.0,COc1ccc(CCCOc2ccccc2C(=O)O)cc1Cc1cnc(N)nc1N,710.0,6.148741651
+ 643976.0,Cc1cc2nc3c(=O)[nH]c(=O)nc-3n(C[C@H](O)[C@H](O)[C@H](O)COP(=O)(O)O)c2cc1C,500000.0,3.301029996
+ 481401.0,Cc1nc(N)nc2c1c(CCc1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1)cn2Cc1ccccc1,19000.0,4.721246399
+-457716.0,COc1cc(-c2nc3c(N)nc(N)nc3[nH]2)cc(OC)c1O,1000.0,6.0
+-158376.0,CN(Cc1coc2nc(N)nc(N)c12)c1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1,19800.0,4.70333481
+diff --git a/data/V2-combined_bd_chmbl_unique_duplicates.csv b/data/V2-combined_bd_chmbl_unique_duplicates.csv
+index df1254a..7894c38 100644
+--- a/data/V2-combined_bd_chmbl_unique_duplicates.csv
++++ b/data/V2-combined_bd_chmbl_unique_duplicates.csv
+@@ -1,29 +1,88 @@
+-group_id,cid,Smiles,Standard Value,pIC50 Value,canonical_smiles,kept
+-1,10433635.0,Cc1c(Sc2ccc(cc2)C(=O)N[C@@H](CCC(O)=O)C(O)=O)[nH]c2nc(N)[nH]c(=O)c12,2900.0,5.537602002101044,Cc1c(Sc2ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc2)[nH]c2nc(N)[nH]c(=O)c12,KEPT
+-2,45040187.0,Nc1nc2[nH]cc(CCc3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c2c(=O)[nH]1,1666.6666666666667,5.778151250383644,Nc1nc2[nH]cc(CCc3ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc3)c2c(=O)[nH]1,KEPT
+-3,469603.0,COc1cc(cc(OC)c1OC)N1CCC2=c3c(N)nc(N)nc3=NC(=O)C2=C1,1120.0,5.950781977329818,COc1cc(N2C=C3C(=O)N=c4nc(N)nc(N)c4=C3CC2)cc(OC)c1OC,KEPT
+-4,469604.0,COc1c(Cl)c(c(Cl)c(OC)c1OC)-n1ccc2c(c1)c(=O)nc1nc(N)nc(N)c21,2300.0,5.638272163982407,COc1c(Cl)c(-n2ccc3c4c(N)nc(N)nc4nc(=O)c-3c2)c(Cl)c(OC)c1OC,KEPT
+-5,469605.0,COc1cc(cc(OC)c1OC)-n1ccc2c(c1)c(=O)nc1nc(N)nc(N)c21,333.3333333333333,6.477121254719663,COc1cc(-n2ccc3c4c(N)nc(N)nc4nc(=O)c-3c2)cc(OC)c1OC,KEPT
+-6,44568875.0,COc1ccc(OC)c(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)c1,11528.0,4.938246032194067,COc1ccc(OC)c(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)c1,KEPT
+-7,72725330.0,Nc1nc2[nH]c3cccc(Sc4cccc5ccccc45)c3c2c(=O)[nH]1,36.0,7.443697499232713,Nc1nc2[nH]c3cccc(Sc4cccc5ccccc45)c3c2c(=O)[nH]1,KEPT
+-8,72725265.0,Nc1nc2[nH]c3cccc(Sc4ccccc4)c3c2c(=O)[nH]1,23.0,7.638272163982407,Nc1nc2[nH]c3cccc(Sc4ccccc4)c3c2c(=O)[nH]1,KEPT
+-9,72725264.0,Nc1nc2[nH]c3cccc(Sc4ccc5ccccc5c4)c3c2c(=O)[nH]1,21.0,7.67778070526608,Nc1nc2[nH]c3cccc(Sc4ccc5ccccc5c4)c3c2c(=O)[nH]1,KEPT
+-10,134152200.0,Nc1nc2[nH]c(cc2c(=O)[nH]1)-c1cccc(Cl)c1,10000.0,5.0,Nc1nc2[nH]c(-c3cccc(Cl)c3)cc2c(=O)[nH]1,KEPT
+-11,60863.0,Cc1nc2ccc3ccc(CNc4ccc5C(=O)N(Cc5c4)[C@@H](CCC(O)=O)C(O)=O)cc3c2c(=O)[nH]1,368.5,6.43356250780493,Cc1nc2ccc3ccc(CNc4ccc5c(c4)CN([C@@H](CCC(=O)O)C(=O)O)C5=O)cc3c2c(=O)[nH]1,KEPT
+-12,484980.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,160.0,6.795880017344075,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1,KEPT
+-13,10471067.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)[N+]([O-])=O,244000.0,3.612610173661271,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc([N+](=O)[O-])cc1,KEPT
+-14,10065888.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)c(Cl)c1,11700.0,4.931814138253839,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)c(Cl)c1,KEPT
+-10,137300720.0,Nc1nc2[nH]c(-c3cccc(Cl)c3)cc2c(=O)[nH]1,10000.0,5.0,Nc1nc2[nH]c(-c3cccc(Cl)c3)cc2c(=O)[nH]1,REMOVED
+-9,136227773.0,Nc1nc2[nH]c3cccc(Sc4ccc5ccccc5c4)c3c2c(=O)[nH]1,21.0,7.677780705,Nc1nc2[nH]c3cccc(Sc4ccc5ccccc5c4)c3c2c(=O)[nH]1,REMOVED
+-6,135960753.0,COc1ccc(OC)c(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)c1,11528.0,4.938246032,COc1ccc(OC)c(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)c1,REMOVED
+-7,135566835.0,Nc1nc2[nH]c3cccc(Sc4cccc5ccccc45)c3c2c(=O)[nH]1,35.8,7.446116973,Nc1nc2[nH]c3cccc(Sc4cccc5ccccc45)c3c2c(=O)[nH]1,REMOVED
+-8,135566834.0,Nc1nc2[nH]c3cccc(Sc4ccccc4)c3c2c(=O)[nH]1,23.0,7.638272164,Nc1nc2[nH]c3cccc(Sc4ccccc4)c3c2c(=O)[nH]1,REMOVED
+-14,135543610.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)c(Cl)c1,11700.0,4.931814138,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)c(Cl)c1,REMOVED
+-13,135511915.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc([N+](=O)[O-])cc1,244000.0,3.612610174,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc([N+](=O)[O-])cc1,REMOVED
+-3,135497303.0,COc1cc(N2C=C3C(=O)N=c4nc(N)nc(N)c4=C3CC2)cc(OC)c1OC,1120.0,5.950781977,COc1cc(N2C=C3C(=O)N=c4nc(N)nc(N)c4=C3CC2)cc(OC)c1OC,REMOVED
+-5,135430649.0,COc1cc(-n2ccc3c4c(N)nc(N)nc4nc(=O)c-3c2)cc(OC)c1OC,220.798,6.656004865,COc1cc(-n2ccc3c4c(N)nc(N)nc4nc(=O)c-3c2)cc(OC)c1OC,REMOVED
+-2,135410875.0,Nc1nc2[nH]cc(CCc3ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc3)c2c(=O)[nH]1,1655.0,5.781202002,Nc1nc2[nH]cc(CCc3ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc3)c2c(=O)[nH]1,REMOVED
+-4,135406535.0,COc1c(Cl)c(-n2ccc3c4c(N)nc(N)nc4nc(=O)c-3c2)c(Cl)c(OC)c1OC,2300.0,5.638272164,COc1c(Cl)c(-n2ccc3c4c(N)nc(N)nc4nc(=O)c-3c2)c(Cl)c(OC)c1OC,REMOVED
+-12,135404992.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1,160.0,6.795880017,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1,REMOVED
+-11,135403832.0,Cc1nc2ccc3ccc(CNc4ccc5c(c4)CN([C@@H](CCC(=O)O)C(=O)O)C5=O)cc3c2c(=O)[nH]1,368.5,6.433562508,Cc1nc2ccc3ccc(CNc4ccc5c(c4)CN([C@@H](CCC(=O)O)C(=O)O)C5=O)cc3c2c(=O)[nH]1,REMOVED
+-1,135399760.0,Cc1c(Sc2ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc2)[nH]c2nc(N)[nH]c(=O)c12,2900.0,5.537602002,Cc1c(Sc2ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc2)[nH]c2nc(N)[nH]c(=O)c12,REMOVED
++group_id,cid,Smiles,Standard Value,pIC50 Value,stereo_specified,kept,collapsed_pIC50
++58,10433635.0,Cc1c(Sc2ccc(cc2)C(=O)N[C@@H](CCC(O)=O)C(O)=O)[nH]c2nc(N)[nH]c(=O)c12,2900.0,5.537602002101044,False,KEPT,5.537602002050522
++59,443388.0,Nc1nc2ccc(CN(CC#C)c3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)cc2c(=O)[nH]1,233.75,6.631248380455444,False,KEPT,6.56598724442204
++61,104758.0,CN(Cc1ccc2nc(C)[nH]c(=O)c2c1)c1ccc(s1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,1376.0,5.861381566100508,False,KEPT,5.861381566050254
++62,45040187.0,Nc1nc2[nH]cc(CCc3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c2c(=O)[nH]1,1666.6666666666667,5.778151250383644,False,KEPT,5.779676626191822
++92,44246319.0,CCC\C(=C\c1coc2nc(N)nc(N)c12)c1ccccc1OC,11800.0,4.928117992693875,True,KEPT,4.928117992846937
++93,44246320.0,COc1ccccc1\C(=C/c1coc2nc(N)nc(N)c12)C(C)C,7500.0,5.1249387366083,True,KEPT,5.12493873680415
++94,44246321.0,COc1ccccc1\C(=C/c1coc2nc(N)nc(N)c12)C1CC1,4600.0,5.337242168318426,True,KEPT,5.337242168159213
++95,44246322.0,CCCC\C(=C\c1coc2nc(N)nc(N)c12)c1ccccc1OC,30300.0,4.518557371497695,True,KEPT,4.518557371248848
++96,44246323.0,COc1ccccc1\C(CC(C)C)=C/c1coc2nc(N)nc(N)c12,24900.0,4.603800652904264,True,KEPT,4.603800652952132
++97,44246324.0,CCC(C)C(=C\c1coc2nc(N)nc(N)c12)\c1ccccc1OC,5700.0,5.2441251443275085,True,KEPT,5.244125144163754
++262,469603.0,COc1cc(cc(OC)c1OC)N1CCC2=c3c(N)nc(N)nc3=NC(=O)C2=C1,1120.0,5.950781977329818,False,KEPT,5.950781977164909
++263,91935442.0,COc1cc(cc(OC)c1OC)[NH+]1Cc2cnc3nc(N)nc(N)c3c2C=C1,760.0,6.119186407719209,False,KEPT,6.119186407812806
++264,469604.0,COc1c(Cl)c(c(Cl)c(OC)c1OC)-n1ccc2c(c1)c(=O)nc1nc(N)nc(N)c21,2300.0,5.638272163982407,False,KEPT,5.6382721639912035
++265,469605.0,COc1cc(cc(OC)c1OC)-n1ccc2c(c1)c(=O)nc1nc(N)nc(N)c21,333.3333333333333,6.477121254719663,False,KEPT,6.566563059859831
++347,3439.0,CN(Cc1coc2nc(N)nc(N)c12)c1ccc(cc1)C(=O)NC(CCC(O)=O)C(O)=O,19800.0,4.703334809738469,False,KEPT,4.703334809869235
++351,468708.0,Nc1nc(N)c2c(CNc3ccc(cc3)C(=O)NC(CCC(O)=O)C(O)=O)coc2n1,700.0,6.154901959985743,False,KEPT,6.154901959985743
++365,44568875.0,COc1ccc(OC)c(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)c1,11528.0,4.938246032194067,False,KEPT,4.938246032097034
++59,1405.0,Nc1nc2ccc(CN(CC#C)c3ccc(cc3)C(=O)NC(CCC(O)=O)C(O)=O)cc2c(=O)[nH]1,360.0,6.443697499232713,False,REMOVED,6.56598724442204
++369,72725330.0,Nc1nc2[nH]c3cccc(Sc4cccc5ccccc45)c3c2c(=O)[nH]1,36.0,7.443697499232713,False,KEPT,7.444907236116356
++370,72725265.0,Nc1nc2[nH]c3cccc(Sc4ccccc4)c3c2c(=O)[nH]1,23.0,7.638272163982407,False,KEPT,7.6382721639912035
++371,72725264.0,Nc1nc2[nH]c3cccc(Sc4ccc5ccccc5c4)c3c2c(=O)[nH]1,21.0,7.67778070526608,False,KEPT,7.67778070513304
++449,3331411.0,CCc1nc(N)nc(N)c1-c1ccc(Cl)c(c1)[N+]#N,23.0,7.638272163982407,False,KEPT,7.6382721639912035
++462,5479794.0,COc1cc(cc(OC)c1O)-c1nc2nc(N)nc(N)c2[nH]1,1000.0,6.0,False,KEPT,6.0
++480,44333886.0,Cc1cn(CCC2CC(O)C(COP(O)(O)=O)O2)c(=O)[nH]c1=O,2700.0,5.568636235841013,False,REMOVED,5.568636235920506
++263,469609.0,COc1cc(cc(OC)c1OC)N1Cc2cnc3nc(N)nc(N)c3c2C=C1,760.0,6.119186407719209,False,REMOVED,6.119186407812806
++656,134152200.0,Nc1nc2[nH]c(cc2c(=O)[nH]1)-c1cccc(Cl)c1,10000.0,5.0,False,KEPT,5.0
++697,60863.0,Cc1nc2ccc3ccc(CNc4ccc5C(=O)N(Cc5c4)[C@@H](CCC(O)=O)C(O)=O)cc3c2c(=O)[nH]1,368.5,6.43356250780493,False,KEPT,6.433562507902465
++698,484980.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)C(=O)N[C@@H](CCC(O)=O)C(O)=O,160.0,6.795880017344075,False,KEPT,6.7958800171720375
++720,10566619.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)cc1,3100.0,5.508638306165727,False,KEPT,5.508638306082863
++721,10782798.0,COc1ccc(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)cc1OC,20000.0,4.698970004336019,False,KEPT,4.698970004168009
++722,10471067.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(cc1)[N+]([O-])=O,244000.0,3.612610173661271,False,KEPT,3.6126101738306353
++723,10065888.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)c(Cl)c1,11700.0,4.931814138253839,False,KEPT,4.931814138126919
++351,158351.0,Nc1nc(N)c2c(CNc3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)coc2n1,700.0,6.154901959985743,False,REMOVED,6.154901959985743
++724,9948789.0,COc1ccc(OC)c(NCc2c[nH]c3nc(N)[nH]c(=O)c23)c1,2200.0,5.657577319177793,False,KEPT,5.6575773190888965
++725,9840204.0,Nc1nc2[nH]cc(CNc3ccc(Cl)cc3Cl)c2c(=O)[nH]1,2200.0,5.657577319177793,False,KEPT,5.6575773190888965
++726,9796929.0,COc1cc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)cc(OC)c1,2600.0,5.585026652029182,False,KEPT,5.585026652014591
++727,9819553.0,COc1cc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)cc(OC)c1OC,9300.0,5.031517051446065,False,KEPT,5.031517051223032
++729,10806235.0,COc1ccc(OC)c(c1)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,10300.0,4.987162775294828,False,KEPT,4.987162775147414
++730,10687788.0,COc1cc(OC)cc(c1)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,4200.0,5.376750709602099,False,KEPT,5.376750709801049
++731,9818659.0,Nc1nc2[nH]cc(CNc3cc(Cl)ccc3Cl)c2c(=O)[nH]1,660.0,6.180456064458132,False,KEPT,6.180456064229066
++732,9926004.0,Nc1nc2[nH]cc(CNc3cccc(Cl)c3)c2c(=O)[nH]1,3500.0,5.455931955649724,False,KEPT,5.4559319558248625
++733,9883365.0,COc1ccc(NCc2c[nH]c3nc(N)[nH]c(=O)c23)c(OC)c1,7100.0,5.1487416512809245,False,KEPT,5.148741651140462
++734,11792794.0,COc1cc(cc(OC)c1OC)N(C)Cc1c[nH]c2nc(N)[nH]c(=O)c12,37000.0,4.431798275933005,False,KEPT,4.431798275966503
++735,10477651.0,Nc1nc2[nH]cc(CNc3ccc(cc3)C(=O)N[C@@H](CCC(O)=O)C(O)=O)c2c(=O)[nH]1,8000.0,5.096910013008056,False,KEPT,5.0969100130040275
++736,9883700.0,Nc1nc2[nH]cc(CNc3cc(Cl)cc(Cl)c3)c2c(=O)[nH]1,4100.0,5.3872161432802645,False,KEPT,5.387216143140132
++449,11132208.0,CCc1nc(N)nc(N)c1-c1ccc(Cl)c([N+]#N)c1.F[B-](F)(F)F,23.0,7.638272164,False,REMOVED,7.6382721639912035
++656,137300720.0,Nc1nc2[nH]c(-c3cccc(Cl)c3)cc2c(=O)[nH]1,10000.0,5.0,False,REMOVED,5.0
++371,136227773.0,Nc1nc2[nH]c3cccc(Sc4ccc5ccccc5c4)c3c2c(=O)[nH]1,21.0,7.677780705,False,REMOVED,7.67778070513304
++365,135960753.0,COc1ccc(OC)c(Sc2c(C)[nH]c3nc(N)[nH]c(=O)c23)c1,11528.0,4.938246032,False,REMOVED,4.938246032097034
++369,135566835.0,Nc1nc2[nH]c3cccc(Sc4cccc5ccccc45)c3c2c(=O)[nH]1,35.8,7.446116973,False,REMOVED,7.444907236116356
++370,135566834.0,Nc1nc2[nH]c3cccc(Sc4ccccc4)c3c2c(=O)[nH]1,23.0,7.638272164,False,REMOVED,7.6382721639912035
++735,135545795.0,Nc1nc(O)c2c(CNc3ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc3)c[nH]c2n1,8000.0,5.096910013,False,REMOVED,5.0969100130040275
++723,135543610.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(Cl)c(Cl)c1,11700.0,4.931814138,False,REMOVED,4.931814138126919
++729,135529761.0,COc1ccc(OC)c(N(C)Cc2c[nH]c3nc(N)nc(O)c23)c1,10300.0,4.987162775,False,REMOVED,4.987162775147414
++730,135528659.0,COc1cc(OC)cc(N(C)Cc2c[nH]c3nc(N)nc(O)c23)c1,4200.0,5.37675071,False,REMOVED,5.376750709801049
++725,135513899.0,Nc1nc(O)c2c(CNc3ccc(Cl)cc3Cl)c[nH]c2n1,2200.0,5.657577319,False,REMOVED,5.6575773190888965
++722,135511915.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc([N+](=O)[O-])cc1,244000.0,3.612610174,False,REMOVED,3.6126101738306353
++262,135497303.0,COc1cc(N2C=C3C(=O)N=c4nc(N)nc(N)c4=C3CC2)cc(OC)c1OC,1120.0,5.950781977,False,REMOVED,5.950781977164909
++724,135493459.0,COc1ccc(OC)c(NCc2c[nH]c3nc(N)nc(O)c23)c1,2200.0,5.657577319,False,REMOVED,5.6575773190888965
++734,135476159.0,COc1cc(N(C)Cc2c[nH]c3nc(N)nc(O)c23)cc(OC)c1OC,37000.0,4.431798276,False,REMOVED,4.431798275966503
++721,135462247.0,COc1ccc(Sc2c(C)[nH]c3nc(N)nc(O)c23)cc1OC,20000.0,4.698970004,False,REMOVED,4.698970004168009
++720,135461759.0,Cc1[nH]c2nc(N)nc(O)c2c1Sc1ccc(Cl)cc1,3100.0,5.508638306,False,REMOVED,5.508638306082863
++733,135444570.0,COc1ccc(NCc2c[nH]c3nc(N)nc(O)c23)c(OC)c1,7100.0,5.148741651,False,REMOVED,5.148741651140462
++59,135438608.0,C#CCN(Cc1ccc2[nH]c(N)nc(=O)c2c1)c1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1,245.5,6.609948504,False,REMOVED,6.56598724442204
++736,135433714.0,Nc1nc(O)c2c(CNc3cc(Cl)cc(Cl)c3)c[nH]c2n1,4100.0,5.387216143,False,REMOVED,5.387216143140132
++265,135430649.0,COc1cc(-n2ccc3c4c(N)nc(N)nc4nc(=O)c-3c2)cc(OC)c1OC,220.798,6.656004865,False,REMOVED,6.566563059859831
++726,135422947.0,COc1cc(NCc2c[nH]c3nc(N)nc(O)c23)cc(OC)c1,2600.0,5.585026652,False,REMOVED,5.585026652014591
++62,135410875.0,Nc1nc2[nH]cc(CCc3ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc3)c2c(=O)[nH]1,1655.0,5.781202002,False,REMOVED,5.779676626191822
++727,135409517.0,COc1cc(NCc2c[nH]c3nc(N)nc(O)c23)cc(OC)c1OC,9300.0,5.031517051,False,REMOVED,5.031517051223032
++731,135409485.0,Nc1nc(O)c2c(CNc3cc(Cl)ccc3Cl)c[nH]c2n1,660.0,6.180456064,False,REMOVED,6.180456064229066
++732,135407347.0,Nc1nc(O)c2c(CNc3cccc(Cl)c3)c[nH]c2n1,3500.0,5.455931956,False,REMOVED,5.4559319558248625
++264,135406535.0,COc1c(Cl)c(-n2ccc3c4c(N)nc(N)nc4nc(=O)c-3c2)c(Cl)c(OC)c1OC,2300.0,5.638272164,False,REMOVED,5.6382721639912035
++698,135404992.0,Cc1[nH]c2nc(N)[nH]c(=O)c2c1Sc1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1,160.0,6.795880017,False,REMOVED,6.7958800171720375
++697,135403832.0,Cc1nc2ccc3ccc(CNc4ccc5c(c4)CN([C@@H](CCC(=O)O)C(=O)O)C5=O)cc3c2c(=O)[nH]1,368.5,6.433562508,False,REMOVED,6.433562507902465
++59,135402053.0,C#CCN(Cc1ccc2[nH]c(N)nc(=O)c2c1)c1ccc(C(=O)NC(CCC(=O)O)C(=O)O)cc1,263.6,6.579054594,False,REMOVED,6.56598724442204
++61,135400182.0,Cc1nc(=O)c2cc(CN(C)c3ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)s3)ccc2[nH]1,1376.0,5.861381566,False,REMOVED,5.861381566050254
++58,135399760.0,Cc1c(Sc2ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc2)[nH]c2nc(N)[nH]c(=O)c12,2900.0,5.537602002,False,REMOVED,5.537602002050522
++480,90663161.0,Cc1cn(CC[C@H]2C[C@H](O)[C@@H](COP(=O)(O)O)O2)c(=O)[nH]c1=O,2700.0,5.568636236,True,KEPT,5.568636235920506
++94,52947802.0,COc1ccccc1C(=Cc1coc2nc(=N)[nH]c(N)c12)C1CC1,4600.0,5.337242168,False,REMOVED,5.337242168159213
++95,52947801.0,CCCCC(=Cc1coc2nc(=N)[nH]c(N)c12)c1ccccc1OC,30300.0,4.518557371,False,REMOVED,4.518557371248848
++96,52946619.0,COc1ccccc1C(=Cc1coc2nc(=N)[nH]c(N)c12)CC(C)C,24900.0,4.603800653,False,REMOVED,4.603800652952132
++97,52945403.0,CCC(C)C(=Cc1coc2nc(=N)[nH]c(N)c12)c1ccccc1OC,5700.0,5.244125144,False,REMOVED,5.244125144163754
++92,52944152.0,CCCC(=Cc1coc2nc(=N)[nH]c(N)c12)c1ccccc1OC,11800.0,4.928117993,False,REMOVED,4.928117992846937
++93,52942956.0,COc1ccccc1C(=Cc1coc2nc(=N)[nH]c(N)c12)C(C)C,7500.0,5.124938737,False,REMOVED,5.12493873680415
++263,49796224.0,COc1cc(N2C=Cc3c(cnc4nc(N)nc(N)c34)C2)cc(OC)c1OC.O=C(O)C(F)(F)F,760.0,6.119186408,False,REMOVED,6.119186407812806
++462,457716.0,COc1cc(-c2nc3c(N)nc(N)nc3[nH]2)cc(OC)c1O,1000.0,6.0,False,REMOVED,6.0
++347,158376.0,CN(Cc1coc2nc(N)nc(N)c12)c1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1,19800.0,4.70333481,False,REMOVED,4.703334809869235
+diff --git a/latex/data_variables.tex b/latex/data_variables.tex
+index edf3099..2fb1b36 100644
+--- a/latex/data_variables.tex
++++ b/latex/data_variables.tex
+@@ -1,9 +1,11 @@
+ % Auto-generated by 00_prepare_dataset.py
+ \newcommand{\DataNRaw}{875}
++\newcommand{\DataNMixtures}{1}
+ \newcommand{\DataNOutliers}{2}
+-\newcommand{\DataNAfterOutliers}{873}
+-\newcommand{\DataNDuplicatesRemoved}{14}
+-\newcommand{\DataNMain}{859}
+-\newcommand{\DataNSensitivity}{861}
+-\newcommand{\DataNDuplicateGroups}{14}
+-\newcommand{\DataDuplicateMaxSpread}{0.18}
++\newcommand{\DataNAfterOutliers}{872}
++\newcommand{\DataNDuplicatesRemoved}{45}
++\newcommand{\DataNMain}{827}
++\newcommand{\DataNSensitivity}{829}
++\newcommand{\DataNDuplicateGroups}{42}
++\newcommand{\DataNReplicatesAveraged}{4}
++\newcommand{\DataDuplicateMaxSpread}{0.19}
+diff --git a/logs/00_prepare_dataset.log b/logs/00_prepare_dataset.log
+index f9e7387..70dabb2 100644
+--- a/logs/00_prepare_dataset.log
++++ b/logs/00_prepare_dataset.log
+@@ -1,4 +1,4 @@
+-=== START LOG: 00_prepare_dataset.py [2026-10-23 07:33:01] ===
++=== START LOG: 00_prepare_dataset.py [2026-11-11 23:26:26] ===
+ 
+ 
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+@@ -7,17 +7,21 @@
+   Builds the two training sets from the raw table. Extreme potencies are those outside Q1 -
+   1.5*IQR and Q3 + 1.5*IQR         (Tukey fences) of the pIC50 distribution. They are removed for
+   the main analysis; a second set keeps them so the         pipeline can later measure how much
+-  they change the conclusions (sensitivity analysis, steps S01/S02/10).         Then structures
+-  that appear more than once (same canonical SMILES, different identifiers) are collapsed to one
+-  row,         because a duplicate in both the training and the test part of a fold would leak the
+-  answer.
++  they change the conclusions (sensitivity analysis, steps S01/S02/10).         Then records that
++  describe one compound are collapsed to one row, because a duplicate in both the training and
++  the test part of a fold would leak the answer. Two records can describe one compound without
++  sharing a SMILES         string, so they are compared after standardization (largest fragment,
++  neutralized, canonical tautomer) rather         than as written; the policy is in
++  qsartools.standardize. Records that describe a mixture of two different         compounds are
++  dropped first, because no single structure represents them.
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-[DATA] 875 raw rows | pIC50 Tukey fences [2.060, 10.800] | 2 outside
++[MIXTURE] cid=52943038 pIC50=5.357 describes two different compounds; dropped
++[DATA] 874 raw rows | pIC50 Tukey fences [2.059, 10.801] | 2 outside
+ [OUTLIER] cid=269323 pIC50=11.678 (high fence)
+ [OUTLIER] cid=44424991 pIC50=1.559 (low fence)
+-[DATA] main set: 859 rows -> V2-combined_bd_chmbl_unique_dedup.csv
+-[DATA] sensitivity set (extremes kept): 861 rows -> V2-combined_bd_chmbl_unique_dedup_with_outliers.csv
+-[DATA] 14 duplicated structures (14 rows removed) -> V2-combined_bd_chmbl_unique_duplicates.csv
++[DATA] main set: 827 rows -> V2-combined_bd_chmbl_unique_dedup.csv
++[DATA] sensitivity set (extremes kept): 829 rows -> V2-combined_bd_chmbl_unique_dedup_with_outliers.csv
++[DATA] 42 duplicated structures (45 rows removed) -> V2-combined_bd_chmbl_unique_duplicates.csv
+ 
+ === END LOG: 00_prepare_dataset.py [EXIT CODE: 0] ===
+ 
+diff --git a/scripts/00_prepare_dataset.py b/scripts/00_prepare_dataset.py
+index 3a5a334..b37b34a 100644
+--- a/scripts/00_prepare_dataset.py
++++ b/scripts/00_prepare_dataset.py
+@@ -6,45 +6,80 @@ Output: *_dedup.csv               main analysis set (pIC50 outside the Tukey fen
+         *_dedup_with_outliers.csv sensitivity set (same, but extreme pIC50 values kept; used by steps S01/S02/10)
+         *_outliers.csv            the removed extreme values and the fence they violated
+         *_duplicates.csv          every duplicated structure, with the row that was kept
+-Duplicates are rows with the same RDKit canonical (isomeric) SMILES; the first occurrence is kept.
++Duplicates are rows that describe one compound after standardization (largest fragment, neutralized, canonical
++tautomer), which the policy of qsartools.standardize defines; replicate measurements of one compound are averaged.
+ """
+ import os
+ import sys
+ 
+ import pandas as pd
+-from rdkit import Chem, RDLogger
++from rdkit import RDLogger
+ 
+ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ from paths_config import DATA_DIR, LATEX_DATA, LOGS_DIR, RAW_FILE, MAIN_FILE, SENS_FILE
+ from logger_utils import setup_logger, explain
++from qsartools.standardize import duplicate_groups, is_mixture, standard_smiles
+ 
+ RDLogger.DisableLog("rdApp.*")
+ 
+ IQR_FACTOR = 1.5
+ TARGET = "pIC50 Value"
++# Two measurements of one compound that differ by less than this count as the same measurement entered twice
++DUPLICATE_TOLERANCE = 1e-6
++# Averaging replicates of one compound is sound while they disagree by about as much as the assay does (an order of
++# 0.5 log units for IC50 gathered from different sources). Beyond this, averaging would hide a disagreement that
++# should be looked at, so the step says so instead of collapsing them quietly.
++REPLICATE_MAX_SPREAD = 1.0
+ STEM = os.path.join(DATA_DIR, "V2-combined_bd_chmbl_unique")
+ OUTLIERS_CSV = STEM + "_outliers.csv"
+ DUPLICATES_CSV = STEM + "_duplicates.csv"
+ 
+ 
+-def canonical(smiles):
+-    mol = Chem.MolFromSmiles(smiles)
+-    return Chem.MolToSmiles(mol) if mol is not None else None
+-
+-
+ def collapse_duplicates(df):
+-    """Returns (unique rows, duplicate report). The report holds every member of a duplicated group."""
++    """Returns (unique rows, duplicate report). The report holds every member of a duplicated group.
++
++    One row survives per compound, as qsartools.standardize.duplicate_groups defines it. The row kept is the one that
++    specifies stereochemistry, so the surviving SMILES is the more informative of the pair; among equally specified
++    members the first occurrence wins. The target of a group is the mean of its members, which matters only for the
++    groups whose replicate measurements disagree: the report gives their spread so the averaging is auditable.
++    """
+     df = df.copy()
+-    df["canonical_smiles"] = df["Smiles"].map(canonical)
+-    if df["canonical_smiles"].isna().any():
+-        raise ValueError(f"{int(df['canonical_smiles'].isna().sum())} SMILES could not be parsed by RDKit")
+-    dup_mask = df.duplicated("canonical_smiles", keep=False)
+-    report = df[dup_mask].copy()
+-    report["group_id"] = report.groupby("canonical_smiles", sort=False).ngroup() + 1
+-    report["kept"] = ~report.duplicated("canonical_smiles", keep="first")
++    standardized = standard_smiles(df["Smiles"])
++    if (standardized == "").any():
++        raise ValueError(f"{int((standardized == '').sum())} SMILES could not be parsed by RDKit")
++    df["compound"] = duplicate_groups(df["Smiles"], df[TARGET], tolerance=DUPLICATE_TOLERANCE)
++    df["stereo_specified"] = standardized != standard_smiles(df["Smiles"], keep_stereo=False)
++    collapsed_target = df.groupby("compound")[TARGET].mean()
++
++    ranked = df.sort_values(["compound", "stereo_specified"], ascending=[True, False], kind="mergesort")
++    kept_rows = sorted(ranked.drop_duplicates("compound", keep="first").index)
++    report = df[df.duplicated("compound", keep=False)].copy()
++    report["group_id"] = report["compound"] + 1
++    report["kept"] = report.index.isin(kept_rows)
+     report["kept"] = report["kept"].map({True: "KEPT", False: "REMOVED"})
+-    report = report[["group_id"] + [c for c in report.columns if c != "group_id"]]
+-    return df.drop_duplicates("canonical_smiles", keep="first").drop(columns="canonical_smiles"), report
++    report["collapsed_pIC50"] = report["compound"].map(collapsed_target)
++    report = report[["group_id"] + [c for c in report.columns if c not in ("group_id", "compound")]]
++
++    unique = df.loc[kept_rows].copy()
++    unique[TARGET] = unique["compound"].map(collapsed_target)
++    return unique.drop(columns=["compound", "stereo_specified"]), report
++
++
++def curate(raw):
++    """Returns (usable rows, dropped mixtures, outlier mask over the usable rows, the Tukey fences).
++
++    The two steps that precede deduplication, in the order that matters: a record describing a mixture of two
++    different compounds is dropped first, so that it cannot shift the quantiles, and the fences are then taken from
++    the potencies of the records that remain.
++
++    Args:
++        raw: the curated raw table, with a Smiles column and the target, and no missing values in either.
++    """
++    mixtures = raw[is_mixture(raw["Smiles"])]
++    usable = raw.drop(index=mixtures.index).reset_index(drop=True)
++    q1, q3 = usable[TARGET].quantile([0.25, 0.75])
++    low, high = q1 - IQR_FACTOR * (q3 - q1), q3 + IQR_FACTOR * (q3 - q1)
++    return usable, mixtures, (usable[TARGET] < low) | (usable[TARGET] > high), (low, high)
+ 
+ 
+ def main():
+@@ -53,14 +88,18 @@ def main():
+         Builds the two training sets from the raw table. Extreme potencies are those outside Q1 - 1.5*IQR and Q3 + 1.5*IQR
+         (Tukey fences) of the pIC50 distribution. They are removed for the main analysis; a second set keeps them so the
+         pipeline can later measure how much they change the conclusions (sensitivity analysis, steps S01/S02/10).
+-        Then structures that appear more than once (same canonical SMILES, different identifiers) are collapsed to one row,
+-        because a duplicate in both the training and the test part of a fold would leak the answer.
++        Then records that describe one compound are collapsed to one row, because a duplicate in both the training and
++        the test part of a fold would leak the answer. Two records can describe one compound without sharing a SMILES
++        string, so they are compared after standardization (largest fragment, neutralized, canonical tautomer) rather
++        than as written; the policy is in qsartools.standardize. Records that describe a mixture of two different
++        compounds are dropped first, because no single structure represents them.
+     """)
+ 
+     raw = pd.read_csv(RAW_FILE).dropna(subset=["Smiles", TARGET]).reset_index(drop=True)
+-    q1, q3 = raw[TARGET].quantile([0.25, 0.75])
+-    low, high = q1 - IQR_FACTOR * (q3 - q1), q3 + IQR_FACTOR * (q3 - q1)
+-    is_out = (raw[TARGET] < low) | (raw[TARGET] > high)
++    n_read = len(raw)
++    raw, mixtures, is_out, (low, high) = curate(raw)
++    for _, r in mixtures.iterrows():
++        print(f"[MIXTURE] cid={r['cid']:.0f} pIC50={r[TARGET]:.3f} describes two different compounds; dropped", flush=True)
+     print(f"[DATA] {len(raw)} raw rows | pIC50 Tukey fences [{low:.3f}, {high:.3f}] | {int(is_out.sum())} outside", flush=True)
+ 
+     outliers = raw[is_out].assign(fence_violated=lambda d: d[TARGET].map(lambda v: "low" if v < low else "high"))
+@@ -78,9 +117,16 @@ def main():
+     print(f"[DATA] {dup_report_all['group_id'].nunique()} duplicated structures "
+           f"({int((dup_report_all['kept'] == 'REMOVED').sum())} rows removed) -> {os.path.basename(DUPLICATES_CSV)}", flush=True)
+     group_spread = dup_report.groupby("group_id")[TARGET].agg(lambda v: v.max() - v.min())
+-    values = {"DataNRaw": len(raw), "DataNOutliers": len(outliers), "DataNAfterOutliers": int((~is_out).sum()),
++    for group_id in group_spread[group_spread > REPLICATE_MAX_SPREAD].index:
++        members = dup_report[dup_report["group_id"] == group_id]
++        print(f"[WARN] group {group_id} averages replicates that disagree by {group_spread[group_id]:.2f} pIC50 units "
++              f"(cids {', '.join(f'{c:.0f}' for c in members['cid'])}); check the assays before trusting the mean",
++              flush=True)
++    values = {"DataNRaw": n_read, "DataNMixtures": len(mixtures), "DataNOutliers": len(outliers),
++              "DataNAfterOutliers": int((~is_out).sum()),
+               "DataNDuplicatesRemoved": int((~is_out).sum()) - len(main_set), "DataNMain": len(main_set),
+               "DataNSensitivity": len(sens_set), "DataNDuplicateGroups": int(dup_report["group_id"].nunique()),
++              "DataNReplicatesAveraged": int((group_spread > DUPLICATE_TOLERANCE).sum()),
+               "DataDuplicateMaxSpread": f"{group_spread.max():.2f}" if len(group_spread) else "0.00"}
+     os.makedirs(os.path.dirname(LATEX_DATA), exist_ok=True)
+     with open(LATEX_DATA, "w", encoding="utf-8") as f:
+diff --git a/scripts/01_nested_cv_stacking.py b/scripts/01_nested_cv_stacking.py
+index d9ea432..c37b212 100644
+--- a/scripts/01_nested_cv_stacking.py
++++ b/scripts/01_nested_cv_stacking.py
+@@ -197,6 +197,9 @@ def nested_cv_for_mode(mode, df_clean, cfg):
+             'N_features_total': n_features_total, 'N_features_selected': n_selected,
+             'N_predictions_clipped': record['N_predictions_clipped'],
+             'Time_s': record['Time_s'],
++            # Time_s is wall-clock, and the inner search ran on this many cores: without them the cost of a fold
++            # cannot be compared with a neural fold trained on a different number (step 19 records its own)
++            'Cores': cfg['N_JOBS'],
+         })
+         print(f"[{mode}] Fold {record['Fold'] + 1}/{total_folds} -> Best: {record['Selected_Model']:<15} | "
+               f"R2_outer: {record['R2_outer']:.4f} | MAE: {record['MAE_outer']:.4f} ({record['Time_s']:.1f}s)", flush=True)
+diff --git a/scripts/03_y_randomization.py b/scripts/03_y_randomization.py
+index 5c34591..79ea30e 100644
+--- a/scripts/03_y_randomization.py
++++ b/scripts/03_y_randomization.py
+@@ -31,8 +31,8 @@ logger = logging.getLogger(__name__)
+ # =========================================================
+ # 1. DYNAMIC DISCOVERY OF THE BEST MODEL
+ # =========================================================
+-# Architecture of the deployed screening model (DEPLOYED_ARCHITECTURE in paths_config, shared with step 04)
+-DEPLOYED_MODE = 'morgan'
++# The architecture and representation of the deployed screening model are DEPLOYED_ARCHITECTURE and DEPLOYED_MODE in
++# paths_config, shared with step 04 and checked against step 01 in main().
+ # Rucker et al. (2007): y-randomization must repeat the whole model-building procedure, and its result is compared with
+ # models built on random pseudodescriptors. "architecture" is the stacking on all 2048 bits; "procedure" adds the
+ # out-of-fold permutation-importance bit selection of step 04 in front of it, redone inside every training set.
+@@ -83,6 +83,7 @@ def main():
+         predicting the average potency, negative is worse than that.
+     """)
+ 
++    check_deployed_architecture()
+     best_mode, best_architecture = DEPLOYED_MODE, '+'.join(DEPLOYED_ARCHITECTURE)
+     logger.info(f"Deployed model -> representation: '{best_mode}', architecture: '{best_architecture}'")
+ 
+diff --git a/scripts/04_augmentation_training.py b/scripts/04_augmentation_training.py
+index cd80d2a..174f2bd 100644
+--- a/scripts/04_augmentation_training.py
++++ b/scripts/04_augmentation_training.py
+@@ -27,7 +27,7 @@ from qsartools.feature_selection import oof_permutation_importance, permutation_
+ from qsartools.featurization import morgan_fingerprints
+ from qsartools.latex import newcommand as macro
+ from qsartools.models import base_regressors, stacking_regressor
+-from qsartools.splits import holdout_split
++from qsartools.splits import fingerprint_groups, holdout_split
+ from qsartools.stats import bootstrap_distribution, bootstrap_p_value, percentile_interval
+ 
+ RDLogger.DisableLog('rdApp.*')
+@@ -272,6 +272,7 @@ def run():
+     # Initialize unified logger
+     log_file_path = os.path.join(LOGS_DIR, "04_augmentation_training.log")
+     setup_logger(log_file_path)
++    check_deployed_architecture()
+ 
+     logger.info("=" * 80)
+     logger.info("04_augmentation_training.py — Feature Selection & Gaussian Augmentation Benchmark")
+@@ -309,8 +310,10 @@ def run():
+     X_all = build_X(df['Smiles'].tolist())
+     y_all = df['pIC50 Value'].values
+ 
+-    # 2. Train / Test Split (15% test held-out BEFORE selection/augmentation)
+-    dev_idx, test_idx = holdout_split(len(y_all), test_size=TEST_SIZE, seed=RANDOM_STATE)
++    # 2. Train / Test Split (15% test held-out BEFORE selection/augmentation), grouping the molecules that share a
++    # fingerprint so that the hold-out cannot contain a compound the development set already answers for
++    dev_idx, test_idx = holdout_split(len(y_all), test_size=TEST_SIZE, seed=RANDOM_STATE,
++                                      groups=fingerprint_groups(df['Smiles'].tolist()))
+     X_dev, X_test, y_dev, y_test = X_all[dev_idx], X_all[test_idx], y_all[dev_idx], y_all[test_idx]
+     logger.info(f"Data Split: Dev={len(y_dev)} | Test held-out={len(y_test)} (isolated from tuning/augmentation)")
+ 
+diff --git a/scripts/05_virtual_screening.py b/scripts/05_virtual_screening.py
+index 7fcb2f1..214a401 100644
+--- a/scripts/05_virtual_screening.py
++++ b/scripts/05_virtual_screening.py
+@@ -22,7 +22,7 @@ from qsartools.applicability_domain import (contains_only_elements, fit_similari
+ from qsartools.featurization import morgan_fingerprints, standardize_ligand
+ from qsartools.latex import format_macros
+ from qsartools.ligand_efficiency import ligand_efficiency_metrics
+-from qsartools.splits import holdout_split
++from qsartools.splits import fingerprint_groups, holdout_split
+ from qsartools.stats import conformal_halfwidth
+ 
+ RDLogger.DisableLog('rdApp.*')
+@@ -53,7 +53,8 @@ def calibrate_conformal(model, mask, alpha=CONFORMAL_ALPHA):
+     y = df['pIC50 Value'].to_numpy(dtype=float)
+     # Same positions as step 04: raw SMILES, no standardization, and the split taken on the row order of TRAIN_FILE
+     X = morgan_fingerprints(df['Smiles'].tolist()).astype(float)
+-    _, calibration_idx = holdout_split(len(y), test_size=TEST_SIZE, seed=RANDOM_STATE)
++    _, calibration_idx = holdout_split(len(y), test_size=TEST_SIZE, seed=RANDOM_STATE,
++                                       groups=fingerprint_groups(df['Smiles'].tolist()))
+     X_calibration = X[calibration_idx][:, mask] if mask is not None else X[calibration_idx]
+     residuals = y[calibration_idx] - np.asarray(model.predict(X_calibration), dtype=float).ravel()
+     return {"half_width": conformal_halfwidth(residuals, alpha=alpha), "coverage": 100 * (1 - alpha),
+diff --git a/scripts/11_check_manuscript.py b/scripts/11_check_manuscript.py
+index 21d0c45..62406c6 100644
+--- a/scripts/11_check_manuscript.py
++++ b/scripts/11_check_manuscript.py
+@@ -14,7 +14,7 @@ import re
+ import sys
+ 
+ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+-from paths_config import ROOT, LATEX_DIR as LATEX_DIR_LOCAL, LOGS_DIR
++from paths_config import ROOT, OUT_ROOT, LATEX_DIR as LATEX_DIR_LOCAL, LOGS_DIR
+ from logger_utils import setup_logger, explain
+ 
+ # Kernel and class commands that happen to be camel case, which the heuristic below would otherwise read as
+@@ -129,7 +129,8 @@ def check_document(main_tex):
+ # while they sit in seventeen generated files. This writes one searchable index of all of them, with the current value,
+ # whether the text already cites it and where, and the command that regenerates its family. Notes are kept in a
+ # hand-written CSV and merged in, so that a suggestion survives the next regeneration.
+-MACROS_MD = os.path.join(ROOT, "MACROS.md")
++# The catalogue is a generated file, so a redirected run writes its own copy and leaves the real one alone
++MACROS_MD = os.path.join(OUT_ROOT, "MACROS.md")
+ MACRO_NOTES_CSV = os.path.join(ROOT, "macro_notes.csv")
+ MACRO_FAMILIES_CSV = os.path.join(ROOT, "macro_families.csv")
+ NEWCOMMAND = re.compile(r"\\newcommand\{\\(\w+)\}\{([^}]*)\}")
+diff --git a/scripts/14_export_folds.py b/scripts/14_export_folds.py
+index a41f874..21d059b 100644
+--- a/scripts/14_export_folds.py
++++ b/scripts/14_export_folds.py
+@@ -6,7 +6,7 @@ import pandas as pd
+ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+ from paths_config import *
+ from logger_utils import setup_logger, explain
+-from qsartools.splits import holdout_split, outer_splits
++from qsartools.splits import fingerprint_groups, holdout_split, outer_splits
+ 
+ FOLDS_CSV = os.path.join(RESULTS_DIR, "14_outer_folds.csv")
+ 
+@@ -44,8 +44,9 @@ def main():
+ 
+     parts = fold_rows(smiles, cids, "random") + fold_rows(smiles, cids, "scaffold")
+ 
+-    # Same call as step 04, which splits arrays of this length with the same seed
+-    dev_idx, test_idx = holdout_split(len(df), test_size=TEST_SIZE, seed=RANDOM_STATE)
++    # Same call as step 04: same length, same seed and the same grouping key
++    dev_idx, test_idx = holdout_split(len(df), test_size=TEST_SIZE, seed=RANDOM_STATE,
++                                      groups=fingerprint_groups(smiles))
+     for role, idx in (("train", dev_idx), ("test", test_idx)):
+         parts.append(pd.DataFrame({"split_kind": "holdout", "fold": 0, "repeat": 0, "role": role, "cid": cids[idx]}))
+ 
+diff --git a/scripts/19_gnn_strong_baselines.py b/scripts/19_gnn_strong_baselines.py
+index 60bfab1..adc059c 100644
+--- a/scripts/19_gnn_strong_baselines.py
++++ b/scripts/19_gnn_strong_baselines.py
+@@ -123,7 +123,10 @@ def run_task(task):
+         raise ValueError(f"Unknown variant '{variant}'")
+     r2, mae = float(r2_score(y[te], pred)), float(mean_absolute_error(y[te], pred))
+     print(f"  {variant:<12} fold {fold:>2} R2={r2:.4f} MAE={mae:.4f} ({time.time() - t0:.0f}s)", flush=True)
+-    return (dict(variant=variant, Fold=fold, R2=r2, MAE=mae, N_train=len(tr), N_test=len(te), Time_s=time.time() - t0),
++    # Cores: this fold trained inside one worker with that many threads, so Time_s is wall-clock on `threads` cores
++    # and only Time_s x Cores can be compared with a classical fold, whose inner search used far more (step 01)
++    return (dict(variant=variant, Fold=fold, R2=r2, MAE=mae, N_train=len(tr), N_test=len(te), Time_s=time.time() - t0,
++                 Cores=threads),
+             pd.DataFrame(dict(variant=variant, Fold=fold, row=te, y_true=y[te], y_pred=pred)))
+ 
+ 
+@@ -302,9 +305,17 @@ def main():
+     scores = pd.read_csv(CHECKPOINT_19)
+     checkpoint = pd.read_csv(CHECKPOINT_FILE)
+     gnn_default = pd.read_csv(GNN_FOLD_SCORES_CSV).sort_values("Fold").reset_index(drop=True)
+-    morgan_minutes = checkpoint[checkpoint["Mode"] == "morgan"]["Time_s"].mean() / 60
++    morgan = checkpoint[checkpoint["Mode"] == "morgan"]
++    morgan_minutes = morgan["Time_s"].mean() / 60
+     # Reported in minutes so that the neural and classical costs share a unit in the text
+     values = {"ClassicalMorganFoldMinutes": f"{morgan_minutes:.1f}"}
++    # Wall-clock minutes answer "how long did I wait", not "what did it cost": a classical fold spreads its inner
++    # search over N_JOBS cores while a neural fold trains on the threads of one worker, so the two wall-clock figures
++    # describe different machines. Core-minutes (wall clock x cores) is the comparable unit, and is exported whenever
++    # both sides recorded the cores they ran on. Runs from before that column exists export the wall-clock figures only.
++    morgan_core_minutes = (morgan["Time_s"] * morgan["Cores"]).mean() / 60 if "Cores" in morgan else None
++    if morgan_core_minutes is not None:
++        values["ClassicalMorganFoldCoreMinutes"] = f"{morgan_core_minutes:.0f}"
+     tables, summary = [], {}
+     for variant in VARIANTS:
+         s = scores[scores["variant"] == variant].sort_values("Fold").reset_index(drop=True)
+@@ -317,7 +328,15 @@ def main():
+         values[f"{label}RTwoMean"], values[f"{label}RTwoStd"] = f"{s['R2'].mean():.3f}", f"{s['R2'].std(ddof=1):.3f}"
+         values[f"{label}Mae"], values[f"{label}FoldMinutes"] = f"{s['MAE'].mean():.3f}", f"{s['Time_s'].mean() / 60:.1f}"
+         cost_factor = s["Time_s"].mean() / 60 / morgan_minutes
+-        values[f"{label}CostFactor"] = f"{cost_factor:.1f}" if cost_factor >= 1 else f"{cost_factor:.2f}"
++
++        def as_factor(value):
++            return f"{value:.1f}" if value >= 1 else f"{value:.2f}"
++
++        values[f"{label}CostFactor"] = as_factor(cost_factor)  # wall clock, on the cores each run happened to get
++        if morgan_core_minutes is not None and "Cores" in s:
++            core_minutes = (s["Time_s"] * s["Cores"]).mean() / 60
++            values[f"{label}FoldCoreMinutes"] = f"{core_minutes:.0f}"
++            values[f"{label}CostFactorCores"] = as_factor(core_minutes / morgan_core_minutes)
+         table, macros = compare_to_classical(s, checkpoint, f"{label}Vs")
+         values.update(macros)
+         tables.append(table.assign(model=label))
+diff --git a/scripts/paths_config.py b/scripts/paths_config.py
+index 7dc96c1..d5a625e 100644
+--- a/scripts/paths_config.py
++++ b/scripts/paths_config.py
+@@ -7,6 +7,10 @@ import os
+ # Project root = parent of the scripts/ folder
+ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ 
++# Where a run writes files that otherwise live at the root (the macro catalogue). A redirected run must not touch the
++# real ones, so this follows MLGNN_OUT_DIR; hand-written inputs stay under ROOT.
++OUT_ROOT = os.environ.get("MLGNN_OUT_DIR") or ROOT
++
+ # Directories
+ DATA_DIR      = os.path.join(ROOT, "data")
+ RECEPTOR_DIR  = os.path.join(ROOT, "receptor")
+@@ -193,7 +197,39 @@ N_JOBS = ACTIVE_CFG.get('N_JOBS', 1)
+ TEST_SIZE = 0.15  # 15% holdout test set (identical to paper)
+ N_ENSEMBLE_RUNS = 2 if PROFILE == 'quick' else 5  # stochastic ensemble runs (averaged)
+ # Fixed architecture of the deployed screening model (base-estimator names of step 01), shared by steps 03 and 04.
++# It is written by hand because steps 03 and 04 must build the same model whether or not step 01 has been run in this
++# directory; check_deployed_architecture() below keeps it from going stale after a re-run of step 01.
+ DEPLOYED_ARCHITECTURE = ('RF', 'XGB', 'SVM')
++DEPLOYED_MODE = 'morgan'
++
++
++def check_deployed_architecture(mode=None, architecture=None):
++    """Fail if DEPLOYED_ARCHITECTURE is no longer the architecture step 01 selected most often for `mode`.
++
++    Steps 03 and 04 model the deployed screening model, so they must be told which architecture that is; a re-run of
++    step 01 that changes the winner would otherwise leave them modelling the previous one. Does nothing when step 01
++    has not written its selection frequencies in this output directory.
++
++    Args:
++        mode: representation whose selection frequencies decide the winner; None uses DEPLOYED_MODE.
++        architecture: tuple of base-estimator names expected to win; None uses DEPLOYED_ARCHITECTURE.
++    """
++    import csv
++
++    mode = DEPLOYED_MODE if mode is None else mode
++    architecture = DEPLOYED_ARCHITECTURE if architecture is None else architecture
++    path = os.path.join(RESULTS_DIR, "01_architecture_selection_frequency.csv")
++    if not os.path.exists(path):
++        return
++    with open(path, encoding="utf-8") as fh:
++        rows = [r for r in csv.DictReader(fh) if r["Mode"] == mode]
++    if not rows:
++        return
++    winner = max(rows, key=lambda r: int(r["times_selected"]))["Model"]
++    expected = "+".join(architecture)
++    if winner != expected:
++        raise SystemExit(f"DEPLOYED_ARCHITECTURE is {expected}, but step 01 selected {winner} most often for "
++                         f"'{mode}'. Update it in paths_config.py and re-run steps 03 and 04.")
+ PI_CV_FOLDS = 5  # folds of the out-of-fold permutation importance inside the development partition
+ N_BOOTSTRAP = 2000  # Resampling iterations for non-parametric CIs
+ LATEX_FILE = LATEX_AUGMENT
+diff --git a/scripts/qsartools/REFERENCES.md b/scripts/qsartools/REFERENCES.md
+index e4c00ac..ff51a58 100644
+--- a/scripts/qsartools/REFERENCES.md
++++ b/scripts/qsartools/REFERENCES.md
+@@ -36,6 +36,7 @@ is kept in references/, a folder ignored by git. OA = open access.
+ |---|---|---|---|---|
+ | featurization | `Rogers_2010_ecfp.pdf` | Rogers D, Hahn M. Extended-connectivity fingerprints. J Chem Inf Model 50:742-754 (2010). | 10.1021/ci100050t | no |
+ | splits | `Bemis_1996_molecular_frameworks.pdf` | Bemis GW, Murcko MA. The properties of known drugs. 1. Molecular frameworks. J Med Chem 39:2887-2893 (1996). | 10.1021/jm9602928 | no |
++| standardize | `Fourches_2010_data_curation.pdf` | Fourches D, Muratov E, Tropsha A. Trust, but verify: on the importance of chemical structure curation in cheminformatics and QSAR modeling research. J Chem Inf Model 50:1189-1204 (2010). (The curation sequence: largest fragment, neutralization, tautomer normalization, then duplicate detection on the standardized structure.) (PDF pending) | 10.1021/ci100176x | no |
+ | feature_selection | `Breiman_2001_random_forests.pdf` | Breiman L. Random forests. Machine Learning 45:5-32 (2001). | 10.1023/A:1010933404324 | no |
+ | feature_selection | `Fisher_2019_model_reliance.pdf` | Fisher A, Rudin C, Dominici F. All models are wrong, but many are useful: learning a variable's importance by studying an entire class of prediction models simultaneously. J Mach Learn Res 20(177):1-81 (2019). (PDF pending: citation not yet checked) | https://jmlr.org/papers/v20/18-760.html | yes |
+ | feature_selection | `Altmann_2010_permutation_importance.pdf` | Altmann A, Tolosi L, Sander O, Lengauer T. Permutation importance: a corrected feature importance measure. Bioinformatics 26:1340-1347 (2010). | 10.1093/bioinformatics/btq134 | no |
+diff --git a/scripts/qsartools/splits.py b/scripts/qsartools/splits.py
+index 4059d23..352e869 100644
+--- a/scripts/qsartools/splits.py
++++ b/scripts/qsartools/splits.py
+@@ -14,8 +14,11 @@ from rdkit import Chem
+ from rdkit.Chem.Scaffolds import MurckoScaffold
+ from sklearn.model_selection import RepeatedKFold, train_test_split
+ 
++from qsartools.featurization import morgan_fingerprints
++from qsartools.standardize import standard_smiles
+ 
+-def murcko_scaffolds(smiles, generic=False):
++
++def murcko_scaffolds(smiles, generic=False, standardize=True):
+     """Bemis-Murcko framework SMILES (without stereochemistry) of each molecule, as an array of strings.
+ 
+     Acyclic molecules have the empty scaffold "" and therefore all share one group; a SMILES that cannot be parsed also
+@@ -26,10 +29,15 @@ def murcko_scaffolds(smiles, generic=False):
+         generic: False keeps atom types, hybridization and bond orders (the second level of Bemis & Murcko, 2506
+             frameworks in their 5120 drugs); True reduces the framework to its molecular graph, every atom becoming a
+             carbon and every bond single (their first level, 1179 frameworks), which groups more molecules together.
++        standardize: True takes the framework of the standardized structure (qsartools.standardize), so that two
++            records written as different tautomers, charge states or salts of one compound get one scaffold and
++            therefore one group. False takes the framework of the string as supplied, which is what a scaffold split
++            groups by when the table has not been standardized.
+     """
++    keys = standard_smiles(smiles, keep_stereo=False) if standardize else smiles
+     out = []
+-    for s in smiles:
+-        mol = Chem.MolFromSmiles(s)
++    for s in keys:
++        mol = Chem.MolFromSmiles(s) if s else None
+         if mol is None:
+             out.append("")
+             continue
+@@ -43,7 +51,9 @@ def murcko_scaffolds(smiles, generic=False):
+ def scaffold_repeated_kfold(smiles, n_splits=5, n_repeats=5, seed=42):
+     """Repeated scaffold-grouped K-fold: every molecule sharing a scaffold falls in the same fold, so no scaffold is in both
+     the training and the test part of a split. In each repeat the scaffolds are visited in a random order and each is
+-    assigned to the currently smallest fold. Yields (train_idx, test_idx), both sorted, repeat by repeat.
++    assigned to the currently smallest fold. The frameworks are those of the standardized structures
++    (`murcko_scaffolds` with its default), so two records of one compound written as different tautomers cannot be
++    dealt into different folds. Yields (train_idx, test_idx), both sorted, repeat by repeat.
+ 
+     Args:
+         smiles: sequence of SMILES strings; the indices refer to positions in it.
+@@ -77,30 +87,104 @@ def random_repeated_kfold(n_samples, n_splits=5, n_repeats=5, seed=42):
+     yield from RepeatedKFold(n_splits=n_splits, n_repeats=n_repeats, random_state=seed).split(np.zeros(n_samples))
+ 
+ 
++def fingerprint_groups(smiles, radius=2, n_bits=2048):
++    """Group label per molecule: a string standing for the binary Morgan fingerprint it maps to, so that molecules
++    with one feature vector share a label. Unparsable SMILES get a label of their own.
++
++    Two different compounds can map to one binary fingerprint, and a split that separates them asks a model for two
++    answers from one input while showing it one of them. It happens in two ways here: the fingerprint carries no
++    chirality, so stereoisomers coincide, and it records which substructures occur rather than how many, so
++    homologues that differ only in the length of a chain coincide as well.
++
++    Args:
++        smiles: sequence of SMILES strings.
++        radius: radius of the Morgan fingerprint whose equivalence classes define the groups.
++        n_bits: length of that fingerprint.
++    """
++    fingerprints = morgan_fingerprints(smiles, radius=radius, n_bits=n_bits, on_invalid="fill")
++    # An unparsable SMILES is filled with zeros, which is not a feature vector it shares with anything
++    labels = [fingerprints[i].tobytes() if Chem.MolFromSmiles(s) is not None else f"<unparsable {i}>"
++              for i, s in enumerate(smiles)]
++    return np.array(labels, dtype=object)
++
++
++def grouped_repeated_kfold(groups, n_splits=5, n_repeats=5, seed=42):
++    """Repeated random K-fold over groups instead of rows: every row of a group lands in the same fold. Yields
++    (train_idx, test_idx), both sorted, repeat by repeat.
++
++    The partition is RepeatedKFold over the distinct groups, in order of first appearance, so with one row per group
++    it is the row-level partition of `random_repeated_kfold` and folds differ in size by as much as the groups do.
++
++    Args:
++        groups: sequence of group labels, one per row; rows sharing a label are never split.
++        n_splits: number of folds per repeat (K).
++        n_repeats: number of repeats, each with a different shuffle.
++        seed: random_state of RepeatedKFold over the groups.
++    """
++    groups = np.asarray(groups)
++    if len(groups) == 0:
++        return
++    order = {}
++    for g in groups:
++        order.setdefault(g, len(order))
++    index = np.array([order[g] for g in groups])
++    members = [np.flatnonzero(index == i) for i in range(len(order))]
++    for train, test in RepeatedKFold(n_splits=n_splits, n_repeats=n_repeats, random_state=seed).split(
++            np.zeros(len(order))):
++        yield (np.sort(np.concatenate([members[i] for i in train])),
++               np.sort(np.concatenate([members[i] for i in test])))
++
++
+ def outer_splits(smiles, n_splits=5, n_repeats=5, seed=42, kind="random"):
+     """Repeated K-fold over the molecules `smiles`. Yields (train_idx, test_idx), repeat by repeat.
+ 
++    Both kinds group the molecules that a model cannot tell apart rather than dealing out rows. "random" groups the
++    molecules that share a binary Morgan fingerprint (`fingerprint_groups`): they are different compounds with
++    different potencies, so the table keeps them, but splitting such a pair between the training and the test part
++    would ask a model to predict two answers from one input while showing it one of them. "scaffold" groups by
++    Bemis-Murcko framework, which is coarser and already keeps those molecules together.
++
++    The grouping is the same for every representation, so the folds stay identical across models and the comparison
++    stays paired, and it is the fingerprint of the deployed model that defines it. For a representation that does
++    resolve those molecules, such as the RDKit descriptors or a graph network, the grouping is a constraint that is
++    not needed rather than one that flatters it.
++
+     Args:
+         smiles: sequence of SMILES strings; the indices refer to positions in it.
+         n_splits: number of folds per repeat (K).
+         n_repeats: number of repeats.
+         seed: random seed of the partition.
+-        kind: "random" (random_repeated_kfold) or "scaffold" (scaffold_repeated_kfold).
++        kind: "random" (grouped_repeated_kfold over fingerprint_groups) or "scaffold" (scaffold_repeated_kfold).
+     """
+     if kind == "scaffold":
+         yield from scaffold_repeated_kfold(smiles, n_splits, n_repeats, seed)
+     elif kind == "random":
+-        yield from random_repeated_kfold(len(smiles), n_splits, n_repeats, seed)
++        yield from grouped_repeated_kfold(fingerprint_groups(smiles), n_splits, n_repeats, seed)
+     else:
+         raise ValueError(f"Unknown split kind '{kind}' (expected 'random' or 'scaffold')")
+ 
+ 
+-def holdout_split(n_samples, test_size=0.15, seed=42):
++def holdout_split(n_samples, test_size=0.15, seed=42, groups=None):
+     """One random hold-out partition (scikit-learn train_test_split on positions). Returns (train_idx, test_idx).
+ 
+     Args:
+         n_samples: number of samples; the indices run from 0 to n_samples - 1.
+-        test_size: fraction of the samples (float in (0, 1)) or number of samples (int) placed in the test part.
++        test_size: fraction (float in (0, 1)) or number (int) of the units placed in the test part. The units are the
++            samples, or the groups when `groups` is given.
+         seed: random_state of train_test_split.
++        groups: optional group label per sample. Samples sharing a label stay on the same side, for the same reason
++            the outer folds group them (`outer_splits`): a model shown one of two samples it cannot tell apart would
++            be asked for the other's answer. None partitions the samples themselves.
+     """
+-    return train_test_split(np.arange(n_samples), test_size=test_size, random_state=seed)
++    if groups is None:
++        return train_test_split(np.arange(n_samples), test_size=test_size, random_state=seed)
++    groups = np.asarray(groups)
++    if len(groups) != n_samples:
++        raise ValueError(f"groups has {len(groups)} labels for {n_samples} samples")
++    order = {}
++    for g in groups:
++        order.setdefault(g, len(order))
++    index = np.array([order[g] for g in groups])
++    train_groups, test_groups = train_test_split(np.arange(len(order)), test_size=test_size, random_state=seed)
++    return (np.sort(np.concatenate([np.flatnonzero(index == i) for i in train_groups])),
++            np.sort(np.concatenate([np.flatnonzero(index == i) for i in test_groups])))
+diff --git a/sections/00abstract.tex b/sections/00abstract.tex
+index 901df47..08ff683 100644
+--- a/sections/00abstract.tex
++++ b/sections/00abstract.tex
+@@ -15,7 +15,7 @@ Small bioactivity data sets invite optimistic results: test molecules leak into
+ 	nothing. A Directed Message Passing Neural Network reached \ChemPropDMPNNFoldRTwoMean\ by default and
+ 	\GnnTunedRTwoMean\ after a nested search, below the fingerprint ensembles, though only narrowly after
+ 	multiple-comparison correction. Only a network initialized from a pretrained foundation model caught up
+-	(\ChemeleonRTwoMean, equivalent in $R^2$ and MAE), at \ChemeleonCostFactor\ times the cost; none exceeded it. Holding whole
++	(\ChemeleonRTwoMean, equivalent in $R^2$ and MAE); none exceeded it. Holding whole
+ 	scaffolds out cost every model between \ScaffoldDropMin\ and \ScaffoldDropMax\ units of $R^2$. Repeated on
+ 	\GenNTargets\ external targets, the comparison held on every one of them (mean advantage \GenCvAdvMean\ $R^2$ for
+ 	the classical ensemble), and on their published activity cliffs that advantage was larger, not smaller.
+diff --git a/sections/03Results.tex b/sections/03Results.tex
+index 92093db..940458c 100644
+--- a/sections/03Results.tex
++++ b/sections/03Results.tex
+@@ -155,10 +155,11 @@ classical ensembles use reached \MlpEcfpRTwoMean.
+ 	\projtable{latex/strong_baselines_table.tex}
+ \end{table}
+ 
+-Parity therefore costs something. The pretrained network needed \ChemeleonFoldMinutes\ minutes per outer fold against
+-the \ClassicalMorganFoldMinutes\ minutes of a complete classical fold with its architecture search, a factor of
+-\ChemeleonCostFactor, and it reaches the accuracy of the fingerprint ensemble without exceeding it. The seed ensemble is the
+-more economical of the two routes, at \DmpnnEnsFoldMinutes\ minutes per fold. Read together with the default and tuned
++The pretrained network needed \ChemeleonFoldMinutes\ minutes of wall-clock time per outer fold against the
++\ClassicalMorganFoldMinutes\ minutes of a complete classical fold with its architecture search, and it reaches the
++accuracy of the fingerprint ensemble without exceeding it. The two figures were measured with different numbers of
++cores available to each run, so they are waiting times on this workstation and not a ratio of computational cost. The
++seed ensemble is the more economical of the two routes in wall-clock time, at \DmpnnEnsFoldMinutes\ minutes per fold. Read together with the default and tuned
+ variants, these results place the ceiling of representation learning on this data set at the level of a fixed
+ fingerprint, reached only with pretraining on an external corpus.
+ 
+diff --git a/sections/04Discussion.tex b/sections/04Discussion.tex
+index f5401b9..962b4b6 100644
+--- a/sections/04Discussion.tex
++++ b/sections/04Discussion.tex
+@@ -9,7 +9,7 @@
+ 
+ Graph neural networks can learn molecular features directly from graph topology, which removes the need for hand-designed descriptors, but this flexibility is usually paid for with training data. In our benchmark, with only \NCompounds\ compounds, the D-MPNN reached $R^2 = \ChemPropDMPNNFoldRTwoMean$ with default hyperparameters and $\GnnTunedRTwoMean$ after a nested hyperparameter search, numerically below the Morgan-fingerprint ensemble ($\Delta R^2 = \GnnVsMorganDiffRTwo$ and $\GnnTunedVsMorganDiffRTwo$, respectively) by margins that cleared multiple-comparison correction only narrowly, and statistically indistinguishable from the 2D descriptors alone (Section~\ref{sec:gnn_results}). Tuning itself changed nothing detectable ($\Delta R^2 = \GnnTunedVsUntunedDiffRTwo$), and the configuration chosen by the search varied from fold to fold. In this dataset, therefore, learning the representation brought no detectable gain over using a fixed one.
+ 
+-A plausible reading is that explicit chemical priors matter when labels are scarce. A circular fingerprint hands the learner a fixed, chemically motivated description of substructures, whereas a message-passing network must learn an equivalent description from a few hundred molecules and a noisy target. We stress that this is an interpretation, not a result of this study: no experiment isolates the inductive bias. The network search was modest (\GnnTunedNConfigs\ configurations, one inner split), but the gap it leaves is not an artifact of that budget. Averaging five networks over their seeds removes most of it, and initializing the message passing from a model pretrained on an external corpus removes it entirely, to the point of statistical equivalence with the Morgan ensemble in both metrics (Section~\ref{sec:gnn_results}). What the benchmark measures is therefore not a ceiling of the graph architecture but the price of reaching the same accuracy: parity required external data and \ChemeleonCostFactor\ times the computation of the classical protocol, and no model we ran exceeded the fingerprint ensemble.
++A plausible reading is that explicit chemical priors matter when labels are scarce. A circular fingerprint hands the learner a fixed, chemically motivated description of substructures, whereas a message-passing network must learn an equivalent description from a few hundred molecules and a noisy target. We stress that this is an interpretation, not a result of this study: no experiment isolates the inductive bias. The network search was modest (\GnnTunedNConfigs\ configurations, one inner split), but the gap it leaves is not an artifact of that budget. Averaging five networks over their seeds removes most of it, and initializing the message passing from a model pretrained on an external corpus removes it entirely, to the point of statistical equivalence with the Morgan ensemble in both metrics (Section~\ref{sec:gnn_results}). What the benchmark measures is therefore not a ceiling of the graph architecture but the price of reaching the same accuracy: parity required external data, and no model we ran exceeded the fingerprint ensemble.
+ 
+ The augmentation experiments argue against one common remedy. The original study attributed part of its gains to Gaussian-noise augmentation and permutation-importance feature selection applied to a deep ensemble. Applied to a classical stacking ensemble under the same hold-out protocol, neither intervention improved on the unaugmented baseline (Figure~\ref{fig:augmentation_ablation}): selection changed $R^2$ by $\ExpBvsADeltaRTwo$ and augmentation by $\ExpCvsADeltaRTwo$, with confidence intervals that include zero (Section~\ref{sec:res_classical}). This shows that the gains of the original study did not transfer to a classical learner under these implementations, which are weak tests for tree-based models (the selection only removes unused bits and the noise is negligible for binary inputs; Section~\ref{sec:res_classical}). The audit of Section~\ref{sec:audit_results} explains where those gains come from: removing the leaks of the published code one at a time lowers its $R^2$ to the level of a model with no selection at all, and performing the same selection leakily on a classical learner reproduces them. The interventions themselves are therefore not what the reported improvement measures.
+ 
+diff --git a/sections/05Conclusions.tex b/sections/05Conclusions.tex
+index 8c15924..d82cfd6 100644
+--- a/sections/05Conclusions.tex
++++ b/sections/05Conclusions.tex
+@@ -2,7 +2,7 @@
+ 
+ This study compared classical machine learning ensembles with a graph neural network on a small TgDHFR data set ($N = \NCompounds$), under a leakage-free nested cross-validation protocol, repeated that comparison on \GenNTargets\ external targets, and applied the best classical model to a library of FDA-approved drugs with an orthogonal docking check. Three conclusions follow.
+ 
+-First, on this data set a classical stacking ensemble on 2D Morgan fingerprints performed at least as well as the alternatives we tested. It reached $R^2 = \MorganRTwoMean \pm \MorganRTwoStd$, against $\ChemPropDMPNNFoldRTwoMean \pm \ChemPropDMPNNFoldRTwoStd$ for a default D-MPNN and $\GnnTunedRTwoMean \pm \GnnTunedRTwoStd$ for one tuned in a nested search; the difference ($\Delta R^2 = \GnnTunedVsMorganDiffRTwo$ for the tuned network) was small but survived multiple-comparison correction, and equivalence with the Morgan ensemble could not be established in either metric, so the network as usually trained is behind the fingerprint-based ensembles rather than interchangeable with them. The gap is one of training budget and not of architecture: averaging five networks narrows it, and a D-MPNN initialized from a pretrained model reaches $\ChemeleonRTwoMean$ and is the only model equivalent to the Morgan ensemble in both metrics, at \ChemeleonCostFactor\ times the computational cost and without exceeding it. Adding 3D descriptors to the fingerprint-based sets changed nothing detectable. Feature selection and Gaussian-noise augmentation, which the original study credited with large gains, did not improve a classical learner under the same hold-out protocol. Those gains are accounted for by information leaks: removing them one at a time from the published code takes its $R^2$ from \KarLadderRungZeroRTwoMean\ to \KarLadderRungFourRTwoMean, and the same selection applied leakily to a classical learner reproduces them (\ExpBleakyRTwoMean\ against \ExpBRTwoMean). The comparison between the two families is not specific to this target. Repeated on \GenNTargets\ external bioactivity sets of \GenNMin\ to \GenNMax\ compounds, the classical ensemble was ahead of the default network on every one of them (mean advantage \GenCvAdvMean\ $R^2$, 95\,\% CI [\GenCvAdvCILow, \GenCvAdvCIHigh]) and on \GenHoldoutAdvNClassical\ of \GenNTargets\ on the partitions their authors published, which replicates a result those authors had already reported \citep{vantilborg2022}. Two limits of that replication should travel with it: it covers targets of at most \GenMaxCompounds\ compounds, and its neural side is a network trained from scratch, so the pretrained architecture that achieved parity here remains untested across targets. These findings do not show that graph networks cannot match fixed fingerprints. The classical protocol was also not cheaper to run: the benchmark took longer than the network's, and its advantage lies in accuracy that is not lower, simpler inputs, and a deployed model that needs only a subset of fingerprint bits.
++First, on this data set a classical stacking ensemble on 2D Morgan fingerprints performed at least as well as the alternatives we tested. It reached $R^2 = \MorganRTwoMean \pm \MorganRTwoStd$, against $\ChemPropDMPNNFoldRTwoMean \pm \ChemPropDMPNNFoldRTwoStd$ for a default D-MPNN and $\GnnTunedRTwoMean \pm \GnnTunedRTwoStd$ for one tuned in a nested search; the difference ($\Delta R^2 = \GnnTunedVsMorganDiffRTwo$ for the tuned network) was small but survived multiple-comparison correction, and equivalence with the Morgan ensemble could not be established in either metric, so the network as usually trained is behind the fingerprint-based ensembles rather than interchangeable with them. The gap is one of training budget and not of architecture: averaging five networks narrows it, and a D-MPNN initialized from a pretrained model reaches $\ChemeleonRTwoMean$ and is the only model equivalent to the Morgan ensemble in both metrics, without exceeding it. Adding 3D descriptors to the fingerprint-based sets changed nothing detectable. Feature selection and Gaussian-noise augmentation, which the original study credited with large gains, did not improve a classical learner under the same hold-out protocol. Those gains are accounted for by information leaks: removing them one at a time from the published code takes its $R^2$ from \KarLadderRungZeroRTwoMean\ to \KarLadderRungFourRTwoMean, and the same selection applied leakily to a classical learner reproduces them (\ExpBleakyRTwoMean\ against \ExpBRTwoMean). The comparison between the two families is not specific to this target. Repeated on \GenNTargets\ external bioactivity sets of \GenNMin\ to \GenNMax\ compounds, the classical ensemble was ahead of the default network on every one of them (mean advantage \GenCvAdvMean\ $R^2$, 95\,\% CI [\GenCvAdvCILow, \GenCvAdvCIHigh]) and on \GenHoldoutAdvNClassical\ of \GenNTargets\ on the partitions their authors published, which replicates a result those authors had already reported \citep{vantilborg2022}. Two limits of that replication should travel with it: it covers targets of at most \GenMaxCompounds\ compounds, and its neural side is a network trained from scratch, so the pretrained architecture that achieved parity here remains untested across targets. These findings do not show that graph networks cannot match fixed fingerprints. The classical protocol was also not cheaper to run: the benchmark took longer than the network's, and its advantage lies in accuracy that is not lower, simpler inputs, and a deployed model that needs only a subset of fingerprint bits.
+ 
+ Second, nested cross-validation and a careful curation of the data (removal of duplicates and of two extreme potency values, with a sensitivity analysis of the latter) were necessary to obtain estimates that can be compared across models. Our random-split estimates are also optimistic: with scaffold-grouped splits every model lost between \ScaffoldChemeleonDropRTwo\ and \ScaffoldRdkitTwoDDropRTwo\ units of $R^2$ (to $\ScaffoldMorganRTwoMean$ for the Morgan ensemble and $\ScaffoldGnnRTwoMean$ for the D-MPNN), and the data could not resolve the differences between them. The loss was smallest for the pretrained network, so what representation learning offers on this data set is robustness to a change of chemotype rather than accuracy within one.
+ 
+diff --git a/tests/qsartools/test_splits.py b/tests/qsartools/test_splits.py
+index 6b27c2e..a274f10 100644
+--- a/tests/qsartools/test_splits.py
++++ b/tests/qsartools/test_splits.py
+@@ -2,7 +2,8 @@ import numpy as np
+ import pytest
+ from sklearn.model_selection import RepeatedKFold, train_test_split
+ 
+-from qsartools.splits import holdout_split, murcko_scaffolds, outer_splits, random_repeated_kfold, scaffold_repeated_kfold
++from qsartools.splits import (fingerprint_groups, grouped_repeated_kfold, holdout_split, murcko_scaffolds, outer_splits,
++                              random_repeated_kfold, scaffold_repeated_kfold)
+ 
+ # Three benzene derivatives, two pyridines, two naphthalenes, an acyclic molecule and singletons
+ SMILES = ["c1ccccc1O", "c1ccccc1N", "c1ccccc1C", "c1ccncc1O", "c1ccncc1C", "c1ccc2ccccc2c1O", "c1ccc2ccccc2c1N",
+@@ -58,6 +59,70 @@ def test_holdout_equals_train_test_split():
+     assert np.array_equal(tr, ref_tr) and np.array_equal(te, ref_te) and len(te) == 15
+ 
+ 
++def test_grouped_kfold_with_one_row_per_group_is_the_row_level_partition():
++    grouped = list(grouped_repeated_kfold([f"g{i}" for i in range(len(SMILES))], n_splits=3, n_repeats=2, seed=1))
++    rows = list(random_repeated_kfold(len(SMILES), n_splits=3, n_repeats=2, seed=1))
++    assert all(np.array_equal(np.sort(a[0]), np.sort(b[0])) and np.array_equal(np.sort(a[1]), np.sort(b[1]))
++               for a, b in zip(grouped, rows))
++
++
++def test_grouped_kfold_never_splits_a_group():
++    groups = ["a", "a", "b", "b", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"]
++    splits = list(grouped_repeated_kfold(groups, n_splits=3, n_repeats=3, seed=0))
++    check_partition(splits, len(groups), 3)
++    for train, test in splits:
++        assert not {groups[i] for i in train} & {groups[i] for i in test}
++
++
++def test_fingerprint_groups_merge_what_the_fingerprint_cannot_resolve():
++    enantiomers = ["C[C@H](O)c1ccccc1", "C[C@@H](O)c1ccccc1"]
++    homologues = ["CCCCCCO", "CCCCCCCO", "CCCCCCCCO"]
++    assert len(set(fingerprint_groups(enantiomers))) == 1, "the fingerprint carries no chirality"
++    assert len(set(fingerprint_groups(homologues))) == 1, "the fingerprint records occurrence, not chain length"
++    assert len(set(fingerprint_groups(enantiomers + homologues))) == 2
++    assert len(set(fingerprint_groups(["c1ccccc1O", "c1ccncc1O"]))) == 2, "different rings stay apart"
++    assert fingerprint_groups(["not_a_smiles", "not_a_smiles"]).tolist() == ["<unparsable 0>", "<unparsable 1>"]
++
++
++@pytest.mark.parametrize("together", [["C[C@H](O)c1ccccc1", "C[C@@H](O)c1ccccc1"], ["CCCCCCO", "CCCCCCCO"]])
++def test_random_outer_splits_keep_one_feature_vector_in_one_fold(together):
++    """One input cannot be asked for two answers while one of them sits on the training side."""
++    molecules = together + SMILES[:8]
++    for train, test in outer_splits(molecules, n_splits=5, n_repeats=1, seed=0):
++        assert not ({0, 1} & set(train) and {0, 1} & set(test))
++
++
++def test_grouped_holdout_keeps_a_group_on_one_side_and_stays_a_partition():
++    groups = ["a", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m"]
++    train, test = holdout_split(len(groups), test_size=0.3, seed=0, groups=groups)
++    assert sorted(np.concatenate([train, test])) == list(range(len(groups)))
++    assert not {groups[i] for i in train} & {groups[i] for i in test}
++    assert ({0, 1} <= set(train)) or ({0, 1} <= set(test))
++
++
++def test_grouped_holdout_with_one_row_per_group_is_the_row_level_split():
++    groups = [f"g{i}" for i in range(14)]
++    grouped = holdout_split(14, test_size=0.3, seed=0, groups=groups)
++    rows = holdout_split(14, test_size=0.3, seed=0)
++    assert all(np.array_equal(np.sort(a), np.sort(b)) for a, b in zip(grouped, rows))
++
++
++def test_grouped_holdout_rejects_a_mismatched_group_count():
++    with pytest.raises(ValueError, match="3 labels for 5 samples"):
++        holdout_split(5, groups=["a", "b", "c"])
++
++
++def test_standardized_scaffolds_put_tautomers_of_one_compound_in_one_group():
++    """A tautomer moves a double bond in the ring, so the framework as written differs; standardizing restores it."""
++    tautomers = ["O=c1cccc[nH]1", "Oc1ccccn1"]
++    as_written = murcko_scaffolds(tautomers, standardize=False)
++    standardized = murcko_scaffolds(tautomers)
++    assert as_written[0] != as_written[1]
++    assert standardized[0] == standardized[1]
++    for tr, te in scaffold_repeated_kfold(tautomers, n_splits=2, n_repeats=1, seed=0):
++        assert len(tr) == 0 or len(te) == 0, "both tautomers must be dealt to the same fold"
++
++
+ def test_generic_scaffold_groups_heteroatom_variants_together():
+     from qsartools.splits import murcko_scaffolds
+     smiles = ["c1ccccc1CC", "c1ccncc1CC", "C1CCCCC1CC", "CCCC"]
