@@ -184,8 +184,12 @@ def write_reproducibility_variables():
         return
     log = pd.read_csv(GNN_REPRODUCIBILITY_CSV)
     runs = log["r2_mean"]
-    values = {"GnnRepeatNRuns": len(runs), "GnnRepeatRTwoMin": f"{runs.min():.3f}",
-              "GnnRepeatRTwoMax": f"{runs.max():.3f}", "GnnRepeatRTwoRange": f"{runs.max() - runs.min():.3f}",
+    # The range is the difference of the extremes as the manuscript prints them, not of the raw values: a reader who
+    # subtracts the two printed bounds must get the printed range, and rounding each one first can move the result by
+    # a unit in the last place.
+    lo, hi = round(float(runs.min()), 3), round(float(runs.max()), 3)
+    values = {"GnnRepeatNRuns": len(runs), "GnnRepeatRTwoMin": f"{lo:.3f}",
+              "GnnRepeatRTwoMax": f"{hi:.3f}", "GnnRepeatRTwoRange": f"{hi - lo:.3f}",
               # The spread of the fold scores is less stable than their mean, and the manuscript quotes it as well
               "GnnRepeatStdMin": f"{log['r2_std'].min():.3f}", "GnnRepeatStdMax": f"{log['r2_std'].max():.3f}"}
     os.makedirs(os.path.dirname(LATEX_GNN_REPRO), exist_ok=True)

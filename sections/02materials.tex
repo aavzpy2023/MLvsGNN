@@ -469,7 +469,9 @@ seeding: a network trained on several CPU threads sums floating-point terms in a
 seed does not control. The benchmark was executed \GnnRepeatNRuns\ times with the same code on the same outer
 folds, and the mean fold $R^2$ varied by \GnnRepeatRTwoRange, a spread an order of magnitude narrower than the
 confidence interval of the estimate itself
-([\ChemPropDMPNNFoldCILow, \ChemPropDMPNNFoldCIHigh]), so it affects the third decimal of the neural results and none
-of the comparisons reported here. The Supplementary Material gives the mechanism and the measurement. The wall-clock
+([\ChemPropDMPNNFoldCILow, \ChemPropDMPNNFoldCIHigh]). It therefore moves the third decimal of a neural result, which
+leaves every comparison reported here unchanged but one: the difference of \ChemeleonVsMorganDiffRTwo\ between the
+pretrained network and the Morgan ensemble is of the same order as this spread, so it marks a gap this design cannot
+resolve rather than a measured quantity. The Supplementary Material gives the mechanism and the measurement. The wall-clock
 time of every step was recorded on this machine, without normalizing by thread count, and is reported in
 Section~\ref{sec:cost_results}.

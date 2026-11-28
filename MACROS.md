@@ -478,12 +478,12 @@ Spread of the benchmark score over repeated executions of the same code, which t
 
 | Macro | Current value | Cited in | Note |
 | --- | --- | --- | --- |
-| `\GnnRepeatNRuns` | 1 | 02materials.tex, supplementary_ML_GNN.tex |  |
-| `\GnnRepeatRTwoMax` | 0.703 | supplementary_ML_GNN.tex |  |
-| `\GnnRepeatRTwoMin` | 0.703 | supplementary_ML_GNN.tex |  |
-| `\GnnRepeatRTwoRange` | 0.000 | 02materials.tex |  |
-| `\GnnRepeatStdMax` | 0.049 | supplementary_ML_GNN.tex |  |
-| `\GnnRepeatStdMin` | 0.049 | supplementary_ML_GNN.tex |  |
+| `\GnnRepeatNRuns` | 4 | 02materials.tex, supplementary_ML_GNN.tex |  |
+| `\GnnRepeatRTwoMax` | 0.709 | supplementary_ML_GNN.tex |  |
+| `\GnnRepeatRTwoMin` | 0.702 | supplementary_ML_GNN.tex |  |
+| `\GnnRepeatRTwoRange` | 0.007 | 02materials.tex |  |
+| `\GnnRepeatStdMax` | 0.060 | supplementary_ML_GNN.tex |  |
+| `\GnnRepeatStdMin` | 0.046 | supplementary_ML_GNN.tex |  |
 
 ## Stronger neural baselines
 
@@ -511,7 +511,7 @@ The pretrained CheMeleon model, the five-seed ensemble, the descriptor-augmented
 | `\ChemeleonVsMorganCILowMae` | -0.015 | — |  |
 | `\ChemeleonVsMorganCILowRTwo` | -0.035 | — |  |
 | `\ChemeleonVsMorganDiffMae` | +0.006 | — |  |
-| `\ChemeleonVsMorganDiffRTwo` | -0.008 | 03Results.tex |  |
+| `\ChemeleonVsMorganDiffRTwo` | -0.008 | 02materials.tex, 03Results.tex |  |
 | `\ChemeleonVsMorganEquivPMae` | 0.001 | 03Results.tex |  |
 | `\ChemeleonVsMorganEquivPRTwo` | 0.007 | 03Results.tex |  |
 | `\ChemeleonVsMorganPMae` | 0.983 | — |  |

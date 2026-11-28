@@ -1,0 +1,16 @@
+=========================================================================================================
+24_selection_leak_partitions.py — dispersion of the selection leak over hold-out partitions
+=========================================================================================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Step 04 measures how much is gained by selecting the fingerprint bits on the complete data set
+  instead of         inside the development partition, which is the leak of the original study
+  reproduced on a classical learner.         It measures it once, on one hold-out. This step
+  repeats that measurement on further hold-outs, changing         nothing but the partition, so
+  that the difference can be reported with a spread rather than as a single         number.
+  Nothing is tuned and no model is persisted here.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[1] 827 compounds, 2048 bits; partitions to measure: [42, 43, 44, 45, 46]
+2026-11-28 09:03:35,256 | INFO | Computing out-of-fold Permutation Importance (folds=5, n_repeats=5, n_jobs=46)...
