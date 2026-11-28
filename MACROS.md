@@ -3,7 +3,7 @@
 
 # Macro catalogue
 
-1645 values exported by the pipeline, of which 416 are cited by the manuscript and 1229 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
+1651 values exported by the pipeline, of which 421 are cited by the manuscript and 1230 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
 
 Every number in the manuscript is one of these macros, never a literal, so re-running a step updates the text and rewording a sentence cannot change a value. To propose one for the text, add a row to `macro_notes.csv`; the note then appears in the Note column.
 
@@ -21,6 +21,7 @@ Every number in the manuscript is one of these macros, never a literal, so re-ru
 | [Tuned D-MPNN](#tuned-d-mpnn) | GnnTuned* | 54 | 31 | 12 |
 | [Default D-MPNN benchmark](#default-d-mpnn-benchmark) | ChemProp*, GnnVs*, GnnSearch* | 47 | 12 | 09 |
 | [Audit of the original pipeline](#audit-of-the-original-pipeline) | Kar*, Ladder*, Dnn* | 215 | 48 | 18 |
+| [Spread of the selection leak over partitions](#spread-of-the-selection-leak-over-partitions) | LeakPart* | 6 | 5 | 24 |
 | [Sensitivity of the equivalence conclusions to the margin](#sensitivity-of-the-equivalence-conclusions-to-the-margin) | Margin* | 16 | 8 | 25 |
 | [Paired comparisons between representations](#paired-comparisons-between-representations) | NB*, Equiv*, Corrected* | 76 | 13 | 02 |
 | [Outlier sensitivity](#outlier-sensitivity) | Outlier* | 25 | 20 | 10 |
@@ -1050,6 +1051,21 @@ The published pipeline reproduced and then repaired one leak at a time, with the
 | `\KarVerbSelAllRerunRTwo` | 0.800 | 03Results.tex |  |
 | `\KarVerbSelFinalPrintedRTwo` | 0.815 | 03Results.tex |  |
 | `\KarVerbSelFinalRerunRTwo` | 0.823 | 03Results.tex |  |
+
+## Spread of the selection leak over partitions
+
+The selection leak of step 04 measured again on further hold-out partitions: how many were measured, the mean difference, its spread and its extremes, and on how many the leak inflated the score.
+
+`leak_partition_variables.tex`, written by `24_selection_leak_partitions.py`. Regenerate with `python run_pipeline.py --only 24`.
+
+| Macro | Current value | Cited in | Note |
+| --- | --- | --- | --- |
+| `\LeakPartMaxRTwo` | +0.090 | 03Results.tex, 04Discussion.tex |  |
+| `\LeakPartMeanRTwo` | +0.056 | 03Results.tex, 04Discussion.tex |  |
+| `\LeakPartMinRTwo` | +0.021 | 03Results.tex, 04Discussion.tex |  |
+| `\LeakPartN` | 5 | 03Results.tex, 04Discussion.tex, supplementary_ML_GNN.tex |  |
+| `\LeakPartNPositive` | 5 | — |  |
+| `\LeakPartSdRTwo` | 0.029 | 03Results.tex |  |
 
 ## Sensitivity of the equivalence conclusions to the margin
 

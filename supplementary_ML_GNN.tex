@@ -76,6 +76,19 @@ manuscript.
 	\input{latex/ablation_table.tex}
 \end{table}
 
+\begin{table}[htbp]
+	\centering
+	\caption{The selection leak measured again on \LeakPartN{} hold-out partitions. Each row repeats the comparison of
+		the main text on a partition of its own, changing nothing else: ``honest'' selects the fingerprint bits inside
+		the development partition and ``leaky'' selects them with the test molecules in view, as the original protocol
+		does. Seed 42 is the partition the manuscript reports. The leak inflates the score on every partition, which
+		is the robust part of the result; its size is not, and neither is the accuracy of the honest model, whose
+		$R^2$ spans a range of comparable width across the same partitions. The two selections also keep different
+		bits on every one of them.}
+	\label{tab:leak_partitions}
+	\input{latex/leak_partitions_table.tex}
+\end{table}
+
 \begin{figure}[htbp]
 	\centering
 	\includegraphics[width=\textwidth]{figures/01_nested_cv_performance_summary.png}

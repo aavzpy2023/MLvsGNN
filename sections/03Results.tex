@@ -61,9 +61,12 @@ permutation importance of variant B on the complete data set, as the original st
 partition alone, raises the hold-out $R^2$ from \ExpBRTwoMean\ to \ExpBleakyRTwoMean\ ($\Delta =
 \ExpBleakyvsBDeltaRTwo$, 95\% CI [$\ExpBleakyvsBDeltaCILow$, $\ExpBleakyvsBDeltaCIHigh$]), and that of variant C from
 \ExpCRTwoMean\ to \ExpCleakyRTwoMean\ ($\Delta = \ExpCleakyvsCDeltaRTwo$, [$\ExpCleakyvsCDeltaCILow$,
-$\ExpCleakyvsCDeltaCIHigh$]). Both figures come from one learner on one hold-out partition, and their intervals are
-bootstrap intervals over the held-out molecules, so they describe the precision of the measurement on that partition
-and not how much it would move on another. The two procedures do not even select the same features: of the bits retained by either of them, only
+$\ExpCleakyvsCDeltaCIHigh$]). Both intervals are bootstrap intervals over the held-out molecules, so they describe
+the precision of the measurement on that partition and not how much it would move on another. Repeating the selection
+comparison on \LeakPartN\ partitions answers that separately (Table~\ref{S-tab:leak_partitions}): the leak inflates
+the score on every one of them, by \LeakPartMinRTwo\ to \LeakPartMaxRTwo\ ($\LeakPartMeanRTwo \pm \LeakPartSdRTwo$).
+Its direction is therefore robust to the partition and its magnitude is not, and the partition reported here sits
+near the top of that range. The two procedures do not even select the same features: of the bits retained by either of them, only
 \ExpLeakyMaskJaccardPct\% are retained by both (Jaccard index \ExpLeakyMaskJaccard), and the leaky selection keeps
 \ExpBleakyNFeaturesSelected\ bits against the \ExpBNFeaturesSelected\ of the clean one. Seeing the test molecules
 does not merely sharpen the choice; it produces a different model. Table~\ref{S-tab:ablation} gives the

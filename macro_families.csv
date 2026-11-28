@@ -5,6 +5,7 @@ paper_variables.tex,Nested cross-validation of the four representations,01,"Morg
 nadeau_bengio_variables.tex,Paired comparisons between representations,02,"NB*, Equiv*, Corrected*","Corrected paired t-tests between every pair of representations, their Holm adjustment, and the equivalence tests with their margins."
 yrandom_variables.tex,y-randomization,03,YRandom*,"The four forms of the chance-correlation test: permuted response and pseudo-descriptors, on the architecture alone and on the whole procedure."
 augment_variables.tex,Augmentation and selection ablation,04,Exp*,"The hold-out experiments that reproduce the interventions of the original study on a classical learner, including the two leaky diagnostics."
+leak_partition_variables.tex,Spread of the selection leak over partitions,24,LeakPart*,"The selection leak of step 04 measured again on further hold-out partitions: how many were measured, the mean difference, its spread and its extremes, and on how many the leak inflated the score."
 screening_variables.tex,Virtual screening and applicability domain,05,"Screen*, Cand*, Control*","The FDA library funnel, the similarity domain with its threshold sensitivity, the conformal interval, and the candidates with their efficiency metrics."
 redocking_variables.tex,Re-docking validation,06,Redock*,Geometry of the re-docked crystallographic ligand that validates the docking protocol.
 docking_variables.tex,Docking and the consensus,07,Dock*,"Binding energies of the candidates, and the agreement between the model's ranking and the docking scores."

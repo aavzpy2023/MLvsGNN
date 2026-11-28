@@ -14,3 +14,35 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 [1] 827 compounds, 2048 bits; partitions to measure: [42, 43, 44, 45, 46]
 2026-11-28 09:03:35,256 | INFO | Computing out-of-fold Permutation Importance (folds=5, n_repeats=5, n_jobs=46)...
+2026-11-28 09:10:30,293 | INFO | [out-of-fold] Features selected (importance > 1e-09): 744/2048 (752 features have a numerically zero importance)
+2026-11-28 09:10:58,581 | INFO | Computing LEAKY Permutation Importance (fit on dev, permute on test) — diagnostic only...
+2026-11-28 09:12:29,922 | INFO | [leaky] Features selected (importance > 1e-09): 365/2048 (1326 features have a numerically zero importance)
+[2] seed 42: honest 0.690 | leaky 0.769 | delta +0.079 | 9.2 min
+2026-11-28 09:12:45,853 | INFO | Computing out-of-fold Permutation Importance (folds=5, n_repeats=5, n_jobs=46)...
+2026-11-28 09:19:28,264 | INFO | [out-of-fold] Features selected (importance > 1e-09): 685/2048 (746 features have a numerically zero importance)
+2026-11-28 09:19:55,595 | INFO | Computing LEAKY Permutation Importance (fit on dev, permute on test) — diagnostic only...
+2026-11-28 09:21:28,428 | INFO | [leaky] Features selected (importance > 1e-09): 369/2048 (1293 features have a numerically zero importance)
+[2] seed 43: honest 0.712 | leaky 0.802 | delta +0.090 | 9.0 min
+2026-11-28 09:21:44,365 | INFO | Computing out-of-fold Permutation Importance (folds=5, n_repeats=5, n_jobs=46)...
+2026-11-28 09:28:23,743 | INFO | [out-of-fold] Features selected (importance > 1e-09): 679/2048 (755 features have a numerically zero importance)
+2026-11-28 09:28:51,032 | INFO | Computing LEAKY Permutation Importance (fit on dev, permute on test) — diagnostic only...
+2026-11-28 09:30:24,833 | INFO | [leaky] Features selected (importance > 1e-09): 473/2048 (1288 features have a numerically zero importance)
+[2] seed 44: honest 0.802 | leaky 0.836 | delta +0.034 | 9.0 min
+2026-11-28 09:30:44,775 | INFO | Computing out-of-fold Permutation Importance (folds=5, n_repeats=5, n_jobs=46)...
+2026-11-28 09:37:25,010 | INFO | [out-of-fold] Features selected (importance > 1e-09): 724/2048 (760 features have a numerically zero importance)
+2026-11-28 09:37:54,268 | INFO | Computing LEAKY Permutation Importance (fit on dev, permute on test) — diagnostic only...
+2026-11-28 09:39:30,198 | INFO | [leaky] Features selected (importance > 1e-09): 440/2048 (1301 features have a numerically zero importance)
+[2] seed 45: honest 0.826 | leaky 0.881 | delta +0.055 | 9.1 min
+2026-11-28 09:39:49,926 | INFO | Computing out-of-fold Permutation Importance (folds=5, n_repeats=5, n_jobs=46)...
+2026-11-28 09:46:37,706 | INFO | [out-of-fold] Features selected (importance > 1e-09): 695/2048 (753 features have a numerically zero importance)
+2026-11-28 09:47:05,521 | INFO | Computing LEAKY Permutation Importance (fit on dev, permute on test) — diagnostic only...
+2026-11-28 09:48:44,402 | INFO | [leaky] Features selected (importance > 1e-09): 466/2048 (1288 features have a numerically zero importance)
+[2] seed 46: honest 0.734 | leaky 0.755 | delta +0.021 | 9.2 min
+[EXPORT] 6 variables and the per-partition table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/latex
+  LeakPartN            5
+  LeakPartMeanRTwo     +0.056
+  LeakPartSdRTwo       0.029
+  LeakPartMinRTwo      +0.021
+  LeakPartMaxRTwo      +0.090
+  LeakPartNPositive    5
+[DONE] 24_selection_leak_partitions.py complete.
