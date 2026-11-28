@@ -41,6 +41,43 @@ metadata of the archive comes from [`.zenodo.json`](.zenodo.json) and the citati
 - A sensitivity table for the equivalence margin (±0.025, ±0.05, ±0.10).
 - The journal, and the data-availability statement with the version DOI of the submission release.
 
+## v0.9.1 — 2026-11-27
+
+Version DOI to be added here once Zenodo archives this release · 30 commits since 2026-11-09
+
+Second milestone before submission: the leakage-free re-run is promoted and the manuscript has been through an
+internal review. Still not the submitted version, which is what `v1.0.0` will be.
+
+**The re-run, promoted.** Records that describe one compound through different SMILES are merged before anything is
+fitted, which takes the data set from 859 rows to 827 compounds and moves every number in the paper.
+The shared fold table is read from the folder of the run rather than from the repository, so two steps can no longer
+read a stale one. The outputs of that execution replace the previous ones throughout `results/`, `latex/` and
+`figures/`, and `rerun_20261111/` now carries the record of how the nine-day execution went.
+
+**Claims matched to the statistics that support them.** The family of hypotheses each Holm adjustment is computed in
+is declared in the Methods and in the captions, together with what a wider family would give. The end point of the
+leakage ladder is read against the reference that differs from it in the feature selection alone, using control arms
+the ladder already fitted, which separates the contribution of the selection from that of the augmentation. The
+comparisons between the graph networks and the fingerprint ensembles are described the same way wherever they appear,
+the equivalences in MAE are reported as the equivalences they are, and the abstract no longer states an equivalence
+the tests did not establish or a comparison the design does not make.
+
+**Cost, separated into the three questions it answers.** Evaluating a family under this protocol, occupying the
+machine, and fitting one model once are different measurements with different winners, and the paper now says which
+one each figure answers. Three durations that were written by hand and had drifted from the promoted run leave the
+prose, and the repository remains the place where the cost of every step is documented.
+
+**Positioning.** The audit is placed against the leakage literature it belongs to, and against the three works that
+come closest to closing the same gap.
+
+**Fixed.** `qsartools.leakage` and the generalized ladder step were imported by a committed test without being
+tracked, so an export of the repository failed to collect its own test suite.
+
+**Not final at this point.** Two uncited antecedents still have to be added to the positioning, the run-to-run
+variability of the neural benchmark is quantified from a single execution, the cross-family replication rests on one
+hold-out partition, and the error inside and outside the applicability domain is not reported. The data-availability
+statement does not yet cite a version DOI, because that is what `v1.0.0` is for.
+
 ## v0.9.0 — 2026-11-09
 
 [DOI 10.5281/zenodo.24083751](https://doi.org/10.5281/zenodo.24083751) · 243 commits since 2025-12-12
