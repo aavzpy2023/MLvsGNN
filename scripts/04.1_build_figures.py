@@ -76,8 +76,10 @@ def generate_figure():
                     mew=1.8 if leaky else 1, zorder=3)
         ax.text(x[i] + 0.09, r2[i], f"R² = {r2[i]:.3f}\nMAE = {mae[i]:.3f}",
                 va='center', ha='left', fontsize=8.5, color=color, zorder=4)
+        # Centred under its own cap, which keeps the five labels uniform and apart; the axis has to reach low enough
+        # for the deepest of them, or they land under the plot on top of the two-line tick labels.
         ax.text(x[i], lo[i] - 0.012, f"[{lo[i]:.3f}, {hi[i]:.3f}]",
-                va='top', ha='center', fontsize=7.5, color='#555555')
+                va='top', ha='center', fontsize=7.5, color='#555555', zorder=4)
 
     ax.axvline(2.5, ls=':', lw=1.2, color='#555555', zorder=1)
     ax.text(3.5, 0.915, "Diagnostic: selection on test set (leaky)", va='top', ha='center',
@@ -86,7 +88,9 @@ def generate_figure():
     ax.set_xticks(x)
     ax.set_xticklabels(xt, fontsize=8.5)
     ax.set_xlim(-0.5, n - 0.5)
-    ax.set_ylim(0.57, 0.92)
+    # Low enough for the whole of the widest interval and for the label under it: C reaches 0.553, which the previous
+    # 0.57 cut off, and its interval label hangs below that.
+    ax.set_ylim(0.52, 0.92)
     ax.set_ylabel("R² on held-out test set (95% bootstrap CI)")
     ax.grid(axis='y', alpha=0.25, lw=0.6)
     ax.set_axisbelow(True)

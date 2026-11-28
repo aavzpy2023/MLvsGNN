@@ -72,6 +72,7 @@ LATEX_FDA_TABLE  = os.path.join(LATEX_DIR, "fda_candidates_table.tex")
 LATEX_AD_SENSITIVITY_TABLE = os.path.join(LATEX_DIR, "ad_sensitivity_table.tex")
 LATEX_GNN_REPRO  = os.path.join(LATEX_DIR, "gnn_reproducibility_variables.tex")
 LATEX_ADMET_TABLE = os.path.join(LATEX_DIR, "admet_table.tex")
+LATEX_VERBATIM_TABLE = os.path.join(LATEX_DIR, "karimova_verbatim_table.tex")
 LATEX_LADDER_TABLE = os.path.join(LATEX_DIR, "leakage_ladder_table.tex")
 LATEX_LADDER_SEEDS_TABLE = os.path.join(LATEX_DIR, "leakage_ladder_seeds_table.tex")
 LATEX_GNN_PAIRWISE_TABLE = os.path.join(LATEX_DIR, "gnn_pairwise_table.tex")
@@ -414,13 +415,15 @@ def get_classical_r2(results_file):
 
         rdkit_label = {'rdkit2d': 'RDKit 2D', 'rdkit2d_fp': 'RDKit 2D+FP',
                        'rdkit2d3d_fp': 'RDKit 2D+3D+FP'}.get(best_rdkit_mode, 'RDKit') if rdkit_modes else 'RDKit'
+        # Not rounded here: the figure labels these to three decimals, and rounding to four first rounds twice.
+        # Morgan's 0.7484895 became 0.7485 and then printed as 0.749, against the 0.748 of every table and macro.
         r2 = {
-            'Morgan FP (Best Ensemble)': round(morgan_mean, 4),
-            f'{rdkit_label} (Best Ensemble)': round(rdkit_mean, 4),
+            'Morgan FP (Best Ensemble)': morgan_mean,
+            f'{rdkit_label} (Best Ensemble)': rdkit_mean,
         }
         std = {
-            'Morgan FP (Best Ensemble)': round(morgan_std, 4),
-            f'{rdkit_label} (Best Ensemble)': round(rdkit_std, 4),
+            'Morgan FP (Best Ensemble)': morgan_std,
+            f'{rdkit_label} (Best Ensemble)': rdkit_std,
         }
         return r2, std
     except Exception:

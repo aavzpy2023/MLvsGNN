@@ -43,11 +43,23 @@ manuscript.
 
 \begin{table}[htbp]
 	\centering
+	\caption{The published pipeline run unmodified, stage by stage, with the notebook of the released repository each
+		value comes from. ``Printed'' is the value that notebook prints, ``re-run'' the value it produced when
+		executed here, and the last column the value reported in the article, where the article reports one. Every
+		stage reproduces to within a few thousandths except the unselected baseline. The notebook of the two
+		selection stages is the same one, which computes both importance-band variants.}
+	\label{tab:verbatim}
+	\input{latex/karimova_verbatim_table.tex}
+\end{table}
+
+\begin{table}[htbp]
+	\centering
 	\caption{Coefficient of determination of every rung of the leakage ladder, seed by seed. R0 is the published
 		protocol, scored on the evaluation partition its own code builds; R1 to R4 remove one leak each and are scored
 		on the \KarLadderNCommonTest{} molecules common to all of them, and Clean is a reference model with no feature
 		selection. The columns show that the removal of the first three leaks lowers the score in every one of the
-		\KarReproNSeeds{} seeds, while the removal of duplicate structures does not.}
+		\KarReproNSeeds{} seeds, while the removal of duplicate structures does not. The last row is the sample
+		standard deviation over the seeds, the same estimator the main text uses.}
 	\label{tab:ladder_seeds}
 	\input{latex/leakage_ladder_seeds_table.tex}
 \end{table}
