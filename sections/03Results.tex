@@ -252,7 +252,13 @@ equivalence is still not established in $R^2$ ($p = \DmpnnEnsVsMorganEquivPRTwo$
 the CheMeleon pretrained model closes the gap altogether: $R^2 = \ChemeleonRTwoMean \pm \ChemeleonRTwoStd$ and MAE
 \ChemeleonMae, within $\ChemeleonVsMorganDiffRTwo$ of the Morgan ensemble, and the only model of this study that is
 statistically equivalent to it in both metrics ($p = \ChemeleonVsMorganEquivPRTwo$ for $R^2$ and
-\ChemeleonVsMorganEquivPMae\ for MAE). Table~\ref{S-tab:strong_pairwise} gives each of these models against each representation in both metrics. The two models that add information of a different kind did not help: giving the
+\ChemeleonVsMorganEquivPMae\ for MAE). That conclusion is one the margin decides: at a margin of $\pm\MarginNarrow$
+the same test returns $p = \MarginChemeleonPNarrowRTwo$ in $R^2$ and \MarginChemeleonPNarrowMae\ in MAE, so
+equivalence would not be declared. Table~\ref{S-tab:margin_sensitivity} repeats every equivalence test of this study
+at $\pm\MarginNarrow$, at the declared $\pm\EquivMarginRTwo$ and at $\pm\MarginWide$. Of the \MarginNTestedRTwo\
+comparisons, \MarginNReachedNarrowRTwo\ reach equivalence in $R^2$ at the narrow margin and
+\MarginNReachedWideRTwo\ at the wide one, which is the reason the wide margin is not the safe choice it looks like:
+it declares almost every pair of models alike. Table~\ref{S-tab:strong_pairwise} gives each of these models against each representation in both metrics. The two models that add information of a different kind did not help: giving the
 D-MPNN the RDKit descriptors lowered it to \DmpnnRdkitRTwoMean, and a feed-forward network on the same fingerprints the
 classical ensembles use reached \MlpEcfpRTwoMean.
 

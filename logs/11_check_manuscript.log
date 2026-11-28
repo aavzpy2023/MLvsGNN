@@ -1,4 +1,4 @@
-=== START LOG: 11_check_manuscript.py [2026-11-28 06:52:17] ===
+=== START LOG: 11_check_manuscript.py [2026-11-28 07:14:16] ===
 
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -17,7 +17,7 @@
 [OK] figure figures/01_nested_cv_time_vs_performance.png
 [OK] figure figures/04_augment_r2_comparison.png
 [OK] figure figures/09_gnn_benchmark_comparison.png
-[CHECK] 46 files followed, 5 figures, 1632 project variables used, 0 undefined
+[CHECK] 47 files followed, 5 figures, 1648 project variables used, 0 undefined
 
 [DOC] paper_reading.tex
 [OK] figure figures/01_nested_cv_algorithm_selection.png
@@ -25,7 +25,7 @@
 [OK] figure figures/01_nested_cv_time_vs_performance.png
 [OK] figure figures/04_augment_r2_comparison.png
 [OK] figure figures/09_gnn_benchmark_comparison.png
-[CHECK] 46 files followed, 5 figures, 1630 project variables used, 0 undefined
+[CHECK] 47 files followed, 5 figures, 1646 project variables used, 0 undefined
 
 [DOC] paper_springer.tex
 [OK] figure figures/01_nested_cv_algorithm_selection.png
@@ -33,7 +33,7 @@
 [OK] figure figures/01_nested_cv_time_vs_performance.png
 [OK] figure figures/04_augment_r2_comparison.png
 [OK] figure figures/09_gnn_benchmark_comparison.png
-[CHECK] 46 files followed, 5 figures, 1630 project variables used, 0 undefined
+[CHECK] 47 files followed, 5 figures, 1646 project variables used, 0 undefined
 
 [DOC] supplementary_ML_GNN.tex
 [OK] figure figures/01_nested_cv_performance_summary.png
@@ -41,7 +41,7 @@
 [OK] figure figures/05_pIC50_candidates_comparison.png
 [OK] figure figures/05_pIC50_vs_LE_scatter.png
 [OK] figure figures/S1_nested_cv_selection_full_heatmap.png
-[CHECK] 35 files followed, 5 figures, 1630 project variables used, 0 undefined
+[CHECK] 37 files followed, 5 figures, 1646 project variables used, 0 undefined
 [OK] Every figure, included file, and variable used by the 4 document(s) is produced by the pipeline.
 
 === END LOG: 11_check_manuscript.py [EXIT CODE: 0] ===

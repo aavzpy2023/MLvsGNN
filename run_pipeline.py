@@ -79,6 +79,9 @@ FIGURES = [
     "scripts/07.1_build_figures.py",
     "scripts/08.1_build_figures.py",
     "scripts/09.1_build_figures.py",
+    # Every equivalence test repeated at a narrower and a wider margin; reads the per-fold scores of every model, so
+    # it has to follow all of them, and fits nothing.
+    "scripts/25_equivalence_margin_sensitivity.py",
     "scripts/11_check_manuscript.py",
 ]
 

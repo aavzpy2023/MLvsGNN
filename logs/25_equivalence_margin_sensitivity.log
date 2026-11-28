@@ -1,0 +1,65 @@
+=========================================================================================================
+25_equivalence_margin_sensitivity.py — every equivalence test repeated at a narrower and a wider margin
+=========================================================================================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[EXPLAIN] What this step does
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  An equivalence test asks whether two models differ by less than a margin that the analyst
+  chooses; no standard         fixes it for R2 or for a pIC50 error, and a wider margin makes
+  equivalence easier to declare. This step repeats         every equivalence test of the study at
+  0.025, at the 0.05 the manuscript uses and at         0.1, so a reader can see which conclusions
+  hold across that range and which depend on the choice. No model         is fitted: the per-fold
+  scores were written by the steps that produced them.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[EXPORT] 28 comparisons saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/results/25_equivalence_margin_sensitivity.csv
+
+    Block                                           Comparison Metric  mean_diff  p_equiv_0.025  p_equiv_0.05  p_equiv_0.1
+   neural                   D-MPNN, default vs Morgan ensemble   RTwo    -0.0450         0.8644        0.3914       0.0025
+   neural                   D-MPNN, default vs Morgan ensemble    Mae     0.0353         0.7867        0.1302       0.0000
+   neural                     D-MPNN, tuned vs Morgan ensemble   RTwo    -0.0418         0.7730        0.3560       0.0071
+   neural                     D-MPNN, tuned vs Morgan ensemble    Mae     0.0340         0.6896        0.1919       0.0006
+   neural D-MPNN initialized from CheMeleon vs Morgan ensemble   RTwo    -0.0079         0.1488        0.0074       0.0000
+   neural D-MPNN initialized from CheMeleon vs Morgan ensemble    Mae     0.0061         0.0669        0.0007       0.0000
+   neural              Ensemble of 5 D-MPNN vs Morgan ensemble   RTwo    -0.0277         0.5705        0.0727       0.0000
+   neural              Ensemble of 5 D-MPNN vs Morgan ensemble    Mae     0.0206         0.3683        0.0168       0.0000
+   neural  D-MPNN with RDKit 2D descriptors vs Morgan ensemble   RTwo    -0.0450         0.8942        0.3763       0.0009
+   neural  D-MPNN with RDKit 2D descriptors vs Morgan ensemble    Mae     0.0467         0.9215        0.4120       0.0007
+   neural                      MLP on ECFP4 vs Morgan ensemble   RTwo    -0.0640         0.9644        0.7474       0.0468
+   neural                      MLP on ECFP4 vs Morgan ensemble    Mae     0.0703         0.9887        0.8569       0.0613
+   neural  Original deep ensemble, baseline vs Morgan ensemble   RTwo    -0.0794         0.8342        0.7015       0.3556
+   neural  Original deep ensemble, baseline vs Morgan ensemble    Mae     0.0315         0.6340        0.1687       0.0007
+   neural      Original deep ensemble, full vs Morgan ensemble   RTwo    -0.0500         0.6915        0.4997       0.1599
+   neural      Original deep ensemble, full vs Morgan ensemble    Mae     0.0097         0.1738        0.0092       0.0000
+classical                                   Morgan vs RDKit 2D   RTwo     0.0417         0.8395        0.3091       0.0008
+classical                                   Morgan vs RDKit 2D    Mae    -0.0324         0.6810        0.1352       0.0001
+classical                                Morgan vs RDKit 2D+FP   RTwo     0.0012         0.0188        0.0001       0.0000
+classical                                Morgan vs RDKit 2D+FP    Mae     0.0038         0.0235        0.0001       0.0000
+classical                             Morgan vs RDKit 2D+3D+FP   RTwo     0.0008         0.0135        0.0000       0.0000
+classical                             Morgan vs RDKit 2D+3D+FP    Mae     0.0032         0.0212        0.0001       0.0000
+classical                              RDKit 2D vs RDKit 2D+FP   RTwo    -0.0405         0.9179        0.1922       0.0000
+classical                              RDKit 2D vs RDKit 2D+FP    Mae     0.0362         0.8945        0.0643       0.0000
+classical                           RDKit 2D vs RDKit 2D+3D+FP   RTwo    -0.0409         0.9089        0.2209       0.0000
+classical                           RDKit 2D vs RDKit 2D+3D+FP    Mae     0.0356         0.8564        0.0765       0.0000
+classical                        RDKit 2D+FP vs RDKit 2D+3D+FP   RTwo    -0.0005         0.0000        0.0000       0.0000
+classical                        RDKit 2D+FP vs RDKit 2D+3D+FP    Mae    -0.0006         0.0000        0.0000       0.0000
+[EXPORT] Margin sensitivity table saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/latex/margin_sensitivity_table.tex
+[EXPORT] 16 margin variables saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/latex/margin_variables.tex
+  MarginNarrow                 0.025
+  MarginWide                   0.10
+  MarginNTestedRTwo            14
+  MarginNReachedNarrowRTwo     3
+  MarginNReachedDefaultRTwo    4
+  MarginNReachedWideRTwo       12
+  MarginChemeleonPNarrowRTwo   0.149
+  MarginChemeleonPDefaultRTwo  0.007
+  MarginChemeleonPWideRTwo     0.000
+  MarginNTestedMae             14
+  MarginNReachedNarrowMae      3
+  MarginNReachedDefaultMae     6
+  MarginNReachedWideMae        13
+  MarginChemeleonPNarrowMae    0.067
+  MarginChemeleonPDefaultMae   0.001
+  MarginChemeleonPWideMae      0.000
+[DONE] 25_equivalence_margin_sensitivity.py complete.

@@ -3,7 +3,7 @@
 
 # Macro catalogue
 
-1629 values exported by the pipeline, of which 408 are cited by the manuscript and 1221 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
+1645 values exported by the pipeline, of which 416 are cited by the manuscript and 1229 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
 
 Every number in the manuscript is one of these macros, never a literal, so re-running a step updates the text and rewording a sentence cannot change a value. To propose one for the text, add a row to `macro_notes.csv`; the note then appears in the Note column.
 
@@ -21,6 +21,7 @@ Every number in the manuscript is one of these macros, never a literal, so re-ru
 | [Tuned D-MPNN](#tuned-d-mpnn) | GnnTuned* | 54 | 31 | 12 |
 | [Default D-MPNN benchmark](#default-d-mpnn-benchmark) | ChemProp*, GnnVs*, GnnSearch* | 47 | 12 | 09 |
 | [Audit of the original pipeline](#audit-of-the-original-pipeline) | Kar*, Ladder*, Dnn* | 215 | 48 | 18 |
+| [Sensitivity of the equivalence conclusions to the margin](#sensitivity-of-the-equivalence-conclusions-to-the-margin) | Margin* | 16 | 8 | 25 |
 | [Paired comparisons between representations](#paired-comparisons-between-representations) | NB*, Equiv*, Corrected* | 76 | 13 | 02 |
 | [Outlier sensitivity](#outlier-sensitivity) | Outlier* | 25 | 20 | 10 |
 | [Nested cross-validation of the four representations](#nested-cross-validation-of-the-four-representations) | Morgan*, RdkitTwoD*, Sel*, N*, Outer*, Inner* | 188 | 46 | 01 |
@@ -1050,6 +1051,31 @@ The published pipeline reproduced and then repaired one leak at a time, with the
 | `\KarVerbSelFinalPrintedRTwo` | 0.815 | 03Results.tex |  |
 | `\KarVerbSelFinalRerunRTwo` | 0.823 | 03Results.tex |  |
 
+## Sensitivity of the equivalence conclusions to the margin
+
+Every equivalence test repeated at a narrower and a wider margin: how many comparisons reach equivalence at each, and the pretrained network against the Morgan ensemble at all three.
+
+`margin_variables.tex`, written by `25_equivalence_margin_sensitivity.py`. Regenerate with `python run_pipeline.py --only 25`. It reads the output of step(s) 01, so regenerating one of those means regenerating this family too.
+
+| Macro | Current value | Cited in | Note |
+| --- | --- | --- | --- |
+| `\MarginChemeleonPDefaultMae` | 0.001 | — |  |
+| `\MarginChemeleonPDefaultRTwo` | 0.007 | — |  |
+| `\MarginChemeleonPNarrowMae` | 0.067 | 03Results.tex |  |
+| `\MarginChemeleonPNarrowRTwo` | 0.149 | 03Results.tex |  |
+| `\MarginChemeleonPWideMae` | 0.000 | — |  |
+| `\MarginChemeleonPWideRTwo` | 0.000 | — |  |
+| `\MarginNReachedDefaultMae` | 6 | — |  |
+| `\MarginNReachedDefaultRTwo` | 4 | supplementary_ML_GNN.tex |  |
+| `\MarginNReachedNarrowMae` | 3 | — |  |
+| `\MarginNReachedNarrowRTwo` | 3 | 03Results.tex, supplementary_ML_GNN.tex |  |
+| `\MarginNReachedWideMae` | 13 | — |  |
+| `\MarginNReachedWideRTwo` | 12 | 03Results.tex, supplementary_ML_GNN.tex |  |
+| `\MarginNTestedMae` | 14 | — |  |
+| `\MarginNTestedRTwo` | 14 | 03Results.tex, supplementary_ML_GNN.tex |  |
+| `\MarginNarrow` | 0.025 | 02materials.tex, 03Results.tex, supplementary_ML_GNN.tex |  |
+| `\MarginWide` | 0.10 | 02materials.tex, 03Results.tex, supplementary_ML_GNN.tex |  |
+
 ## Paired comparisons between representations
 
 Corrected paired t-tests between every pair of representations, their Holm adjustment, and the equivalence tests with their margins.
@@ -1173,7 +1199,7 @@ What changes when the two extreme potencies are kept: accuracy of every represen
 
 The main benchmark: accuracy of each representation over the outer folds, and how often the inner loop selected each architecture.
 
-`paper_variables.tex`, written by `01_nested_cv_stacking.py`. Regenerate with `python run_pipeline.py --only 01`. Step(s) 01.1, 02, 09, 09.1, 12, 13, 18, 19 read what it writes, so refresh those after it.
+`paper_variables.tex`, written by `01_nested_cv_stacking.py`. Regenerate with `python run_pipeline.py --only 01`. Step(s) 01.1, 02, 09, 09.1, 12, 13, 18, 19, 25 read what it writes, so refresh those after it.
 
 | Macro | Current value | Cited in | Note |
 | --- | --- | --- | --- |

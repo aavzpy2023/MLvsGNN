@@ -145,6 +145,20 @@ manuscript.
 	\input{latex/strong_pairwise_table.tex}
 \end{table}
 
+\begin{table}[htbp]
+	\centering
+	\caption{Every equivalence test of this study repeated at a narrower and a wider margin. $\Delta$ is the mean
+		difference over the \TotalOuterFolds{} shared outer folds, and each column gives the two one-sided tests
+		against that margin; equivalence at the 5\,\% level is declared when the value is below 0.05. The margin is a
+		choice no standard fixes, and the table is what that choice is worth: of the \MarginNTestedRTwo{} comparisons,
+		\MarginNReachedNarrowRTwo{} reach equivalence in $R^2$ at $\pm\MarginNarrow$, \MarginNReachedDefaultRTwo{} at
+		the $\pm\EquivMarginRTwo$ the manuscript declares and \MarginNReachedWideRTwo{} at $\pm\MarginWide$, so the
+		widest margin declares almost every pair of models alike and settles nothing.}
+	\label{tab:margin_sensitivity}
+	\scriptsize
+	\input{latex/margin_sensitivity_table.tex}
+\end{table}
+
 % This table is about fifty rows long, so it is not a float: it breaks across pages and repeats its header. Its
 % caption therefore has to live inside the environment, and the generated file reads it from here. The \clearpage is
 % what keeps it in order: a non-float is typeset where it stands, while the floats above it are still queued, so

@@ -273,7 +273,9 @@ Section~\ref{sec:materials_curation} tolerates, so a difference below it is smal
 being predicted. Neither margin comes from a standard, because the literature offers none, and neither was fixed
 before the data were seen: both were chosen while analyzing them, and a wider margin would make equivalence easier to
 declare. Every confidence interval needed to re-read these comparisons against a different margin is reported with
-them, and the equivalence tests themselves carry no multiplicity adjustment. Confidence intervals for the hold-out ablation of Section~\ref{sec:res_classical} come instead from 2000
+them, and Table~\ref{S-tab:margin_sensitivity} does the re-reading: every equivalence test of this study is repeated
+at $\pm\MarginNarrow$ and at $\pm\MarginWide$ beside the declared one, so which conclusions the choice decides can be
+seen rather than assumed. The equivalence tests themselves carry no multiplicity adjustment. Confidence intervals for the hold-out ablation of Section~\ref{sec:res_classical} come instead from 2000
 percentile bootstrap resamples of the held-out molecules \citep{efron1993}; the resampled indices depend only on the
 seed, so the same molecules are drawn for every model and the differences are paired.
 
