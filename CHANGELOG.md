@@ -81,7 +81,11 @@ and that the wide one would declare almost every pair of models alike.
 
 - The stronger neural baselines (pretrained CheMeleon, five-seed ensemble) on every target of the cohort, so that the
   comparison is against the models that reached parity on TgDHFR and not only against the untuned graph network.
-- The journal, and the data-availability statement with the version DOI of the submission release.
+- The data-availability statement, which today gives the repository URL alone and has to carry the version DOI of the
+  submission release and the commit it points at.
+
+The journal is *Journal of Cheminformatics*, whose layout is `paper_springer.tex`: that fixes the numbered
+bibliography, the 350-word cap the abstract is written to and the `Contribution` heading it carries.
 
 ## v0.9.0 — 2026-11-09
 

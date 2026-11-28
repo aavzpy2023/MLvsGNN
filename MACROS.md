@@ -3,7 +3,7 @@
 
 # Macro catalogue
 
-1651 values exported by the pipeline, of which 421 are cited by the manuscript and 1230 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
+1659 values exported by the pipeline, of which 427 are cited by the manuscript and 1232 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
 
 Every number in the manuscript is one of these macros, never a literal, so re-running a step updates the text and rewording a sentence cannot change a value. To propose one for the text, add a row to `macro_notes.csv`; the note then appears in the Note column.
 
@@ -20,7 +20,7 @@ Every number in the manuscript is one of these macros, never a literal, so re-ru
 | [Stronger neural baselines](#stronger-neural-baselines) | Chemeleon*, Dmpnn*, MlpEcfp*, ClassicalMorganFold* | 214 | 20 | 19 |
 | [Tuned D-MPNN](#tuned-d-mpnn) | GnnTuned* | 54 | 31 | 12 |
 | [Default D-MPNN benchmark](#default-d-mpnn-benchmark) | ChemProp*, GnnVs*, GnnSearch* | 47 | 12 | 09 |
-| [Audit of the original pipeline](#audit-of-the-original-pipeline) | Kar*, Ladder*, Dnn* | 215 | 48 | 18 |
+| [Audit of the original pipeline](#audit-of-the-original-pipeline) | Kar*, Ladder*, Dnn* | 223 | 54 | 18 |
 | [Spread of the selection leak over partitions](#spread-of-the-selection-leak-over-partitions) | LeakPart* | 6 | 5 | 24 |
 | [Sensitivity of the equivalence conclusions to the margin](#sensitivity-of-the-equivalence-conclusions-to-the-margin) | Margin* | 16 | 8 | 25 |
 | [Paired comparisons between representations](#paired-comparisons-between-representations) | NB*, Equiv*, Corrected* | 76 | 13 | 02 |
@@ -958,6 +958,14 @@ The published pipeline reproduced and then repaired one leak at a time, with the
 | `\DnnFullVsRdkitTwoDThreeDFpEquivPRTwo` | 0.493 | — |  |
 | `\DnnFullVsRdkitTwoDThreeDFpPMae` | 0.814 | — |  |
 | `\DnnFullVsRdkitTwoDThreeDFpPRTwo` | 1.000 | — |  |
+| `\KarDeltaCleanSelAllVsCleanBaselineCIHigh` | +0.012 | 03Results.tex |  |
+| `\KarDeltaCleanSelAllVsCleanBaselineCILow` | -0.009 | 03Results.tex |  |
+| `\KarDeltaCleanSelAllVsCleanBaselineRTwo` | -0.003 | 03Results.tex |  |
+| `\KarDeltaCleanSelAllVsCleanBaselineRTwoSd` | 0.021 | — |  |
+| `\KarDeltaCleanSelFinalVsCleanBaselineCIHigh` | +0.020 | 03Results.tex |  |
+| `\KarDeltaCleanSelFinalVsCleanBaselineCILow` | -0.000 | 03Results.tex |  |
+| `\KarDeltaCleanSelFinalVsCleanBaselineRTwo` | +0.005 | 03Results.tex |  |
+| `\KarDeltaCleanSelFinalVsCleanBaselineRTwoSd` | 0.017 | — |  |
 | `\KarDeltaRungFourVsCleanBaselineCIHigh` | +0.055 | 03Results.tex |  |
 | `\KarDeltaRungFourVsCleanBaselineCILow` | +0.006 | 03Results.tex |  |
 | `\KarDeltaRungFourVsCleanBaselineRTwo` | +0.026 | 03Results.tex |  |

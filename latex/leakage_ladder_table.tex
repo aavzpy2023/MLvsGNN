@@ -9,5 +9,7 @@ R2 & Early stopping and model choice guided by the test set & 945 & $0.803 \pm 0
 R3 & Feature importance computed on the test set & 385 & $0.755 \pm 0.019$ & $-0.048$ [$-0.078$, $-0.013$] \\
 R4 & The same structure on both sides of the split & 942 & $0.777 \pm 0.011$ & $+0.023$ [$-0.007$, $+0.038$] \\
 Clean & Reference: no feature selection at all & 1849 & $0.751 \pm 0.011$ & $+0.026$ [$+0.006$, $+0.055$]\textsuperscript{b} \\
+Clean+sel & Reference: the selection of R4 without the augmentation & 942 & $0.756 \pm 0.012$ & $+0.005$ [$-0.000$, $+0.020$]\textsuperscript{c} \\
+Clean+sel (all) & Reference: that selection widened to every importance band & 953 & $0.748 \pm 0.016$ & $-0.003$ [$-0.009$, $+0.012$]\textsuperscript{c} \\
 \bottomrule
 \end{tabularx}

@@ -30,7 +30,7 @@ $\KarDeltaRungFourVsRungThreeRTwo$, and is the only step whose interval contains
 
 \begin{table}[htbp]
 	\centering
-	\caption{Performance of the original pipeline as each information leak is removed, over \KarReproNSeeds\ seeds. $\Delta R^2$ is the change with respect to the rung above, with its 95\% bootstrap confidence interval over the \KarLadderNCommonTest\ molecules common to rungs R1--R4. R0 builds its own evaluation partition by re-splitting the augmented data, so it shares no test molecules with the rungs below and the difference of R1, which is measured against it, cannot be paired: \textsuperscript{a}~that one entry is given as the mean over seeds with its standard deviation instead of a bootstrap interval. The last row is a model with no feature selection, fitted on the same clean split and without the Gaussian augmentation that R4 keeps; \textsuperscript{b}~its entry is the difference of R4 with respect to it, not a step of the ladder, and because it spans both changes the text gives the two models that separate them.}
+	\caption{Performance of the original pipeline as each information leak is removed, over \KarReproNSeeds\ seeds. $\Delta R^2$ is the change with respect to the rung above, with its 95\% bootstrap confidence interval over the \KarLadderNCommonTest\ molecules common to rungs R1--R4. R0 builds its own evaluation partition by re-splitting the augmented data, so it shares no test molecules with the rungs below and the difference of R1, which is measured against it, cannot be paired: \textsuperscript{a}~that one entry is given as the mean over seeds with its standard deviation instead of a bootstrap interval. The last three rows are not steps of the ladder but references fitted on the same clean split without the Gaussian augmentation that R4 keeps: one with no feature selection, one with the selection R4 uses and one with that selection widened to every importance band. \textsuperscript{b}~The first carries the difference of R4 with respect to it, which spans both the selection and the augmentation; \textsuperscript{c}~the other two carry their own difference with respect to it, which is the selection alone.}
 	\label{tab:ladder}
 	\projtable{latex/leakage_ladder_table.tex}
 \end{table}
@@ -45,9 +45,11 @@ reference has neither. Holding the augmentation out separates the two, and that 
 with the honest importance the selected model reaches $\KarLadderCleanSelFinalRTwoMean \pm
 \KarLadderCleanSelFinalRTwoSd$, and widening the retained bands to every group gives $\KarLadderCleanSelAllRTwoMean
 \pm \KarLadderCleanSelAllRTwoSd$, against the $\KarLadderCleanBaselineRTwoMean$ of no selection at all. Computed out
-of fold, the selection is therefore worth little on its own, and most of what separates the last rung from the
-reference is the augmentation; these three figures are means over seeds, and no bootstrap interval was computed for
-the two models that hold the augmentation out.
+of fold, the selection is therefore worth little on its own: $\KarDeltaCleanSelFinalVsCleanBaselineRTwo$ with the
+bands R4 retains ([$\KarDeltaCleanSelFinalVsCleanBaselineCILow$, $\KarDeltaCleanSelFinalVsCleanBaselineCIHigh$]) and
+$\KarDeltaCleanSelAllVsCleanBaselineRTwo$ with every band ([$\KarDeltaCleanSelAllVsCleanBaselineCILow$,
+$\KarDeltaCleanSelAllVsCleanBaselineCIHigh$]), both intervals containing zero on the same molecules the rest of the
+ladder is scored on. Most of what separates the last rung from the reference is therefore the augmentation.
 That level is also the one reported by the original study for its own unselected baseline (\PaperBaselineRTwo) and the
 one the classical ensembles reach in Section~\ref{sec:res_classical}.
 

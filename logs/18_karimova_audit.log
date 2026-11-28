@@ -51,6 +51,8 @@ R2_internal_early_stopping              R1_no_resplit    True       10        -0
           R4_no_duplicates          R3_oof_importance    True       10         0.0225       0.0187         -0.0200                  0.1      -0.0070        0.0384
           R4_no_duplicates               R0_published   False       10        -0.0762       0.0090          0.0672                  1.0          NaN           NaN
           R4_no_duplicates             clean_baseline    True       10         0.0260       0.0195         -0.0279                  0.1       0.0059        0.0550
+            clean_sel_G123             clean_baseline    True       10         0.0048       0.0170         -0.0041                  0.4      -0.0004        0.0203
+           clean_sel_G1234             clean_baseline    True       10        -0.0028       0.0207          0.0013                  0.4      -0.0093        0.0117
 
 Leak-free original network on the shared folds:
   dnn_baseline R2 = 0.6691 ± 0.0944 | MAE = 0.4905
@@ -67,4 +69,4 @@ DnnBase GnnDefault    Mae    -0.0038 0.8569   -0.0392     0.0316   0.0176
 DnnBase   GnnTuned   RTwo    -0.0377 0.4446   -0.1205     0.0452   0.4005
 DnnBase   GnnTuned    Mae    -0.0025 0.9020   -0.0367     0.0317   0.0130
 
-[EXPORT] 215 LaTeX variables saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/latex/karimova_audit_variables.tex
+[EXPORT] 223 LaTeX variables saved to /home/andrey/Projects/__GITHUB__aavzpy2023/analysispaperKarimova2025/latex/karimova_audit_variables.tex
