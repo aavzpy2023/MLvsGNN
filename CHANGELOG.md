@@ -46,6 +46,18 @@ prose, and the repository remains the place where the cost of every step is docu
 **Positioning.** The audit is placed against the leakage literature it belongs to, and against the three works that
 come closest to closing the same gap.
 
+**Each citation says what its source shows.** Three references described something other than what they report, and
+each is now used for its own result: the low-data constraint no longer rests on a paper arguing the opposite, a
+comparison drawn from image analysis is labelled as such, and the clause on representation against model effect is
+bounded to the endpoints that support it. Two further claims are corrected against their own evidence. The neural
+side of the benchmark is eight models and not seven, since the two variants of the original deep ensemble run on the
+shared folds like every other model, and the Methods enumerate them. The equivalence margin in $R^2$ was justified as
+a quarter of the spread between the best and the worst representation when it is in fact slightly wider than that
+whole spread, so the justification is rebuilt on the fold-to-fold standard deviation and the paper states what an
+equivalence at this margin does not assert. The test behind the outlier-sensitivity table is described as the test
+that runs rather than as a Welch test, and the grouping that defines the outer folds now reports how much it
+constrains the splits.
+
 **Fixed.** `qsartools.leakage` and the generalized ladder step were imported by a committed test without being
 tracked, so an export of the repository failed to collect its own test suite.
 
