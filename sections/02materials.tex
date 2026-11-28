@@ -125,7 +125,11 @@ account for together.
 The ladder therefore yields two quantities that are not of the same kind, and they are reported differently. The
 differences between rungs R1 to R4 are paired: those rungs share the \KarLadderNCommonTest\ molecules common to all of
 them, so each difference estimates the effect of closing one path on one fixed set of test molecules, and a percentile
-bootstrap over those molecules gives its confidence interval. The difference between R0 and R1 is not paired. The
+bootstrap over those molecules gives its confidence interval. That set is the test partition of the original protocol
+restricted to the molecules that survive duplicate curation, which is the largest set every rung from R1 on actually
+scores: R4 removes the duplicated structures from both sides of the split, so the molecules it drops cannot carry a
+paired difference, and the partition R0 scores is a different one altogether
+(Section~\ref{sec:audit_results}). The difference between R0 and R1 is not paired. The
 published protocol builds its own evaluation partition by re-splitting the augmented data, so it shares no test
 molecule with the rungs below it, and that difference is summarized over seeds rather than over molecules. What it
 estimates is the gap between the performance the published protocol reports and the performance of the same pipeline
@@ -179,6 +183,13 @@ ranking depending on the algorithm, the data and the circumstances of the study 
 partitions were used for every representation and every model, so that all comparisons reported here are paired.
 Figure~\ref{fig:nested_cv} shows one outer fold of this protocol.
 
+Both metrics are computed inside each outer test fold and then averaged: a reported $R^2$ is the mean of
+\TotalOuterFolds\ fold values and the dispersion beside it their standard deviation over those folds, not a standard
+error. Within a fold, $R^2$ is the coefficient of determination of the held-out observations against their
+predictions, with the mean of that fold as the reference model, so a fold on which the model predicts no better than
+its own mean contributes zero and one on which it predicts worse contributes a negative value. MAE is the mean
+absolute error in $pIC_{50}$ units over the same molecules.
+
 \input{sections/nested_cv_figure.tex}
 
 Random splitting was adopted for the main benchmark. The objective is interpolation within the applicability domain of
@@ -191,7 +202,10 @@ records occurrence rather than counts and ignores chirality (Section~\ref{sec:ma
 compounds can map to one feature vector, and this data set contains such pairs: stereoisomers, and homologues
 differing only in chain length. One such pair carries measurements that agree to within a hundredth of a $pIC_{50}$
 unit, which makes it a duplicate as far as any of these models can tell, while the widest group spans close to two
-units, so averaging them would erase a real difference. The rows that share a feature vector are therefore grouped,
+units, so averaging them would erase a real difference. How much the rule constrains the splits can be read off the
+data set: the \NCompounds\ compounds occupy \FpNGroups\ distinct vectors, \FpSingletonGroups\ of which belong to a
+single compound, so only \FpCollidingCompounds\ compounds share a vector with another and the largest group holds
+\FpLargestGroup. The rows that share a feature vector are therefore grouped,
 and the random outer loop partitions groups rather than rows, so that no model is scored on a vector it was trained
 on. The grouping key is the deployed representation's fingerprint for every model, which keeps the outer folds
 identical across models and preserves the pairing on which every comparison below depends.
@@ -249,8 +263,11 @@ supplementary tables state what a wider family would give. Because a non-signifi
 models perform alike, each comparison was also submitted to two one-sided tests \citep{schuirmann1987} against an
 equivalence margin, equivalence being declared only when the 90\% confidence interval of the difference lies entirely
 inside it. The two margins coincide numerically at $\pm \EquivMarginRTwo$ but are not the same quantity. For $R^2$ it
-is about a quarter of the spread between the best and the worst representation here, so a difference below it cannot
-change which representation one would deploy. For MAE it is $\EquivMarginMae$ $pIC_{50}$ units, roughly a tenth of the
+is of the order of the spread of a single model across the \TotalOuterFolds\ folds ($\pm\MorganRTwoStd$ for the Morgan
+ensemble), so a difference below it is smaller than the fold-to-fold variation this design can resolve. It is also
+slightly wider than the whole range the four representations span here ($\MorganRTwoMean$ down to
+$\RdkitTwoDRTwoMean$), which bounds what an equivalence in $R^2$ at this margin asserts: that two models differ by
+less than the best and the worst representation of this study do, not that they are interchangeable. For MAE it is $\EquivMarginMae$ $pIC_{50}$ units, roughly a tenth of the
 experimental spread of the target and inside the between-assay variation that the curation of
 Section~\ref{sec:materials_curation} tolerates, so a difference below it is smaller than the noise of the measurements
 being predicted. Neither margin comes from a standard, because the literature offers none, and neither was fixed
@@ -295,7 +312,9 @@ folds, in two variants: the deep ensemble on all descriptors (DNN baseline) and 
 importance-based selection and Gaussian augmentation (DNN full), both with the selection and the augmentation confined
 to each training partition and with early stopping on an internal split. This separates what the architecture
 contributes from what the protocol contributes, and places the original model on the same folds as every other model
-in this study.
+in this study. The neural side of the benchmark is therefore eight models: the default and tuned D-MPNN, the
+feed-forward network on ECFP4, the descriptor-augmented D-MPNN, the seed ensemble, the D-MPNN initialized from
+CheMeleon, and the two variants of the original deep ensemble.
 
 
 \subsection{External Replication Across Twelve Bioactivity Targets}
@@ -363,7 +382,12 @@ reported together without an adjustment for multiplicity and are to be read as o
 The feature-selected Morgan-fingerprint stacking ensemble of the ablation above (Random Forest, XGBoost and SVR
 combined by a ridge meta-learner, trained without augmentation on the \ExpNDev-compound development partition of the
 \HoldoutPct\% hold-out split; hold-out $R^2 = \ExpBRTwoMean$) was applied to a library of FDA-approved compounds
-($N = \ScreenNLibrary$). Two properties of this deployment are worth stating, since neither is visible from the result.
+($N = \ScreenNLibrary$). It is the feature-selected variant and not the unselected one, which scores higher on the
+same hold-out ($\ExpARTwoMean$ against $\ExpBRTwoMean$): the difference is $\ExpBvsADeltaRTwo$ with an interval that
+includes zero, so the hold-out does not separate the two, and the deployed model is the smaller of them, the one that
+corresponds to the published pipeline with its selection step confined to the development partition. The choice was
+therefore not made on the hold-out score, and no ranking was produced from the unselected variant for comparison.
+Two further properties of this deployment are worth stating, since neither is visible from the result.
 The architecture was not chosen on the hold-out: \MorganBestArchitecture\ is the combination that the nested selection
 of Section~\ref{sec:materials_ncv} retained in \MorganStability\% of the \TotalOuterFolds\ outer folds of the Morgan
 space, and the hold-out only estimates the model that this architecture yields, on molecules that took no part in
@@ -424,6 +448,13 @@ parsing, standardization and descriptor generation use RDKit 2025.9.3 \citep{lan
 \citep{graff2026, heid2024} with \texttt{lightning} 2.6.5 on PyTorch 2.5.1 \citep{paszke2019pytorch}. Everything ran
 on CPU on one Ubuntu 26.04 LTS workstation (two Intel Xeon E5-2695 v2, 24 physical cores, 48 threads, 2.4 GHz, 247 GB
 of RAM); no GPU was involved, which is the machine every cost reported in Section~\ref{sec:cost_results} refers to.
+
+The audit of the original network runs in a second environment, because the released code is written for TensorFlow
+and that framework is deliberately kept out of the one above: Python 3.12.14 with \texttt{tensorflow-cpu} 2.17.1 and
+\texttt{keras} 3.4.1, \texttt{feature-engine} 1.8.0, \texttt{scikit-learn} 1.5.1, \texttt{pandas} 2.2.2,
+\texttt{numpy} 1.26.4 and \texttt{scipy} 1.13.1, locked in a separate requirements file of the repository. The two
+environments exchange nothing but the table of outer folds, which keeps the original architecture scored on the same
+molecules as every other model without either environment importing the other's code.
 
 All random number generators were seeded (seed \RandomSeed), and the classical results are bitwise reproducible: the models that
 enter them are fitted single-threaded and parallelism is applied across independent tasks, so no result depends on how

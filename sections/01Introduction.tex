@@ -6,14 +6,17 @@
 
 \subsection{Predictive Modeling in Low-Data Bioactivity Regimes}
 
-Quantitative structure--activity relationship (QSAR) modeling is constrained when few labeled compounds are available
-\citep{winkler2026}. In that regime, classical tree-based ensembles and even multivariate linear regression often
+Quantitative structure--activity relationship (QSAR) modeling is constrained when few labeled compounds are
+available. In that regime, classical tree-based ensembles and even multivariate linear regression often
 match or exceed the predictive reliability of neural networks \citep{hadas2023, xiewt2023}, because they impose
 stronger inductive constraints and vary less with which compounds happen to fall in the training split, particularly
 when given informative descriptors \citep{xiewt2023}.
 
 The counterpart of that stability is how readily small data sets are overfitted, a risk that grows as the number of
-molecular descriptors approaches or exceeds the number of compounds \citep{hawkins2004, godarzi2013}. A common
+molecular descriptors approaches or exceeds the number of compounds \citep{hawkins2004, godarzi2013}, although
+whether that risk is as monotone as the parsimony dogma assumes has been questioned: supernumerary parameters may
+carry structure--activity information that a formally overparameterized model still recovers on unseen data
+\citep{winkler2026}. A common
 response is to enlarge the training set by augmentation or synthetic sample generation \citep{gerz2026, tyler2025},
 which adds computational cost \citep{calle2025} and, applied carelessly, hides what the base algorithm achieves on its
 own. Where augmentation sits relative to partitioning decides this. When copies are generated before the split, the
@@ -59,7 +62,9 @@ molecules it generates and not only on the capacity of the predictor.
 
 How much this flexibility is worth when labels are scarce remains unsettled. Representation learning needs enough
 examples to recover what a descriptor encodes by construction, which makes it less effective as the labeled set
-shrinks \citep{sotirios2025}. The boundary is nonetheless moving \citep{dalmau2025}: regularized nonlinear algorithms
+shrinks; outside chemistry, a controlled comparison of self-supervised pretraining in image analysis reports the same
+dependence on how much data the pretraining itself can draw on \citep{sotirios2025}. The boundary is nonetheless
+moving \citep{dalmau2025}: regularized nonlinear algorithms
 combined with structured linear priors reach results comparable to classical methods \citep{dalmau2025, salman2023},
 and fine-tuning pretrained networks such as ChemBERTa has produced usable predictions from a few dozen labeled
 compounds \citep{latefa2025, samuel2023}. Classical ensembles, for their part, are reported to match or exceed deep
@@ -92,9 +97,11 @@ since been audited at the level of its released code, most of the implementation
 tuned baselines \citep{bernett2026}. Molecular machine learning is no exception, and the evidence there has so far
 come from the data rather than from the procedures: an audit of more than fifty configurations of widely used
 biomolecular benchmarks reports cross-split contamination, structural redundancy and inconsistent labels in a majority
-of them \citep{schuh2026}, while controlled comparisons on small molecular benchmarks find that the choice of
-representation accounts for more of the apparent difference between methods than the choice of model does
-\citep{talkhan2026}.
+of them \citep{schuh2026}, while a preprint that separates the two factors by design over seven small molecular
+benchmarks finds the choice of representation accounting for more of the apparent difference between methods than the
+choice of model does, significantly so for aqueous solubility and lipophilicity, with hydration free energy depending
+on the fingerprint the comparison starts from and the classification endpoints leaving the two effects
+indistinguishable \citep{talkhan2026}.
 
 What is not established is how much of a particular reported result each leak accounts for. Field-wide audits
 establish prevalence and correct a pipeline as a whole, reporting one difference per paper \citep{kapoor2023,
@@ -127,7 +134,7 @@ whenever the test partition guides a choice about the model: a validation set th
 an early-stopping criterion read off the test set, or a feature importance computed in sample. A partition used that
 way stops being independent of the model, and highly parameterized architectures such as deep neural networks are the
 best placed to exploit the overlap, fitting noise and returning optimistic estimates of the generalization error
-\citep{bauman2014, sotirios2025}.
+\citep{bauman2014}.
 
 The remaining two sources concern the composition of the partitions rather than what is fitted on them. Partition
 contamination arises when the split is redrawn after synthetic copies have been generated, so that a perturbation of a
@@ -171,7 +178,7 @@ contribute:
 	does not, which is what distinguishes a leak from a method.
 
 	\item \textbf{A leakage-free comparison, reported as this kind of comparison should be.} Four representation
-	spaces are compared against seven neural models, from a default Chemprop D-MPNN to a pretrained foundation model
+	spaces are compared against eight neural models, from a default Chemprop D-MPNN to a pretrained foundation model
 	and the original architecture rebuilt without its leaks, on identical folds and with their measured computational
 	cost. Equivalence is tested and not only significance, which is the reporting \citet{ash2025} asks of method
 	comparisons rather than anything this work introduces. A pretrained model is the only network that reaches

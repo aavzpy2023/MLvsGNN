@@ -81,7 +81,7 @@ manuscript.
 
 \begin{table}[htbp]
 	\centering
-	\caption{The four y-randomization tests of R\"ucker et al., each with \YRandomNPermutations\ randomizations scored by \YRandomCVFolds-fold cross-validation. Scope ``architecture'' randomizes the stacking ensemble on all \ExpBNFeaturesTotal\ bits; scope ``procedure'' repeats the complete model-building procedure, including the out-of-fold permutation-importance selection that produces the deployed screening model, inside every randomization. The randomization is either a permutation of the response or a replacement of the descriptors by random ones. $Z$ is the distance from the real model to the mean of the randomized ones in units of their standard deviation; $p$ cannot fall below $1/(\YRandomNPermutations + 1)$.}
+	\caption{The four y-randomization tests of R\"ucker et al., each with \YRandomNPermutations\ randomizations scored by \YRandomCVFolds-fold cross-validation. Scope ``architecture'' randomizes the stacking ensemble on all \ExpBNFeaturesTotal\ bits; scope ``procedure'' adds the out-of-fold permutation-importance selection that produces the deployed screening model, recomputed inside every randomization. The architecture is in both scopes the one chosen on the real data, and the search over \NArchitectureCombos\ stacking combinations is not repeated. The randomization is either a permutation of the response or a replacement of the descriptors by random ones. $Z$ is the distance from the real model to the mean of the randomized ones in units of their standard deviation; $p$ cannot fall below $1/(\YRandomNPermutations + 1)$.}
 	\label{tab:yrandom}
 	\input{latex/yrandom_table.tex}
 \end{table}

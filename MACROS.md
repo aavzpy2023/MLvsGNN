@@ -3,7 +3,7 @@
 
 # Macro catalogue
 
-1620 values exported by the pipeline, of which 399 are cited by the manuscript and 1221 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
+1624 values exported by the pipeline, of which 403 are cited by the manuscript and 1221 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
 
 Every number in the manuscript is one of these macros, never a literal, so re-running a step updates the text and rewording a sentence cannot change a value. To propose one for the text, add a row to `macro_notes.csv`; the note then appears in the Note column.
 
@@ -14,6 +14,7 @@ Every number in the manuscript is one of these macros, never a literal, so re-ru
 | [Settings this run used](#settings-this-run-used) | RandomSeed, NTrees, Iqr*, Noise*, Holdout*, Clip*, Morgan*, Gnn* | 19 | 19 | 00.1 |
 | [Curation of the benchmark data](#curation-of-the-benchmark-data) | Data* | 10 | 9 | 00 |
 | [Docking and the consensus](#docking-and-the-consensus) | Dock* | 37 | 0 | 07 |
+| [How the fingerprint grouping constrains the splits](#how-the-fingerprint-grouping-constrains-the-splits) | Fp* | 4 | 4 | 14 |
 | [Generalization across twelve MoleculeACE targets](#generalization-across-twelve-moleculeace-targets) | Gen* | 181 | 58 | 22 |
 | [Reproducibility of the neural benchmark](#reproducibility-of-the-neural-benchmark) | GnnRepeat* | 6 | 6 | 09.1 |
 | [Stronger neural baselines](#stronger-neural-baselines) | Chemeleon*, Dmpnn*, MlpEcfp*, ClassicalMorganFold* | 214 | 20 | 19 |
@@ -74,7 +75,7 @@ The hold-out experiments that reproduce the interventions of the original study 
 | `\ExpAMae` | 0.466 | 03Results.tex |  |
 | `\ExpARTwoCIHigh` | 0.805 | — |  |
 | `\ExpARTwoCILow` | 0.584 | — |  |
-| `\ExpARTwoMean` | 0.704 | 03Results.tex |  |
+| `\ExpARTwoMean` | 0.704 | 02materials.tex, 03Results.tex |  |
 | `\ExpAVsPaperBaselineInCI` | true | — |  |
 | `\ExpAVsPaperBaselinePBoot` | 0.4230 | — |  |
 | `\ExpAVsPaperBaselineSig` | false | — |  |
@@ -124,7 +125,7 @@ The hold-out experiments that reproduce the interventions of the original study 
 | `\ExpBvsADeltaCIHigh` | +0.003 | 03Results.tex |  |
 | `\ExpBvsADeltaCILow` | -0.029 | 03Results.tex |  |
 | `\ExpBvsADeltaPBoot` | 0.1120 | — |  |
-| `\ExpBvsADeltaRTwo` | -0.013 | 03Results.tex, 04Discussion.tex |  |
+| `\ExpBvsADeltaRTwo` | -0.013 | 02materials.tex, 03Results.tex, 04Discussion.tex |  |
 | `\ExpCAugFactor` | 3 | — |  |
 | `\ExpCAugSizeTrain` | 2097 | 02materials.tex |  |
 | `\ExpCMae` | 0.493 | 03Results.tex |  |
@@ -264,6 +265,19 @@ Binding energies of the candidates, and the agreement between the model's rankin
 | `\TrimethoprimMLpIC` | 5.68 | — |  |
 | `\TrimetrexateDockScore` | -8.76 | — |  |
 | `\TrimetrexateMLpIC` | 7.96 | — |  |
+
+## How the fingerprint grouping constrains the splits
+
+Counts of the Morgan-fingerprint groups the outer loop partitions: how many distinct vectors the data set occupies, how many belong to one compound alone, how many compounds share a vector and the size of the largest group.
+
+`fold_variables.tex`, written by `14_export_folds.py`. Regenerate with `python run_pipeline.py --only 14`. Step(s) 17 read what it writes, so refresh those after it.
+
+| Macro | Current value | Cited in | Note |
+| --- | --- | --- | --- |
+| `\FpCollidingCompounds` | 17 | 02materials.tex |  |
+| `\FpLargestGroup` | 4 | 02materials.tex |  |
+| `\FpNGroups` | 816 | 02materials.tex |  |
+| `\FpSingletonGroups` | 810 | 02materials.tex |  |
 
 ## Generalization across twelve MoleculeACE targets
 
@@ -1181,10 +1195,10 @@ The main benchmark: accuracy of each representation over the outer folds, and ho
 | `\MorganPooledRTwoMax` | 0.761 | — |  |
 | `\MorganPooledRTwoMean` | 0.751 | — |  |
 | `\MorganPooledRTwoMin` | 0.736 | — |  |
-| `\MorganRTwoMean` | 0.748 | 00abstract.tex, 03Results.tex, 05Conclusions.tex, pipeline_workflow.tex |  |
-| `\MorganRTwoStd` | 0.045 | 00abstract.tex, 03Results.tex, 05Conclusions.tex |  |
+| `\MorganRTwoMean` | 0.748 | 00abstract.tex, 02materials.tex, 03Results.tex, 05Conclusions.tex, pipeline_workflow.tex |  |
+| `\MorganRTwoStd` | 0.045 | 00abstract.tex, 02materials.tex, 03Results.tex, 05Conclusions.tex |  |
 | `\MorganStability` | 76.0 | 02materials.tex, 03Results.tex, 04Discussion.tex |  |
-| `\NArchitectureCombos` | 41 | 02materials.tex, 03Results.tex, 04Discussion.tex, nested_cv_figure.tex |  |
+| `\NArchitectureCombos` | 41 | 02materials.tex, 03Results.tex, 04Discussion.tex, nested_cv_figure.tex, supplementary_ML_GNN.tex |  |
 | `\NClippedPredictions` | 0 | 02materials.tex |  |
 | `\NCompounds` | 827 | 00abstract.tex, 01Introduction.tex, 02materials.tex, 03Results.tex, 04Discussion.tex, 05Conclusions.tex, nested_cv_figure.tex, pipeline_workflow.tex |  |
 | `\NInnerFitsPerOuterFold` | 1025 | — |  |
@@ -1240,7 +1254,7 @@ The main benchmark: accuracy of each representation over the outer folds, and ho
 | `\RdkitTwoDPooledRTwoMax` | 0.716 | — |  |
 | `\RdkitTwoDPooledRTwoMean` | 0.709 | — |  |
 | `\RdkitTwoDPooledRTwoMin` | 0.699 | — |  |
-| `\RdkitTwoDRTwoMean` | 0.707 | 03Results.tex |  |
+| `\RdkitTwoDRTwoMean` | 0.707 | 02materials.tex, 03Results.tex |  |
 | `\RdkitTwoDRTwoStd` | 0.052 | 03Results.tex |  |
 | `\RdkitTwoDStability` | 56.0 | 03Results.tex |  |
 | `\RdkitTwoDThreeDFpBestArchitecture` | ET+XGB+SVM | — |  |

@@ -13,6 +13,7 @@ gnn_variables.tex,Default D-MPNN benchmark,09,"ChemProp*, GnnVs*, GnnSearch*","T
 gnn_tuned_variables.tex,Tuned D-MPNN,12,GnnTuned*,The variant whose hyperparameters are chosen by a hold-out search inside each outer training partition.
 gnn_strong_variables.tex,Stronger neural baselines,19,"Chemeleon*, Dmpnn*, MlpEcfp*, ClassicalMorganFold*","The pretrained CheMeleon model, the five-seed ensemble, the descriptor-augmented network, and the plain network on fingerprints."
 gnn_reproducibility_variables.tex,Reproducibility of the neural benchmark,09.1,GnnRepeat*,"Spread of the benchmark score over repeated executions of the same code, which the graph models do not reproduce bitwise."
+fold_variables.tex,How the fingerprint grouping constrains the splits,14,Fp*,"Counts of the Morgan-fingerprint groups the outer loop partitions: how many distinct vectors the data set occupies, how many belong to one compound alone, how many compounds share a vector and the size of the largest group."
 scaffold_variables.tex,Scaffold-grouped re-run,13,"Scaffold*, Random*","The whole benchmark repeated on scaffold-grouped outer folds, and the drop from random folds for every model."
 outlier_variables.tex,Outlier sensitivity,10,Outlier*,"What changes when the two extreme potencies are kept: accuracy of every representation, and whether the ranking holds."
 karimova_audit_variables.tex,Audit of the original pipeline,18,"Kar*, Ladder*, Dnn*","The published pipeline reproduced and then repaired one leak at a time, with the score of every rung of the ladder."

@@ -106,3 +106,10 @@ not beyond it. Its neural side is a network trained from scratch, since the pret
 here was too expensive to run twelve times, which leaves the one architecture that achieved parity untested across
 targets. And its classical side selects an architecture while the network does not, an asymmetry that tuning the
 network on the two worst targets reduced without reversing (Section~\ref{sec:materials_generalization}).
+
+A last word on what this audit claims. Each rung of the ladder is a property of released code that any reader can
+check against the repository: which rows enter a fit, which partition a stopping rule is read from, which data a
+selection step is allowed to see. The rungs were built by changing those properties one at a time, and none of them is
+a statement about intent. The choices they isolate are documented as recurring ones across machine-learning-based
+science \citep{kapoor2023, asiaee2026}, and the audit was possible in the first place only because the code and the
+data had been released.

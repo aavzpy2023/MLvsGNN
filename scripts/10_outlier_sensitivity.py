@@ -39,7 +39,9 @@ def compare_runs(main, sens):
         a, b = main[main.Mode == mode], sens[sens.Mode == mode]
         if b.empty:
             continue
-        # Splits differ (different n), so the folds are not paired: Welch test with the Nadeau-Bengio variance inflation
+        # Splits differ (different n), so the folds are not paired: a two-sample t test keeping each run's variance
+        # separate, both inflated by the Nadeau-Bengio factor because folds within a run share training compounds.
+        # Degrees of freedom are pooled; Welch-Satterthwaite gives 45.8 to 48.0 here and moves no p at three decimals.
         n_tr, n_te = a["N_train"].mean(), a["N_test"].mean()
         rows.append({"Mode": mode, "n_folds_main": len(a), "n_folds_sens": len(b)})
         for metric, col in (("R2", "R2_outer"), ("MAE", "MAE_outer")):
