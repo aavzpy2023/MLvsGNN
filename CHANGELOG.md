@@ -19,34 +19,10 @@ metadata of the archive comes from [`.zenodo.json`](.zenodo.json) and the citati
 
 ## Unreleased — on the way to v1.0.0
 
-- The generalization cohort reported as a section of its own: twelve MoleculeACE targets, with the asymmetry of the
-  claim stated in Methods (the leakage half is audited on one study; the model-family half is what generalizes).
-- Step 22, which aggregates the twelve targets into the tables and macros of that section, and steps 20, 21 and 22
-  registered in `run_pipeline.py` so that a reviewer reaches them from the single entry point.
-- The stronger neural baselines (pretrained CheMeleon, five-seed ensemble) on every target of the cohort, so that the
-  comparison is against the models that reached parity on TgDHFR and not only against the untuned graph network.
-- The title and the closing claim of the abstract, which change together with the scope of the paper.
-- Three of the four measured durations written by hand are gone from the prose instead of becoming macros: they had
-  drifted from the promoted run, the text now says what it can say without them, and the repository is where the cost
-  of each step is documented. One `KNOWN GAP` is left in `tests/test_no_new_literals.py`, the approximate width of
-  the hold-out intervals.
-- The hypothesis family of every block of comparisons, declared in Methods and in the caption of Table S7, with what
-  a wider family would give, so that the one adjusted $p$ below the threshold can be checked against the family it
-  was computed in.
-- The end point of the ladder read against the reference that differs from it in the selection alone. The two control
-  arms the ladder already fitted without the augmentation are reported, which is what separates the contribution of
-  the selection from that of the augmentation.
-- The record of the re-run that produced the promoted outputs: its provenance and per-step logs, under
-  `rerun_20261111/`. Its own copy of `results/` is not included, being the same data already versioned.
-- A sensitivity table for the equivalence margin (±0.025, ±0.05, ±0.10).
-- The journal, and the data-availability statement with the version DOI of the submission release.
+The work since v0.9.0 is archived in one release, `v1.0.0`, the version submitted to the journal: its DOI is the one
+the manuscript cites, so it is cut when the manuscript is frozen and not before.
 
-## v0.9.1 — 2026-11-27
-
-Version DOI to be added here once Zenodo archives this release · 30 commits since 2026-11-09
-
-Second milestone before submission: the leakage-free re-run is promoted and the manuscript has been through an
-internal review. Still not the submitted version, which is what `v1.0.0` will be.
+### Already in
 
 **The re-run, promoted.** Records that describe one compound through different SMILES are merged before anything is
 fitted, which takes the data set from 859 rows to 827 compounds and moves every number in the paper.
@@ -73,10 +49,22 @@ come closest to closing the same gap.
 **Fixed.** `qsartools.leakage` and the generalized ladder step were imported by a committed test without being
 tracked, so an export of the repository failed to collect its own test suite.
 
-**Not final at this point.** Two uncited antecedents still have to be added to the positioning, the run-to-run
-variability of the neural benchmark is quantified from a single execution, the cross-family replication rests on one
-hold-out partition, and the error inside and outside the applicability domain is not reported. The data-availability
-statement does not yet cite a version DOI, because that is what `v1.0.0` is for.
+**The generalization cohort** reported as a section of its own: twelve MoleculeACE targets, with the asymmetry of the
+claim stated in the Methods, since the leakage half is audited on one study while the model-family half is what
+generalizes. Step 22 aggregates them into the tables and macros of that section, and steps 20 to 22 are registered in
+`run_pipeline.py` so that a reviewer reaches them from the single entry point. The title and the closing claim of the
+abstract change with the scope of the paper.
+
+### Still to do before v1.0.0
+
+- The two antecedents the positioning does not cite, and the contribution rewritten around what they do not cover.
+- The stronger neural baselines (pretrained CheMeleon, five-seed ensemble) on every target of the cohort, so that the
+  comparison is against the models that reached parity on TgDHFR and not only against the untuned graph network.
+- The run-to-run variability of the neural benchmark, today quantified from a single execution.
+- The dispersion of the cross-family replication across partitions, today measured on one hold-out.
+- The error inside and outside the applicability domain, which the data already support.
+- A sensitivity table for the equivalence margin (±0.025, ±0.05, ±0.10).
+- The journal, and the data-availability statement with the version DOI of the submission release.
 
 ## v0.9.0 — 2026-11-09
 
