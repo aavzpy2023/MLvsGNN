@@ -57,7 +57,6 @@ abstract change with the scope of the paper.
 
 ### Still to do before v1.0.0
 
-- The two antecedents the positioning does not cite, and the contribution rewritten around what they do not cover.
 - The stronger neural baselines (pretrained CheMeleon, five-seed ensemble) on every target of the cohort, so that the
   comparison is against the models that reached parity on TgDHFR and not only against the untuned graph network.
 - The run-to-run variability of the neural benchmark, today quantified from a single execution.

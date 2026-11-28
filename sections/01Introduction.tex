@@ -64,7 +64,12 @@ combined with structured linear priors reach results comparable to classical met
 and fine-tuning pretrained networks such as ChemBERTa has produced usable predictions from a few dozen labeled
 compounds \citep{latefa2025, samuel2023}. Classical ensembles, for their part, are reported to match or exceed deep
 architectures when data are scarce \citep{beatrice2026, hadas2023, rajesh2026, salman2023, samuel2023, xiewt2023},
-although such comparisons are rarely run on identical, leakage-free folds.
+although such comparisons are rarely run on identical, leakage-free folds. The broadest of them to date evaluated
+twenty-eight pretrained embedding models over twenty-five classification data sets and found that none rated above a
+count-based ECFP fingerprint except CheMeleon, while on external validation data neither side held a definite
+advantage \citep{praski2025}. That benchmark settles the ordering at a scale no single target can reach, on
+classification and with the embeddings held frozen; what it leaves open is regression, which its authors name as
+future work, and what produces a reported difference in the first place.
 
 For inhibitors of \textit{Toxoplasma gondii} dihydrofolate reductase (TgDHFR), \citet{karimova2025} addressed the
 scarcity of labels with Gaussian noise-based data augmentation and ensembles of deep neural networks, raising their
@@ -165,10 +170,13 @@ contribute:
 	learner reproduces the improvement. The mechanism therefore transfers across model families while the intervention
 	does not, which is what distinguishes a leak from a method.
 
-	\item \textbf{A leakage-free comparison with equivalence testing.} Four representation spaces are compared against
-	seven neural models, from a default Chemprop D-MPNN to a pretrained foundation model and the original architecture
-	rebuilt without its leaks, on identical folds and with their measured computational cost. A pretrained model is the
-	only network that reaches equivalence with the fingerprint ensemble.
+	\item \textbf{A leakage-free comparison, reported as this kind of comparison should be.} Four representation
+	spaces are compared against seven neural models, from a default Chemprop D-MPNN to a pretrained foundation model
+	and the original architecture rebuilt without its leaks, on identical folds and with their measured computational
+	cost. Equivalence is tested and not only significance, which is the reporting \citet{ash2025} asks of method
+	comparisons rather than anything this work introduces. A pretrained model is the only network that reaches
+	equivalence with the fingerprint ensemble, which confirms in regression, on paired folds and on one target what
+	\citet{praski2025} reports at a larger scale in classification.
 \end{itemize}
 
 The final model is also applied to a library of approved drugs, which locates the candidates it ranks highest with
