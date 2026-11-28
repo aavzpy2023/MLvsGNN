@@ -3,7 +3,7 @@
 
 # Macro catalogue
 
-1624 values exported by the pipeline, of which 403 are cited by the manuscript and 1221 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
+1629 values exported by the pipeline, of which 408 are cited by the manuscript and 1221 are available and not cited. A value that is not cited is not a gap: it is there so that an objection can be answered by looking it up instead of recomputing it.
 
 Every number in the manuscript is one of these macros, never a literal, so re-running a step updates the text and rewording a sentence cannot change a value. To propose one for the text, add a row to `macro_notes.csv`; the note then appears in the Note column.
 
@@ -26,7 +26,7 @@ Every number in the manuscript is one of these macros, never a literal, so re-ru
 | [Nested cross-validation of the four representations](#nested-cross-validation-of-the-four-representations) | Morgan*, RdkitTwoD*, Sel*, N*, Outer*, Inner* | 188 | 46 | 01 |
 | [Re-docking validation](#re-docking-validation) | Redock* | 11 | 0 | 06 |
 | [Scaffold-grouped re-run](#scaffold-grouped-re-run) | Scaffold*, Random* | 306 | 38 | 13 |
-| [Virtual screening and applicability domain](#virtual-screening-and-applicability-domain) | Screen*, Cand*, Control* | 66 | 31 | 05 |
+| [Virtual screening and applicability domain](#virtual-screening-and-applicability-domain) | Screen*, Cand*, Control* | 71 | 36 | 05 |
 | [Measured cost per step](#measured-cost-per-step) | GnnFoldSec*, GnnTotal*, Classical*Fold*, GnnSearch* | 11 | 6 | 09 |
 | [y-randomization](#y-randomization) | YRandom* | 29 | 11 | 03 |
 
@@ -1752,6 +1752,11 @@ The FDA library funnel, the similarity domain with its threshold sensitivity, th
 | `\ScreenADFdaLow` | 0.11 | 03Results.tex |  |
 | `\ScreenADFdaMax` | 0.79 | — |  |
 | `\ScreenADFdaMedian` | 0.17 | 03Results.tex, 04Discussion.tex |  |
+| `\ScreenADHoldoutMaeIn` | 0.474 | 03Results.tex, 04Discussion.tex |  |
+| `\ScreenADHoldoutMaeOut` | 0.478 | 03Results.tex, 04Discussion.tex |  |
+| `\ScreenADHoldoutNIn` | 101 | 03Results.tex |  |
+| `\ScreenADHoldoutNOut` | 27 | 03Results.tex |  |
+| `\ScreenADHoldoutThreshold` | 0.619 | 03Results.tex |  |
 | `\ScreenADMinSimilarity` | 0.635 | 02materials.tex, 03Results.tex |  |
 | `\ScreenADNeighbors` | 5 | 02materials.tex, supplementary_ML_GNN.tex |  |
 | `\ScreenADSensitivityMax` | 31 | 02materials.tex, supplementary_ML_GNN.tex |  |

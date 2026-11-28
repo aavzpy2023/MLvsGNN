@@ -61,7 +61,9 @@ permutation importance of variant B on the complete data set, as the original st
 partition alone, raises the hold-out $R^2$ from \ExpBRTwoMean\ to \ExpBleakyRTwoMean\ ($\Delta =
 \ExpBleakyvsBDeltaRTwo$, 95\% CI [$\ExpBleakyvsBDeltaCILow$, $\ExpBleakyvsBDeltaCIHigh$]), and that of variant C from
 \ExpCRTwoMean\ to \ExpCleakyRTwoMean\ ($\Delta = \ExpCleakyvsCDeltaRTwo$, [$\ExpCleakyvsCDeltaCILow$,
-$\ExpCleakyvsCDeltaCIHigh$]). The two procedures do not even select the same features: of the bits retained by either of them, only
+$\ExpCleakyvsCDeltaCIHigh$]). Both figures come from one learner on one hold-out partition, and their intervals are
+bootstrap intervals over the held-out molecules, so they describe the precision of the measurement on that partition
+and not how much it would move on another. The two procedures do not even select the same features: of the bits retained by either of them, only
 \ExpLeakyMaskJaccardPct\% are retained by both (Jaccard index \ExpLeakyMaskJaccard), and the leaky selection keeps
 \ExpBleakyNFeaturesSelected\ bits against the \ExpBNFeaturesSelected\ of the clean one. Seeing the test molecules
 does not merely sharpen the choice; it produces a different model. Table~\ref{S-tab:ablation} gives the
@@ -444,6 +446,18 @@ have to be read differently: training compounds, whose predictions are fitted va
 domain. The individual predictions are imprecise in either case. Calibrated on the \ScreenConformalNCal{} held-out
 compounds, the \ScreenConformalCoverage{}\,\% conformal interval of this ensemble is $\pm\ScreenConformalHalfWidth{}$
 $pIC_{50}$ units, so a compound predicted at 8 cannot be told apart from one an order of magnitude less potent.
+
+The domain was also tested as a predictor of error, which is what the third OECD principle asks of it and what the
+hold-out of the ablation can measure without fitting anything new. Fitted on the development partition, the data the
+deployed ensemble actually saw, the rule admits \ScreenADHoldoutNIn{} of the held-out compounds and excludes
+\ScreenADHoldoutNOut{} at a threshold of \ScreenADHoldoutThreshold{}, slightly below the
+\ScreenADMinSimilarity{} obtained from the complete training file. The mean absolute error is
+\ScreenADHoldoutMaeIn{} on the admitted compounds and \ScreenADHoldoutMaeOut{} on the excluded ones: on this
+partition the domain does not separate them. That is a weak test of the rule rather than a verdict on it, because
+every held-out compound comes from the same curated series and even those below the threshold lie far closer to the
+training set than the library does. What it does establish is that nothing measured here licenses reading the domain
+as an error estimate, which is why the interval quoted for a library compound is the conformal one and the domain is
+used only to say which predictions are extrapolations.
 
 Table~\ref{S-tab:fda_candidates} and Figures~\ref{S-fig:fda_scatter}--\ref{S-fig:candidates_heatmap} give the ranking
 with its efficiency metrics. The antifolates methotrexate, trimetrexate and pralatrexate lead it by predicted potency,

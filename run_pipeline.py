@@ -41,6 +41,9 @@ PIPELINE = [
     "scripts/02_statistical_tests.py",
     "scripts/03_y_randomization.py",
     "scripts/04_augmentation_training.py",
+    # Repeats the selection-leak measurement of step 04 on further hold-out partitions, so the difference it reports
+    # carries a spread. It imports step 04's definitions rather than copying them, and must therefore follow it.
+    "scripts/24_selection_leak_partitions.py",
     "scripts/05_virtual_screening.py",
     "scripts/06_redocking_validation.py",
     "scripts/07_molecular_docking.py",

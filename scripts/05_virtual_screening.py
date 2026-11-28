@@ -49,16 +49,49 @@ def calibrate_conformal(model, mask, alpha=CONFORMAL_ALPHA):
     Returns:
         Dict with the half-width, the coverage, the size of the calibration set and its mean absolute residual.
     """
+    h = holdout_predictions(model, mask)
+    return {"half_width": conformal_halfwidth(h["residuals"], alpha=alpha), "coverage": 100 * (1 - alpha),
+            "n_calibration": len(h["test_idx"]), "mae": float(np.abs(h["residuals"]).mean())}
+
+
+def holdout_predictions(model, mask):
+    """The deployed model's residuals on the hold-out of step 04, with the fingerprints and the split behind them.
+
+    Both the conformal calibration and the domain-stratified error need exactly this, and they must agree on which
+    molecules are held out, so the split is drawn once here.
+
+    Returns:
+        Dict with `dev_idx`, `test_idx`, the full fingerprint matrix `X`, and the residuals on the hold-out.
+    """
     df = pd.read_csv(TRAIN_FILE).dropna(subset=['Smiles', 'pIC50 Value']).reset_index(drop=True)
     y = df['pIC50 Value'].to_numpy(dtype=float)
     # Same positions as step 04: raw SMILES, no standardization, and the split taken on the row order of TRAIN_FILE
     X = morgan_fingerprints(df['Smiles'].tolist()).astype(float)
-    _, calibration_idx = holdout_split(len(y), test_size=TEST_SIZE, seed=RANDOM_STATE,
-                                       groups=fingerprint_groups(df['Smiles'].tolist()))
-    X_calibration = X[calibration_idx][:, mask] if mask is not None else X[calibration_idx]
-    residuals = y[calibration_idx] - np.asarray(model.predict(X_calibration), dtype=float).ravel()
-    return {"half_width": conformal_halfwidth(residuals, alpha=alpha), "coverage": 100 * (1 - alpha),
-            "n_calibration": len(calibration_idx), "mae": float(np.abs(residuals).mean())}
+    dev_idx, test_idx = holdout_split(len(y), test_size=TEST_SIZE, seed=RANDOM_STATE,
+                                      groups=fingerprint_groups(df['Smiles'].tolist()))
+    X_test = X[test_idx][:, mask] if mask is not None else X[test_idx]
+    residuals = y[test_idx] - np.asarray(model.predict(X_test), dtype=float).ravel()
+    return {"dev_idx": dev_idx, "test_idx": test_idx, "X": X, "residuals": residuals}
+
+
+def error_by_domain(model, mask, k=AD_K, z=AD_Z):
+    """Error of the deployed model on the hold-out, split by whether the compound falls inside its domain.
+
+    The third OECD principle asks a model to state the domain it is valid in; the paper defines one and uses it to
+    bound the screening, but never measured the error on either side of it. The hold-out of step 04 supplies that
+    measurement with no new fitting. The domain is fitted on the development partition rather than on the whole
+    training file, because that is the data the deployed ensemble saw: fitting it on all of them would put every
+    held-out compound in its own reference set and return a similarity of one.
+
+    Returns:
+        Dict with the threshold, and the count and mean absolute error of the compounds on each side of it.
+    """
+    h = holdout_predictions(model, mask)
+    domain = fit_similarity_domain(h["X"][h["dev_idx"]], k=k, z=z)
+    inside = in_similarity_domain(domain, h["X"][h["test_idx"]])
+    error = np.abs(h["residuals"])
+    return {"threshold": float(domain["min_similarity"]), "n_in": int(inside.sum()), "n_out": int((~inside).sum()),
+            "mae_in": float(error[inside].mean()), "mae_out": float(error[~inside].mean())}
 
 
 def domain_sensitivity(X_train, X_library, rules=AD_SENSITIVITY_RULES):
@@ -251,6 +284,12 @@ def run():
     print(f"  [+] Conformal calibration on the {conformal['n_calibration']}-compound hold-out of step 04 in "
           f"{time.time() - t0:.2f}s: +/-{conformal['half_width']:.2f} log units at {conformal['coverage']:.0f}% "
           f"coverage (mean absolute residual {conformal['mae']:.2f})")
+    t0 = time.time()
+    ad_error = error_by_domain(model, mask)
+    print(f"  [+] Hold-out error inside vs outside the domain in {time.time() - t0:.2f}s "
+          f"(threshold {ad_error['threshold']:.3f} fitted on the development partition): "
+          f"MAE {ad_error['mae_in']:.3f} on the {ad_error['n_in']} inside, "
+          f"{ad_error['mae_out']:.3f} on the {ad_error['n_out']} outside")
     explain("Reading the interval", f"""
         Every predicted potency is reported as pIC50 +/- {conformal['half_width']:.2f}. The interval comes from the absolute
         errors this same model made on the {conformal['n_calibration']} compounds held out in step 04, and covers the true value
@@ -347,6 +386,10 @@ def run():
               "ScreenConformalHalfWidth": f"{conformal['half_width']:.2f}",
               "ScreenConformalCoverage": f"{conformal['coverage']:.0f}",
               "ScreenConformalNCal": conformal['n_calibration'],
+              "ScreenADHoldoutThreshold": f"{ad_error['threshold']:.3f}",
+              "ScreenADHoldoutNIn": ad_error['n_in'], "ScreenADHoldoutNOut": ad_error['n_out'],
+              "ScreenADHoldoutMaeIn": f"{ad_error['mae_in']:.3f}",
+              "ScreenADHoldoutMaeOut": f"{ad_error['mae_out']:.3f}",
               "ScreenADSensitivityMin": int(sensitivity['n_inside'].min()),
               "ScreenADSensitivityMax": int(sensitivity['n_inside'].max()),
               "ScreenADTrainMedian": f"{np.median(train_similarity):.2f}",

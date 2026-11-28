@@ -410,7 +410,11 @@ it reads on the same similarity scale as the values it is compared with. Its ref
 \NCompounds-compound training file, which is wider than the \ExpNDev\ compounds the deployed ensemble was fitted on.
 The multiplier is an arbitrary choice: the literature
 offers no universal rule, and a comparison of applicability-domain methods concludes that the appropriate one has to be
-determined for the data set at hand \citep{heberger2023}. No compound was therefore excluded on this flag; it is
+determined for the data set at hand \citep{heberger2023}. What the rule is worth as a predictor of error is measured
+on the hold-out of Section~\ref{sec:materials_replication}: the same criterion is fitted on the development partition
+alone, which is the data the deployed ensemble saw, and the error of that ensemble is reported on each side of the
+resulting threshold (Section~\ref{sec:screening_results}). Fitting it on the complete training file instead would
+place every held-out compound in its own reference set. No compound was therefore excluded on this flag; it is
 reported with every prediction instead. The Supplementary Material (Table~\ref{S-tab:ad_sensitivity}) gives the count
 the domain admits under every rule available for it. Those rules differ by more than a factor of two in the similarity
 they demand, and they place between \ScreenADSensitivityMin\ and \ScreenADSensitivityMax\ of the \ScreenNStructural\
