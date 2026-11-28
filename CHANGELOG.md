@@ -67,14 +67,20 @@ generalizes. Step 22 aggregates them into the tables and macros of that section,
 `run_pipeline.py` so that a reviewer reaches them from the single entry point. The title and the closing claim of the
 abstract change with the scope of the paper.
 
+**Every number that stood on one measurement now has a spread.** The graph-model benchmark was executed four times
+in all, one at a time, and the range it varies over is measured rather than asserted; it turns out to be of the same
+size as the difference between the pretrained network and the fingerprint ensemble, which the Methods now say. The
+selection leak was measured again on five hold-out partitions: it inflates the score on every one of them, by
+amounts that differ by a factor of four, so the discussion compares averages and not partitions. The error of the
+deployed model is reported inside and outside its applicability domain, which the third OECD principle asks for and
+the hold-out already supported; the domain does not separate the two. And every equivalence test is repeated at a
+narrower and a wider margin, which shows that the one equivalence the paper claims does not survive the narrow one
+and that the wide one would declare almost every pair of models alike.
+
 ### Still to do before v1.0.0
 
 - The stronger neural baselines (pretrained CheMeleon, five-seed ensemble) on every target of the cohort, so that the
   comparison is against the models that reached parity on TgDHFR and not only against the untuned graph network.
-- The run-to-run variability of the neural benchmark, today quantified from a single execution.
-- The dispersion of the cross-family replication across partitions, today measured on one hold-out.
-- The error inside and outside the applicability domain, which the data already support.
-- A sensitivity table for the equivalence margin (±0.025, ±0.05, ±0.10).
 - The journal, and the data-availability statement with the version DOI of the submission release.
 
 ## v0.9.0 — 2026-11-09
